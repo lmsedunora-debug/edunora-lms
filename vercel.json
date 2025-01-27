@@ -1,0 +1,18 @@
+{
+    "version": 2,
+    "name": "App name",
+    "builds": [
+        {
+            "src": "api/*.js",
+            "use": "@vercel/node",
+            "config": {
+                "maxLambdaSize": "50mb"
+            }
+        },
+        {
+            "src": "package.json",
+            "use": "@vercel/next"
+        }
+      ],
+      "rewrites": [{ "source": "/(.*)", "destination": "/api" }]  
+  }  
