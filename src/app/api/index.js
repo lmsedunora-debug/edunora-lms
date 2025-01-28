@@ -45,6 +45,7 @@ const analyticsRouter = require("./controllers/analyticsController")
   app.use("/api/authTeacher",jwtTeacherAuth) // jwt middleware
   app.use("/api/authTeacher/teacher",authTeacherRouter)
   app.use("/api",analyticsRouter)
+  
   app.get("/api/test" , async(req,res)=>{
     res.status(200).json({
       message: 'it is working',
