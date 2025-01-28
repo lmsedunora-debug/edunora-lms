@@ -92,7 +92,9 @@ app.prepare()
   server.use("/api/authTeacher/teacher",authTeacherRouter)
   server.use("/api",analyticsRouter)
 
-  
+  server.get("/api/test", (req, res) => {
+    res.status(200).json({ message: "API is working!" });
+});
   
   server.use("/api", teacherRouter)
   server.get('*', (req, res) => {
