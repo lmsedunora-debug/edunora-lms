@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const AccessCode = require('../lib/accessCode'); // Adjust path based on your project structure
+const AccessCode = require('../app/api/lib/accessCode'); // Adjust path based on your project structure
 
 //const Video = require('../models/video'); // Adjust path based on your project structure
 //const { v4: uuidv4 } = require('uuid'); // Use uuid for generating unique codes

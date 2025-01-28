@@ -1,38 +1,16 @@
-{
+
+  {
     "version": 2,
-    "name": "App name",
     "builds": [
       {
-        "src": "services/*.js",
+        "src": "app/api/*.js",
         "use": "@vercel/node",
         "config": {
           "maxLambdaSize": "50mb"
         }
-      },
-      {
-        "src": "controllers/*.js",
-        "use": "@vercel/node",
-        "config": {
-          "maxLambdaSize": "50mb"
-        }
-      },
-      {
-        "src": "middlewares/*.js",
-        "use": "@vercel/node",
-        "config": {
-          "maxLambdaSize": "50mb"
-        }
-      },
-      {
-        "src": "package.json",
-        "use": "@vercel/next"
       }
     ],
     "rewrites": [
-      {
-        "source": "/api/(.*)",
-        "destination": "/api/$1"
-      }
+      { "source": "/api/(.*)", "destination": "/app/api" }
     ]
-  }
-  
+  } 

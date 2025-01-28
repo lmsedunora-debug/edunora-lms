@@ -5,22 +5,22 @@ const cors =  require("cors");
 require('dotenv').config();
 
 //const mainRouter = require("./src/pages/api/Routes/main")
-const studentsRouter = require("./src/controllers/studentController");
-const authRouter = require("./src/controllers/auth/authController");
-const teacherRouter = require("./src/controllers/teacherController")
-const videoRouter = require("./src/controllers/videoController")
-const adminRouter = require("./src/controllers/adminController")
-const coursesRouter = require("./src/controllers/courseController")
-const enrollmentRouter = require("./src/controllers/enrollmentController")
-const accessCodesRouter = require("./src/controllers/accessCodes")
-const usersRouter =  require("./src/controllers/usersController")
-const authAdminRouter = require("./src/controllers/auth/authAdminController");
-const authTeacherRouter = require("./src/controllers/auth/authTeacherController");
-const jwtTeacherAuth = require("./src/Middlewares/jwtTeacherAuth");
+const studentsRouter = require("./src/app/api/controllers/studentController");
+const authRouter = require("./src/app/api/controllers/auth/authController");
+const teacherRouter = require("./src/app/api/controllers/teacherController")
+const videoRouter = require("./src/app/api/controllers/videoController")
+const adminRouter = require("./src/app/api/controllers/adminController")
+const coursesRouter = require("./src/app/api/controllers/courseController")
+const enrollmentRouter = require("./src/app/api/controllers/enrollmentController")
+const accessCodesRouter = require("./src/app/api/controllers/accessCodes")
+const usersRouter =  require("./src/app/api/controllers/usersController")
+const authAdminRouter = require("./src/app/api/controllers/auth/authAdminController");
+const authTeacherRouter = require("./src/app/api/controllers/auth/authTeacherController");
+const jwtTeacherAuth = require("./src/app/api/Middlewares/jwtTeacherAuth");
 
-const jwtAuth = require("./src/Middlewares/jwtAuth");
-const analyticsRouter = require("./src/controllers/analyticsController")
-const seedData = require('./src/lib/seeder');
+const jwtAuth = require("./src/app/api/Middlewares/jwtAuth");
+const analyticsRouter = require("./src/app/api/controllers/analyticsController")
+const seedData = require('./src/app/api/lib/seeder');
 
 const dev = process.env.NODE_ENV !== 'production'
 const app = next({ dev })
