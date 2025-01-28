@@ -46,4 +46,7 @@ const analyticsRouter = require("./controllers/analyticsController")
   
   app.use("/api", teacherRouter)
 
-module.exports = app;
+  const serverless = require("serverless-http"); // Add this
+
+module.exports = serverless(app); // Use serverless-http wrapper
+//module.exports = app;
