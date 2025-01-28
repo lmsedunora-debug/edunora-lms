@@ -7,8 +7,6 @@ const mongoose = require("mongoose");
 
 
 
-const studentsRouter = require("./");
-
 const studentsRouter = require("./controllers/studentController");
 const authRouter = require("./controllers/auth/authController");
 const teacherRouter = require("./controllers/teacherController")
@@ -26,9 +24,7 @@ const jwtAuth = require("./Middlewares/jwtAuth");
 const analyticsRouter = require("./controllers/analyticsController")
 
 
-  app.use(express.json());
-  app.use(express.urlencoded({ extended: true }));
-
+  app.use(cors());
   app.use("/api" ,studentsRouter);
   app.use("/api/auth" ,authRouter);
   app.use("/api",videoRouter)
