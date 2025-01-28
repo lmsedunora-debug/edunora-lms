@@ -3,20 +3,20 @@ import serverless from "serverless-http";
 import cors from "cors";
 import mongoose from "mongoose";
 
-import studentsRouter from "../controllers/studentController.js";
-import authRouter from "../controllers/auth/authController.js";
-import teacherRouter from "../controllers/teacherController.js";
-import videoRouter from "../controllers/videoController.js";
-import adminRouter from "../controllers/adminController.js";
-import coursesRouter from "../controllers/courseController.js";
-import enrollmentRouter from "../controllers/enrollmentController.js";
-import accessCodesRouter from "../controllers/accessCodes.js";
-import usersRouter from "../controllers/usersController.js";
-import authAdminRouter from "../controllers/auth/authAdminController.js";
-import authTeacherRouter from "../controllers/auth/authTeacherController.js";
-import jwtTeacherAuth from "../Middlewares/jwtTeacherAuth.js";
-import jwtAuth from "../Middlewares/jwtAuth.js";
-import analyticsRouter from "../controllers/analyticsController.js";
+import studentsRouter from "./controllers/studentController.js";
+import authRouter from "./controllers/auth/authController.js";
+import teacherRouter from "./controllers/teacherController.js";
+import videoRouter from "./controllers/videoController.js";
+import adminRouter from "./controllers/adminController.js";
+import coursesRouter from "./controllers/courseController.js";
+import enrollmentRouter from "./controllers/enrollmentController.js";
+import accessCodesRouter from "./controllers/accessCodes.js";
+import usersRouter from "./controllers/usersController.js";
+import authAdminRouter from "./controllers/auth/authAdminController.js";
+import authTeacherRouter from "./controllers/auth/authTeacherController.js";
+import jwtTeacherAuth from "./Middlewares/jwtTeacherAuth.js";
+import jwtAuth from "./Middlewares/jwtAuth.js";
+import analyticsRouter from "./controllers/analyticsController.js";
 
 const app = express();
 
@@ -26,6 +26,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", studentsRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/auth",jwtAuth) 
 app.use("/api", videoRouter);
 app.use("/api", teacherRouter);
 app.use("/api", adminRouter);
