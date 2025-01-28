@@ -51,6 +51,11 @@ const analyticsRouter = require("./controllers/analyticsController")
     res.status(200).json({ message: "API is working!" });
 });
 
+app.use((err, req, res, next) => {
+  console.error("Global error handler:", err.stack);
+  res.status(500).json({ error: "Internal Server Error" ,err });
+});
+
 
   
   
