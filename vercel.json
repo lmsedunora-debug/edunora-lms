@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "name": "App name",
+  "builds": [
+    {
+      "src": "src/app/api/index.js",
+      "use": "@vercel/node",
+      "config": {
+        "maxLambdaSize": "50mb"
+      }
+    },
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "src/app/api/index.js" }
+  ]
+}
