@@ -1,6 +1,7 @@
 const app = require("express")();
 const fs = require("fs");
 const cors =  require("cors");
+const express = require('express')
 
 
 const mongoose = require("mongoose");
@@ -25,6 +26,9 @@ const analyticsRouter = require("./controllers/analyticsController")
 
 
   app.use(cors());
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
+
   app.use("/api" ,studentsRouter);
   app.use("/api/auth" ,authRouter);
   app.use("/api",videoRouter)
@@ -41,12 +45,16 @@ const analyticsRouter = require("./controllers/analyticsController")
   app.use("/api/authTeacher",jwtTeacherAuth) // jwt middleware
   app.use("/api/authTeacher/teacher",authTeacherRouter)
   app.use("/api",analyticsRouter)
+  app.get("/api/test" , async(req,res)=>{
+    res.status(200).json({
+      message: 'it is working',
+    });
+  })
 
   
   
   app.use("/api", teacherRouter)
 
-  const serverless = require("serverless-http"); // Add this
 
-module.exports = serverless(app); // Use serverless-http wrapper
+module.exports = app; 
 //module.exports = app;
