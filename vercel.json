@@ -11,6 +11,6 @@
       }
     ],
     "rewrites": [
-      { "source": "/api/(.*)", "destination": "/app/api" }
+      { "source": "/api/(.*)", "destination": "src/app/api/index.js" }
     ]
   } 
