@@ -17,7 +17,7 @@ router.use("/videos", baseRouter);
 
 
 // this is the api that will get videos assigned to a specific course
-router.get('/videos/course/:courseId', async (req, res) => {
+/*router.get('/videos/course/:courseId', async (req, res) => {
   try {
     await connectToDataBase(); // Ensure DB connection
     const { courseId } = req.params; // Extract courseId from the URL
@@ -42,6 +42,61 @@ router.get('/videos/course/:courseId', async (req, res) => {
       videos:videos,
       Teacher:Teacher.teacherId // send only the teacher here
     }); 
+  } catch (error) {
+    console.error('Error fetching videos:', error);
+    res.status(500).json({ message: 'Error fetching videos.' });
+  }
+});*/
+router.get('/videos/course/:courseId', async (req, res) => {
+  try {
+    await connectToDataBase(); // Ensure DB connection
+    const { courseId } = req.params; // Extract courseId from the URL
+
+    if (!mongoose.Types.ObjectId.isValid(courseId)) {
+      return res.status(400).json({ message: "Invalid courseId format" });
+    }
+
+    // Fetch videos related to the course
+    const videos = await videoModel.find({ courseId }).exec();
+
+    // Fetch the course and populate the teacher
+    const course = await CourseModel.findById(courseId).populate("teacherId").exec();
+    if (!course) {
+      return res.status(404).json({ message: "Course not found." });
+    }
+
+    // Prepare the course response with the Base64-encoded image
+    const imageExists = course.image && course.image.data && course.image.contentType;
+    const courseWithImage = {
+      _id: course._id,
+      title: course.title,
+      description: course.description,
+      teacherId: course.teacherId,
+      createdAt: course.createdAt,
+      image: imageExists
+        ? `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`
+        : null, // If no image, send null
+    };
+
+    const videosWithImages = videos.map((video) => {
+      const videoImageExists = video.image && video.image.data && video.image.contentType;
+      return {
+        _id: video._id,
+        title: video.title,
+        description: video.description,
+        youtubeLink: video.youtubeLink,
+        createdAt: video.createdAt,
+        image: videoImageExists
+          ? `data:${video.image.contentType};base64,${video.image.data.toString("base64")}`
+          : null, // If no image, send null
+      };
+    });
+
+    res.status(200).json({
+      Course: courseWithImage, // Include course with image
+      videos: videosWithImages, // Include videos related to this course
+      Teacher: course.teacherId, // Send only the teacher details
+    });
   } catch (error) {
     console.error('Error fetching videos:', error);
     res.status(500).json({ message: 'Error fetching videos.' });

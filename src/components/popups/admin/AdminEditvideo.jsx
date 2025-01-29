@@ -13,8 +13,28 @@ const AdminEditVideo = ({ show, handleClose, videoData, id, fetchVideos }) => {
   const [imagePreview, setImagePreview] = useState(""); // For displaying the current or new image
   const [newImage, setNewImage] = useState(null); // To store the new uploaded image
   const [numberOfCodes, setNumberOfCodes] = useState(""); // To store the new uploaded image
-  
+  const [courses, setCourses] = useState([]); // 
+   
   const router = useRouter() ;
+  
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const response = await axios.get(`/api/courses`);
+        if (response.status === 200) {
+          setCourses(response.data); // Update courses state
+        } else {
+          throw new Error("Failed to fetch courses");
+        }
+      } catch (error) {
+        setErrorMessage(error.response?.data?.message || error.message);
+      }
+    };
+
+    fetchCourses();
+  }, []);
+
+
   // Sync formData with videoData when videoData changes
   useEffect(() => {
     if (videoData) {
@@ -121,18 +141,26 @@ const AdminEditVideo = ({ show, handleClose, videoData, id, fetchVideos }) => {
           />
         </div>
 
-        {/* Course ID */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700">Course ID</label>
-          <input
-            type="text"
+          {/* Course Name Dropdown */}
+          <div>
+              <label className="block text-sm font-medium text-gray-700">Course Name</label>
+              <select
             name="courseId"
             value={formData.courseId}
             onChange={handleChange}
             className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             required
-          />
-        </div>
+             >
+            <option value="" disabled>
+             Select a course
+            </option>
+          {courses.map((course) => (
+           <option key={course._id} value={course._id}>
+            {course.title}
+            </option>
+            ))}
+            </select>
+            </div>
 
         {/* YouTube Link */}
         <div>

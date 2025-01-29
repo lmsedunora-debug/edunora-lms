@@ -1,48 +1,79 @@
-'use client'
-
-import React, {useEffect , useState}from "react";
 import axios from "axios";
+import React , {useState} from "react"
+import Link from "next/link";
+import Image from "next/image";
+
+import * as FaIcons from 'react-icons/fa';
+import * as AiIcons from 'react-icons/ai';
+import * as FiIcons from 'react-icons/fi';
+import * as CgIcons from 'react-icons/cg';
+import * as BsIcons from 'react-icons/bs';
+import * as BiIcons from 'react-icons/bi';
 import AccessCodesPopup from "../popups/student/AccessCodesPopup";
 
-export default function VideoCard({videoId, urlToNavigate, title, category, imageUrl, duration }) {
-    const [isModalOpen, setIsModalOpen] = useState(false);
-  return (
-    <div className="flex flex-col md:flex-row items-center gap-4 p-4 border rounded-lg shadow-sm hover:shadow-md transition w-full">
-      {/* Video Thumbnail */}
-      <div className="w-full md:w-32 h-32 md:h-20 flex-shrink-0">
-        <img
-          src={imageUrl}
-          alt={title}
-          className="w-full h-full object-cover rounded-md"
-        />
-      </div>
 
-      {/* Video Info */}
-      <div className="flex-1">
-        <h3 className="text-lg font-semibold truncate">{title}</h3>
-        <p className="text-sm text-yellow-500 mt-1">{category}</p>
-        <p className="text-sm text-yellow-500 mt-1">{duration}</p>
-      </div>
 
+
+export default function VideoCard({
+  title, description , imageUrl , videoId, urlToNavigate, 
+}
+) {
+
+const [isModalOpen, setIsModalOpen] = useState(false);
+const [isExpanded, setIsExpanded] = useState(false);
+
+// Limit description to 100 characters
+const truncatedDescription = description.length > 100 ? description.slice(0, 100) + "..." : description;
+
+
+
+
+
+    return(
+            
+   <div className="group hover:shadow-sm transition overflow-hidden border rounded-lg p-3 h-full">
+     <div className="relative w-full aspect-video rounded-md overflow-hidden">
+       <Image
+         fill
+         className="object-cover"
+         alt={title}
+         src={`${imageUrl}`}
+       />
+     </div>
+     <div className="flex flex-col pt-2">
+       <div className="text-lg md:text-base font-medium group-hover:text-pink-700 transition line-clamp-2">
+         {title}
+       </div>
+        {/* Description with See More/Less */}
+        <p className="text-xs text-muted-foreground">
+          {isExpanded ? description : truncatedDescription}
+          {description.length > 100 && (
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="text-blue-500 text-xs ml-1 hover:underline"
+            >
+              {isExpanded ? "See Less" : "...See More"}
+            </button>
+          )}
+        </p>
+       
+     </div>
       {/* Action Button */}
+      <div className="flex justify-center mt-3" >
       <button
           onClick={() => setIsModalOpen(true)}
-          className="px-4 py-2 text-sm text-white bg-yellow-500 rounded-lg hover:bg-yellow-500 transition"
+          className="px-6 py-2  text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
         >
           Enroll
         </button>
+        </div>
 
         <AccessCodesPopup
         videoId={videoId}
         isOpen={isModalOpen}
-        //onClose={() => setIsModalOpen(false)}
         setIsModalOpen={setIsModalOpen}
         urlToNavigate = {urlToNavigate}
-        //onSubmit={(accessCode) => {
-        //  handleAccessCodeSubmit(accessCode);
-        //  setIsModalOpen(false); // Close the modal after submission
-        //}}
       />
-    </div>
-  );
+   </div>
+    )
 }

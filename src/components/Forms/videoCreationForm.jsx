@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState ,useEffect} from "react";
 import axios from "axios";
 
 const VideoCreationForm = ({ onClose, onVideoCreated }) => {
@@ -14,6 +14,24 @@ const VideoCreationForm = ({ onClose, onVideoCreated }) => {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [file, setFile] = useState(null);
+  const [courses, setCourses] = useState([]); // To store courses for the teacher
+// Fetch all courses for the admin dropdown menu
+useEffect(() => {
+  const fetchCourses = async () => {
+    try {
+      const response = await axios.get(`/api/courses/`);
+      if (response.status === 200) {
+        setCourses(response.data); // Update courses state
+      } else {
+        throw new Error("Failed to fetch courses");
+      }
+    } catch (error) {
+      setErrorMessage(error.response?.data?.message || error.message);
+    }
+  };
+
+  fetchCourses();
+}, []);
 
   // Handle input changes for video details
   const handleChange = (e) => {
@@ -97,18 +115,25 @@ const VideoCreationForm = ({ onClose, onVideoCreated }) => {
           rows={3}
         />
       </div>
-
+       {/* Dropdown menu for all courses  */}
       <div>
-        <label className="block text-gray-600 font-medium mb-1">Course ID</label>
-        <input
-          type="text"
+        <label className="block text-gray-600 font-medium mb-1">Course</label>
+        <select
           name="courseId"
           value={videoData.courseId}
           onChange={handleChange}
-          placeholder="Enter course ID"
           className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
           required
-        />
+        >
+          <option value="" disabled>
+            Select a course
+          </option>
+          {courses.map((course) => (
+            <option key={course._id} value={course._id}>
+              {course.title}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div>
