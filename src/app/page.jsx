@@ -1,63 +1,25 @@
 'use client'
-import React, {useEffect , useState}from "react";
-import axios from "axios";
-import { useRouter } from 'next/navigation'
-import { useCookies } from 'react-cookie';
 
-import DashboardPage from "@/components/dashbord/students/studentCoursesDashboard";
-import NavLayout from "@/components/navigation/navLayout";
-import LazyLoad from "@/components/loading/lazyLoading";
-export default function Dashboard() {
-  
-    const [cookies, setCookie,removeCookie] = useCookies(['jwt']);
-    const router = useRouter() ;
-    const [authinticate, setAuthinticate] = useState(false);
-  
-    useEffect(() => {
-  
-  
-      if (cookies.jwt) {
-          axios.get('/api/auth/jwtAuth',{
-          headers : {
-            "jwt" : cookies.jwt
-          }
-        })
-        .then(function(response) {
-          
-           if (response.data.authinticate) {
-             setAuthinticate(true);   
-           }else if (!response.data.authinticate){
-             setAuthinticate(false);   
-             removeCookie("jwt")
-             router.push("/login")
-            
-           }
-          //console.log(response)
-        }).catch(function(error) {
-          removeCookie("jwt")
-          router.push("/login")
-          console.log(error);
-          setAuthinticate(false);
-        });
-          }else{
-           removeCookie("jwt")
-            router.push("/login")
-          }
-        
-     }, [])
+import HomeContact from "@/components/homeComponents/HomeContact";
+import HomeFooter from "@/components/homeComponents/HomeFooter";
+import HomeIntro from "@/components/homeComponents/homeIntro";
+import HomeNavbar from "@/components/homeComponents/homeNav";
+import HomeNumbers from "@/components/homeComponents/homeNumber";
+import HomeServices from "@/components/homeComponents/homeServices";
 
-
-
-  return (
-    <>
-    {authinticate?
-  <NavLayout>
-  <DashboardPage />
-  </NavLayout>
-  :
-   <LazyLoad />
-   } 
-  </>
-  
-  );
-}
+export default function HomePage() {
+    return (
+      <div>
+        <HomeNavbar
+          theme="themeL"
+          darkLogoPath="/images/logo/oracle-logo.jpeg"
+          lightLogoPath="/images/logo/oracle-logo.jpeg"
+        />
+        <HomeIntro/>
+        <HomeServices/>
+        <HomeNumbers/>
+        <HomeContact/>
+        <HomeFooter/>
+      </div>
+    );
+  }

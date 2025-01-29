@@ -51,23 +51,24 @@ export default function studentDashboard({ searchquery }) {
     
     return (
       
-       <div>
-        <div  className="flex items-center gap-x-2 overflow-x-auto pb-2">
-          {categories.map((category,index) => (
-            <CategoryCard 
-              key={index}
-              category={category}
-              activeCategory={Activecategory}
-              handleCategory={handleCategory}
-            />
-            ))}
-          </div>
+       <div>{
+        // <div  className="flex items-center gap-x-2 overflow-x-auto pb-2">
+        //   {categories.map((category,index) => (
+        //     <CategoryCard 
+        //       key={index}
+        //       category={category}
+        //       activeCategory={Activecategory}
+        //       handleCategory={handleCategory}
+        //     />
+        //     ))}
+        //   </div>
+}
 
         <div className="grid sm:mt-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
          {filteredCourses.map((course) => (
            <CourseCard
              key={course._id}
-             id={"videos/"+course._id}
+             id={"student/videos/"+course._id}
              title={course.title}
              category={"course.category"}
              imageUrl={course.image || "/testlms.PNG"}

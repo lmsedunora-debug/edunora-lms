@@ -61,7 +61,7 @@ export default function Login() {
       console.log("Login Successful:", response.data.message);
       // Store token in a cookie 
       setCookie("jwt", token);  
-      router.push("/"); // Navigate to dashboard or home page
+      router.push("/student"); // Navigate to dashboard or home page
     })
     .catch((error) => {
       console.error("Login Error:", error);

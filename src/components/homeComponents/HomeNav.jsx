@@ -23,7 +23,7 @@ const HomeNavbar = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
 
         {/* Navigation Links */}
         <div className="flex flex-col lg:flex-row items-center space-y-2 lg:space-y-0 lg:space-x-8">
-          <Link href="/" className="text-base hover:text-yellow-500">
+          <Link href="/student/login" className="text-base hover:text-yellow-500">
             Student
           </Link>
           <Link href="/teacher/login" className="text-base hover:text-yellow-500">

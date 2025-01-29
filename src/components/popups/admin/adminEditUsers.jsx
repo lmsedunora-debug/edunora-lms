@@ -15,7 +15,7 @@ const AdminEditUser = ({ show, handleClose, userData, id ,fetchUsers }) => {
   // Sync formData with userData when userData changes
   useEffect(() => {
     if (userData) {
-        alert(userData);
+       // alert(userData);
       setFormData({
         name: userData.name || "",
         email: userData.email || "",

@@ -1,16 +1,15 @@
-
 'use client'
-import DashboardPage from "@/components/dashbord/students/studentvideoDashboard";
-import NavLayout from "@/components/navigation/navLayout";
-
 import React, {useEffect , useState}from "react";
 import axios from "axios";
 import { useRouter } from 'next/navigation'
 import { useCookies } from 'react-cookie';
-import LazyLoad from "@/components/loading/lazyLoading";
 
+import DashboardPage from "@/components/dashbord/students/studentCoursesDashboard";
+import NavLayout from "@/components/navigation/navLayout";
+import LazyLoad from "@/components/loading/lazyLoading";
 export default function Dashboard() {
-  const [cookies, setCookie,removeCookie] = useCookies(['jwt']);
+  
+    const [cookies, setCookie,removeCookie] = useCookies(['jwt']);
     const router = useRouter() ;
     const [authinticate, setAuthinticate] = useState(false);
   
@@ -30,35 +29,35 @@ export default function Dashboard() {
            }else if (!response.data.authinticate){
              setAuthinticate(false);   
              removeCookie("jwt")
-             router.push("/login")
+             router.push("/student/login")
             
            }
           //console.log(response)
         }).catch(function(error) {
           removeCookie("jwt")
-          router.push("/login")
+          router.push("/student/login")
           console.log(error);
           setAuthinticate(false);
         });
           }else{
            removeCookie("jwt")
-            router.push("/login")
+            router.push("/student/login")
           }
         
-     }, [])  
+     }, [])
 
 
 
   return (
+    <>
+    {authinticate?
+  <NavLayout>
+  <DashboardPage />
+  </NavLayout>
+  :
+   <LazyLoad />
+   } 
+  </>
   
-   <>
-   {authinticate?
-   <NavLayout>
-   <DashboardPage />
-   </NavLayout>
-   :
-  <LazyLoad />}
- 
- </>
   );
 }
