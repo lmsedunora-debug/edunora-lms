@@ -131,7 +131,7 @@ const AdminEditUser = ({ show, handleClose, userData, id ,fetchUsers }) => {
             </button>
             <button
               type="submit"
-              className="bg-indigo-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-indigo-700"
+              className="bg-indigo-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-yellow-500"
             >
               Update
             </button>

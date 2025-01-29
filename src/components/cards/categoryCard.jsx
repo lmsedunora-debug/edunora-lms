@@ -28,7 +28,7 @@ useEffect(() => {
 
     return(
         <button
-        className={` py-2 px-3 text-sm border  rounded-full flex items-center gap-x-1 hover:border-pink-700 transition ${Active? " border-pink-700 ": "border-slate-200"} bg-pink-200/20 text-pink-800`} 
+        className={` py-2 px-3 text-sm border  rounded-full flex items-center gap-x-1 hover:border-yellow-700 transition ${Active? " border-pink-700 ": "border-slate-200"} bg-yellow-500/20 text-yellow-500`} 
         type="button"
         onClick={()=>{handleCategory(category)}}
       >

@@ -10,6 +10,8 @@ import { useRouter } from 'next/navigation';
 import { useCookies } from 'react-cookie';
 import EnrollmentByPhone from "@/components/Forms/userAnalysis"; // Modal component import
 import { BsGraphUp } from "react-icons/bs";
+import { FaWhatsapp } from "react-icons/fa6";
+
 
 export default function Navbar() {
   const [toggle, settoggle] = useState(true);
@@ -113,6 +115,21 @@ export default function Navbar() {
                 <span className="ml-3 mt-[5px] text-2xl sm:text-base">Analytics</span>
               </Link>
             </li>
+
+            <li>
+              <Link
+                href="https://wa.me/201092041291"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+              >
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+                  <FaWhatsapp size={23} />
+                </div>
+                <span className="flex-1 ml-3 text-2xl sm:text-base whitespace-nowrap">Chat on WhatsApp</span>
+              </Link>
+            </li>
+
 
             <li>
               <Link href="/admin/login" onClick={handleSignOut} className="sm:hidden flex absolute bottom-10 items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">

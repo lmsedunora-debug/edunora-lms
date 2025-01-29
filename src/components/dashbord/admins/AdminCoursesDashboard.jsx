@@ -74,14 +74,14 @@ const AdminCoursesDashboard = () => {
         />
         <button
           onClick={() => setAddModalOpen(true)}
-          className="text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-2.5"
+          className="text-black-700 hover:text-white border border-yellow-500 hover:bg-yellow-500 font-medium rounded-lg text-sm px-5 py-2.5"
         >
           Add Course
         </button>
       </div>
 
       {/* Courses Table */}
-      <table className="w-full border-collapse border border-gray-300">
+      <table className="w-full border-collapse border border-yellow-300">
         <thead>
           <tr>
             <th className="border p-2">Title</th>
@@ -108,7 +108,7 @@ const AdminCoursesDashboard = () => {
                 <td className="border p-2 flex gap-2">
                   <button
                     onClick={() => handleEditClick({ ...course })}
-                    className="text-blue-500"
+                    className="text-yellow-500"
                   >
                     <FaEdit />
                   </button>
@@ -127,7 +127,7 @@ const AdminCoursesDashboard = () => {
 
       {/* Modal for Add Course */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 bg-gray-600 bg-opacity-50 flex justify-center items-center">
+        <div className="fixed inset-0 bg-gray-500 bg-opacity-50 flex justify-center items-center">
           <div className="bg-white p-6 rounded-lg w-[90%] max-w-md">
             
             <div className="flex items-center justify-between mb-6">

@@ -162,7 +162,7 @@ const TeacherVideoCreation = ({ teacherId, onClose, onVideoCreated }) => {
         className={`w-full px-4 py-2 rounded-lg ${
           loading
             ? "bg-gray-400 cursor-not-allowed"
-            : "text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800"
+            : "text-black-700 hover:text-white border border-yellow-500 hover:bg-yellow-500"
         }`}
         disabled={loading}
       >

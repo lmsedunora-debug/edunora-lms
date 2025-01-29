@@ -20,14 +20,14 @@ export default function VideoCard({videoId, urlToNavigate, title, category, imag
       {/* Video Info */}
       <div className="flex-1">
         <h3 className="text-lg font-semibold truncate">{title}</h3>
-        <p className="text-sm text-gray-600 mt-1">{category}</p>
-        <p className="text-sm text-gray-500 mt-1">{duration}</p>
+        <p className="text-sm text-yellow-500 mt-1">{category}</p>
+        <p className="text-sm text-yellow-500 mt-1">{duration}</p>
       </div>
 
       {/* Action Button */}
       <button
           onClick={() => setIsModalOpen(true)}
-          className="px-4 py-2 text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
+          className="px-4 py-2 text-sm text-white bg-yellow-500 rounded-lg hover:bg-yellow-500 transition"
         >
           Enroll
         </button>

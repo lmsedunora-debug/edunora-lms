@@ -88,7 +88,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
               title="title"
               value={formData.title}
               onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
               required
             />
           </div>
@@ -99,7 +99,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
               title="description"
               value={formData.description}
               onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
               required
             />
           </div>
@@ -118,7 +118,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
               type="file"
               accept="image/*"
               onChange={handleImageChange}
-              className="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+              className="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:bg-yellow-50 file:text-yellow-500 hover:file:bg-yellow-500"
             />
           </div>
           
@@ -132,7 +132,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
             </button>
             <button
               type="submit"
-              className="bg-indigo-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-indigo-700"
+              className="bg-yellow-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-yellow-500"
             >
               Update
             </button>

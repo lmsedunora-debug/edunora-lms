@@ -121,7 +121,7 @@ const TeacherEditVideo = ({ show, handleClose, videoData, id, fetchVideos , teac
             name="title"
             value={formData.title}
             onChange={handleChange}
-            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
             required
           />
         </div>
@@ -133,7 +133,7 @@ const TeacherEditVideo = ({ show, handleClose, videoData, id, fetchVideos , teac
             name="description"
             value={formData.description}
             onChange={handleChange}
-            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-yellow-500 sm:text-sm"
             rows={3}
             required
           />
@@ -146,7 +146,7 @@ const TeacherEditVideo = ({ show, handleClose, videoData, id, fetchVideos , teac
             name="courseId"
             value={formData.courseId}
             onChange={handleChange}
-            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
             required
              >
             <option value="" disabled>
@@ -168,7 +168,7 @@ const TeacherEditVideo = ({ show, handleClose, videoData, id, fetchVideos , teac
             value={formData.youtubeLink}
             onChange={handleChange}
             placeholder="Enter YouTube video link"
-            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
             required
           />
         </div>
@@ -182,12 +182,12 @@ const TeacherEditVideo = ({ show, handleClose, videoData, id, fetchVideos , teac
             value={numberOfCodes}
             onChange={handleCodesChange}
             placeholder="Enter number of access codes"
-            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
           />
           <button
           type="button"
           onClick={handleDetailsPage}
-          className="mt-4 bg-indigo-600 text-white px-6 py-2 rounded-md shadow-sm hover:bg-indigo-700"
+          className="mt-4 bg-indigo-600 text-white px-6 py-2 rounded-md shadow-sm hover:bg-yellow-500"
         > see All Video Details </button>
         </div>
         {/* See All details Button */}
@@ -206,7 +206,7 @@ const TeacherEditVideo = ({ show, handleClose, videoData, id, fetchVideos , teac
             type="file"
             accept="image/*"
             onChange={handleImageChange}
-            className="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+            className="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:bg-indigo-50 file:text-yellow-500 hover:file:bg-yellow-500"
           />
         </div>
       </div>
@@ -221,7 +221,7 @@ const TeacherEditVideo = ({ show, handleClose, videoData, id, fetchVideos , teac
         </button>
         <button
           type="submit"
-          className="bg-indigo-600 text-white px-6 py-2 rounded-md shadow-sm hover:bg-indigo-700"
+          className="bg-yellow-500 text-white px-6 py-2 rounded-md shadow-sm hover:bg-yellow-500"
         >
           Update
         </button>
