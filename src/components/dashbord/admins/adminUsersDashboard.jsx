@@ -99,7 +99,7 @@ const AdminUserDashboard = () => {
         />
         <button
           onClick={() => setIsRegisterPopupOpen(true)}
-          className="text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800"
+          className="text-yellow-500 hover:text-white border border-yellow-700 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-yellow-500 dark:focus:ring-yellow-800"
         >
           Add User
         </button>
@@ -145,7 +145,7 @@ const AdminUserDashboard = () => {
               <td className="border p-2 flex gap-2">
                 <button
                   onClick={() => handleEditClick({ ...user })}
-                  className="text-blue-500"
+                  className="text-yellow-500"
                 >
                   <FaEdit />
                 </button>
@@ -166,7 +166,7 @@ const AdminUserDashboard = () => {
         {/* Jump to First Page Button */}
         <button
           onClick={goToFirstPage}
-          className="text-blue-700 hover:text-white p-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm"
+          className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
         >
           <MdKeyboardDoubleArrowLeft />
         </button>
@@ -174,7 +174,7 @@ const AdminUserDashboard = () => {
         {/* Previous Page Button */}
         <button
           onClick={prevPage}
-          className="text-blue-700 hover:text-white p-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm"
+          className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
           disabled={currentPage === 1}
         >
           <MdKeyboardArrowLeft />
@@ -188,8 +188,8 @@ const AdminUserDashboard = () => {
               onClick={() => goToPage(index + 1)}
               className={`px-3 py-1 rounded-lg ${
                 currentPage === index + 1
-                  ? "bg-blue-700 text-white"
-                  : "bg-gray-200 text-gray-700"
+                  ? "bg-yellow-500 text-white"
+                  : "bg-yellow-500 text-gray-700"
               }`}
             >
               {index + 1}
@@ -200,7 +200,7 @@ const AdminUserDashboard = () => {
         {/* Next Page Button */}
         <button
           onClick={nextPage}
-          className="text-blue-700 hover:text-white p-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm"
+          className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-600 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
           disabled={currentPage * usersPerPage >= filteredUsers.length}
         >
           <MdKeyboardArrowRight />
@@ -209,7 +209,7 @@ const AdminUserDashboard = () => {
         {/* Jump to Last Page Button */}
         <button
           onClick={goToLastPage}
-          className="text-blue-700 hover:text-white p-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm"
+          className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
         >
           <MdKeyboardDoubleArrowRight />
         </button>

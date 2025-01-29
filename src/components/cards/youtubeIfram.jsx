@@ -93,7 +93,7 @@ function YoutubeIfram({
 
       {/* Fullscreen toggle button */}
       <button
-        className={` ${isFullscreen ? "px-5 py-2.5" : "px-6 py-2.5"} absolute bg-black text-white  text-xs rounded`}
+        className={` ${isFullscreen ? "px-5 py-2.5" : "px-6 py-2.5"} absolute bg-yellow-500 text-white  text-xs rounded`}
         style={{
           bottom: 1,
           right: 8,

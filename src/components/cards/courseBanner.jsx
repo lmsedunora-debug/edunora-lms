@@ -35,9 +35,9 @@ export default function CourseBanner({ title, description, teacherName, bannerIm
 
       {/* Right: Content */}
       <div className="flex flex-col justify-center p-6 md:w-1/2">
-        <h1 className="text-2xl md:text-4xl font-bold text-gray-800">{title}</h1>
-        <p className="mt-4 text-gray-600 text-sm md:text-base">{description}</p>
-        <p className="mt-6 text-gray-700 font-semibold text-sm md:text-lg">
+        <h1 className="text-2xl md:text-4xl font-bold text-yellow-500">{title}</h1>
+        <p className="mt-4 text-yellow-500 text-sm md:text-base">{description}</p>
+        <p className="mt-6 text-yellow-500 font-semibold text-sm md:text-lg">
           Instructor: {teacherName}
         </p>
       </div>

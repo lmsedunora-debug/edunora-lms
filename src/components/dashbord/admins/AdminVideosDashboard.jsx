@@ -74,7 +74,7 @@ const AdminVideosDashboard = () => {
         />
         <button
           onClick={() => setAddModalOpen(true)}
-          className="text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-2.5"
+          className="text-balck-700 hover:text-white border border-yellow-500 hover:bg-yellow-600 font-medium rounded-lg text-sm px-5 py-2.5"
         >
           Add video
         </button>

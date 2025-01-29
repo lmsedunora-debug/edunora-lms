@@ -123,7 +123,7 @@ const AdminEditVideo = ({ show, handleClose, videoData, id, fetchVideos }) => {
             name="title"
             value={formData.title}
             onChange={handleChange}
-            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-yellow-500 sm:text-sm"
             required
           />
         </div>
@@ -190,7 +190,7 @@ const AdminEditVideo = ({ show, handleClose, videoData, id, fetchVideos }) => {
           <button
           type="button"
           onClick={handleDetailsPage}
-          className="mt-4 bg-indigo-600 text-white px-6 py-2 rounded-md shadow-sm hover:bg-indigo-700"
+          className="mt-4 bg-indigo-600 text-white px-6 py-2 rounded-md shadow-sm hover:bg-yellow-500"
         > see All Video Details </button>
         </div>
         {/* See All details Button */}
@@ -224,7 +224,7 @@ const AdminEditVideo = ({ show, handleClose, videoData, id, fetchVideos }) => {
         </button>
         <button
           type="submit"
-          className="bg-indigo-600 text-white px-6 py-2 rounded-md shadow-sm hover:bg-indigo-700"
+          className="bg-indigo-600 text-white px-6 py-2 rounded-md shadow-sm hover:bg-yellow-500"
         >
           Update
         </button>

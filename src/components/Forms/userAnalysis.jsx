@@ -52,7 +52,7 @@ const EnrollmentByPhone = ({ closePopup }) => {
           />
           <button
             type="submit"
-            className="text-blue-700 hover:text-white p-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm"
+            className="text-black-700 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
           >
             Search
           </button>
@@ -97,7 +97,7 @@ const EnrollmentByPhone = ({ closePopup }) => {
         {/* Close Button (Go Back) */}
         <button
           onClick={closePopup} // Close the popup by calling the closePopup function
-          className="mt-5 text-blue-700 hover:text-white p-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full"
+          className="mt-5 text-black-700 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm w-full"
         >
           Go Back
         </button>

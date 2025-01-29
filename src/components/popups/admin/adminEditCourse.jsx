@@ -170,7 +170,7 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
             </button>
             <button
               type="submit"
-              className="bg-indigo-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-indigo-700"
+              className="bg-yellow-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-yellow-500"
             >
               Update
             </button>
