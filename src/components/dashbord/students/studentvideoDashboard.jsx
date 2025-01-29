@@ -31,7 +31,7 @@ export default function video({searchquery}) {
     };
 
     useEffect(() => {
-
+ 
       const courseId = extractLastUrl(pathname);
       axios.get(`/api/videos/course/${courseId}` ).then(function(response) {
         setCourse(response.data.Course)
@@ -75,11 +75,11 @@ export default function video({searchquery}) {
         title={Course?.title || "loading..." }
         description={Course?.description || "loading..."}
         teacherName={Teacher?.name || "loading..."}
-        bannerImageUrl={ "/testlms.PNG"}
+        bannerImageUrl={Course?.image|| "/testlms.PNG"}
       />
         
 
-        <div className="flex flex-col gap-4 mt-4">
+        <div className="grid sm:mt-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
          {filteredVideos?.map((video) => (
            /*<CourseCard
              key={video._id}
@@ -94,9 +94,8 @@ export default function video({searchquery}) {
              videoId={video._id}
              urlToNavigate={"video/"+video._id}
              title={video.title}
-             category={"course.category"}
-             imageUrl={"/testlms.PNG"}
-             duration={"course.duration"}
+             description={video.description}
+             imageUrl={video.image || "/testlms.PNG"}
             />
             
           ))}
