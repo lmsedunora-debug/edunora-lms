@@ -11,8 +11,25 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
   });
   const [imagePreview, setImagePreview] = useState(""); // For displaying the current or new image
   const [newImage, setNewImage] = useState(null); // To store the new uploaded image
+  const [teachers, setTeachers] = useState([]); // To store Teachers 
+  
 
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const response = await axios.get(`/api/teachers`);
+        if (response.status === 200) {
+          setTeachers(response.data); // Update courses state
+        } else {
+          throw new Error("Failed to fetch courses");
+        }
+      } catch (error) {
+        setErrorMessage(error.response?.data?.message || error.message);
+      }
+    };
 
+    fetchCourses();
+  }, []);
   // Sync formData with courseData when courseData changes
   useEffect(() => {
     if (courseData) {
@@ -103,17 +120,27 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
               required
             />
           </div>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Teacher Id</label>
-            <input
-              type="text"
-              title="teacherId"
-              value={formData.teacherId}
-              onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-              required
-            />
-          </div>
+    
+          {/* teacher email Dropdown */}
+         <div className="mb-4" >
+              <label className="block text-sm font-medium text-gray-700">Teacher Email</label>
+              <select
+            name="teacherId"
+            value={formData.teacherId}
+            onChange={handleChange}
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            required
+             >
+            <option value="" disabled>
+             Select a Teacher
+            </option>
+          {teachers.map((teacher) => (
+           <option key={teacher._id} value={teacher._id}>
+            {teacher.email}
+            </option>
+            ))}
+            </select>
+            </div>
 
            {/* Image Section */}
            <div className="mb-4">

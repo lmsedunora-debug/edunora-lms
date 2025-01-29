@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react";
+import React, { useState ,useEffect} from "react";
 import axios from "axios";
 
 const CourseCreationForm = ({ onClose, onCourseCreated }) => {
@@ -13,6 +13,26 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [file, setFile] = useState(null);
+  const [teachers, setTeachers] = useState([]); // To store Teachers 
+
+  // Fetch courses for the teacher on component mount
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const response = await axios.get(`/api/teachers`);
+        if (response.status === 200) {
+          setTeachers(response.data); // Update courses state
+        } else {
+          throw new Error("Failed to fetch courses");
+        }
+      } catch (error) {
+        setErrorMessage(error.response?.data?.message || error.message);
+      }
+    };
+
+    fetchCourses();
+  }, []);
+
 
   // Handle input changes for course details
   const handleChange = (e) => {
@@ -97,17 +117,25 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
       </div>
 
       <div>
-        <label className="block text-gray-600 font-medium mb-1">Teacher ID</label>
-        <input
-          type="text"
+        <label className="block text-gray-600 font-medium mb-1">Teacher Email </label>
+        <select
           name="teacherId"
           value={courseData.teacherId}
           onChange={handleChange}
-          placeholder="Enter teacher ID"
           className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
           required
-        />
+        >
+          <option value="" disabled>
+            Select a teacher
+          </option>
+          {teachers.map((teacher) => (
+            <option key={teacher.email} value={teacher._id}>
+              {teacher.email}
+            </option>
+          ))}
+        </select>
       </div>
+
       
 
       <div>
