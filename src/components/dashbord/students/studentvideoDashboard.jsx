@@ -92,7 +92,7 @@ export default function video({searchquery}) {
             <VideoCard
              key={video._id}
              videoId={video._id}
-             urlToNavigate={"video/"+video._id}
+             urlToNavigate={"/student/video/"+video._id}
              title={video.title}
              description={video.description}
              imageUrl={video.image || "/testlms.PNG"}

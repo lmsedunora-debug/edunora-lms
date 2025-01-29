@@ -8,6 +8,7 @@ import * as FiIcons from 'react-icons/fi';
 import * as CgIcons from 'react-icons/cg';
 import * as RxIcons from 'react-icons/rx';
 import * as Io5Icons from 'react-icons/io5';
+import { FaWhatsapp } from "react-icons/fa6";
 
 
 import { useRouter } from 'next/navigation'
@@ -39,8 +40,8 @@ export default function Navbar() {
 
   function handleSignOut() {
    removeCookie("jwt");
-   alert("fonnee");
-   router.push("/login");
+   //alert("fonnee");
+   router.push("/student/login");
    
    
  }
@@ -86,7 +87,7 @@ export default function Navbar() {
 
 <aside id="default-sidebar" className={`fixed top-0 left-0 z-50 w-64 h-[100%] sm:h-screen transition-transform ${toggle?"-translate-x-full":""} sm:translate-x-0`} aria-label="Sidebar">
    <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
-     <Link  href="/" className="flex items-center sm:pl-2.5 sm:mt-0 mt-3.5 mb-3">
+     <Link  href="/student" className="flex items-center sm:pl-2.5 sm:mt-0 mt-3.5 mb-3">
          <img src="/images/logo/oracle-logo.jpeg" className="h-24 pl-4 ml-[-20px] sm:mr-3 sm:h-16" alt="Oracle Logo" />
          <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">Oracle</span>
      </Link>
@@ -110,24 +111,13 @@ export default function Navbar() {
             </Link>
          </li>
          <li>
-            <Link href="/" className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+            <Link href="/student" className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
             <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
               
             <DashboardIcon size={25} />
 
               </div>
                <span className="ml-3 mt-[5px] text-2xl sm:text-base">Dashboard</span>
-            </Link>
-         </li>
-         <li>
-            <Link href="#" className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-            <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
-              
-              <PricingIcon size={25} />
-  
-                </div>
-                
-               <span className="ml-3 mt-[5px] text-2xl sm:text-base">Plans</span>
             </Link>
          </li>
          <li>
@@ -141,7 +131,20 @@ export default function Navbar() {
             </Link>
          </li>
          <li>
-            <Link href="/login" onClick={handleSignOut} className="sm:hidden flex absolute bottom-10 items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+              <Link
+                href="https://wa.me/201092041291"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+              >
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+                  <FaWhatsapp size={23} />
+                </div>
+                <span className="flex-1 ml-3 text-2xl sm:text-base whitespace-nowrap">Chat on WhatsApp</span>
+              </Link>
+            </li>
+         <li>
+            <Link href="/student/login" onClick={handleSignOut} className="sm:hidden flex absolute bottom-10 items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
               { 
               //<svg className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
                  // <path d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.96 2.96 0 0 0 .13 5H5Z"/>
