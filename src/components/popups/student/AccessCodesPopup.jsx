@@ -46,7 +46,7 @@ export default function AccessCodesPopup({ videoId, isOpen, setIsModalOpen }) {
         });
 
         // Redirect the user to the video page
-        router.push(`/video/${videoId}`);
+        router.push(`/student/video/${videoId}`);
       }
     } catch (error) {
       setErrorMassage("Access Code Denied");
