@@ -10,6 +10,8 @@ export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [authinticate, setAuthinticate] = useState(false);
+    const [errorMessage, setErrorMessage] = useState(""); // State for error message
+
 
     const [cookies, setCookie] = useCookies(['jwt']);
     const router = useRouter()
@@ -27,6 +29,8 @@ export default function Login() {
 
      function handleLogin(event) {
       event.preventDefault();
+      setErrorMessage("");
+
 
       axios.post('/api/auth/admin/login', { email, password })
     .then((response) => {
@@ -38,6 +42,8 @@ export default function Login() {
     })
     .catch((error) => {
       console.error("Login Error:", error);
+      setErrorMessage("Invalid email or password. Please try again.");
+
       // Handle error UI updates if necessary
     });
     }
@@ -88,11 +94,6 @@ export default function Login() {
                   <label htmlFor="password" className="block text-sm font-medium leading-6 text-gray-900">
                     Password
                   </label>
-                  <div className="text-sm">
-                    <a href="#" className="font-semibold text-indigo-600 hover:text-indigo-500">
-                      Forgot password?
-                    </a>
-                  </div>
                 </div>
                 <div className="mt-2">
                   <input
@@ -106,6 +107,10 @@ export default function Login() {
                   />
                 </div>
               </div>
+               {/* Error Message Display */}
+               {errorMessage && (
+                        <p className="text-red-500 text-sm mt-2 text-center">{errorMessage}</p>
+                    )}
   
               <div>
                 <button
