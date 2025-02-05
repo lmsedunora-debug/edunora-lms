@@ -50,7 +50,7 @@ const truncatedDescription = description.length > 100 ? description.slice(0, 100
           {description.length > 100 && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="text-blue-500 text-xs ml-1 hover:underline"
+              className="text-black-500 text-xs ml-1 hover:underline"
             >
               {isExpanded ? "See Less" : "...See More"}
             </button>
@@ -62,7 +62,7 @@ const truncatedDescription = description.length > 100 ? description.slice(0, 100
       <div className="flex justify-center mt-3" >
       <button
           onClick={() => setIsModalOpen(true)}
-          className="px-6 py-2  text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
+          className="px-6 py-2  text-sm text-white bg-yellow-500 rounded-lg hover:bg-yellow-600 transition"
         >
           Enroll
         </button>

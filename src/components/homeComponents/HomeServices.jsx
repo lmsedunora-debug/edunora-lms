@@ -31,28 +31,28 @@ const servicesData = [
 const HomeServices = () => {
   return (
     <section className="py-16 bg-white">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center mb-12">
-          <h6 className="text-gray-500 text-lg uppercase tracking-widest">Our Services</h6>
-          <h3 className="text-4xl font-bold text-gray-900">
+          <h6 className="text-gray-500 text-sm sm:text-base uppercase tracking-widest">Our Services</h6>
+          <h3 className="text-2xl sm:text-4xl font-bold text-gray-900">
             <span className="text-yellow-500">Empowering Learning</span> Through Innovation.
           </h3>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
           {servicesData.map((service) => (
-            <div key={service.id} className="bg-white shadow-lg rounded-xl p-8 flex items-center border border-gray-200 h-52">
+            <div key={service.id} className="bg-white shadow-lg rounded-xl p-6 md:p-8 flex items-center border border-gray-200 h-auto">
               {/* Icon */}
-              <div className="w-20 h-20 flex items-center justify-center bg-yellow-100 rounded-full mr-6">
+              <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center bg-yellow-100 rounded-full mr-6">
                 {service.icon}
               </div>
 
-              {/* Service Content - Fully Centered */}
+              {/* Service Content */}
               <div className="flex flex-col justify-center">
-                <h6 className="text-xl font-semibold text-gray-800">{service.title}</h6>
-                <p className="text-gray-600 text-lg mt-2">{service.content}</p>
+                <h6 className="text-lg md:text-xl font-semibold text-gray-800">{service.title}</h6>
+                <p className="text-sm sm:text-base md:text-lg text-gray-600 mt-2">{service.content}</p>
               </div>
             </div>
           ))}

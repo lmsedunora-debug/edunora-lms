@@ -87,91 +87,88 @@ const AdminUserDashboard = () => {
   const totalPages = Math.ceil(filteredUsers.length / usersPerPage); // Calculate total pages
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">User Management</h1>
-      <div className="flex justify-between items-center">
+    <div className="p-4 sm:p-6">
+      <h1 className="text-xl md:text-3xl font-bold mb-4">User Management</h1>
+  
+      {/* Filter and Add User Section */}
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
         <input
           type="text"
           placeholder="Filter by name, role, or email"
-          className="border p-2 mb-4 w-[48%]"
+          className="border p-2 w-full sm:w-[48%] text-base md:text-lg"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         />
         <button
           onClick={() => setIsRegisterPopupOpen(true)}
-          className="text-yellow-500 hover:text-white border border-yellow-700 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-yellow-500 dark:focus:ring-yellow-800"
+          className="text-yellow-500 hover:text-white border border-yellow-700 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:border-yellow-500 dark:text-yellow-500 dark:hover:text-white dark:hover:bg-yellow-500 dark:focus:ring-yellow-600"
         >
           Add User
         </button>
       </div>
-
+  
+      {/* Popup */}
       {isRegisterPopupOpen && (
         <ChooseRolePopup onClose={() => setIsRegisterPopupOpen(false)} />
       )}
-
+  
       {/* User Table */}
-      <table className="w-full border-collapse border border-gray-300">
-        <thead>
-          <tr>
-            {columns.map((column) => (
-              <th key={column} className="border p-2">
-                {column.charAt(0).toUpperCase() + column.slice(1)}
-              </th>
-            ))}
-            <th className="border p-2">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {currentUsers.map((user) => (
-            <tr key={user._id}>
+      <div className="overflow-x-auto">
+        <table className="min-w-full border-collapse border border-gray-300">
+          <thead>
+            <tr>
               {columns.map((column) => (
-                <td key={column} className="border p-2">
-                  {/* Check if the column is 'parentContact' */}
-                  {column === 'parentContact'
-                    ? user.role === 'student'
-                      ? user[column] !== null && user[column] !== undefined
-                        ? user[column]
-                        : 'null' // Display 'null' if no parentContact for student
-                      : 'null' // Display 'null' for non-student roles (teacher, admin)
-                    : Array.isArray(user[column]) // Check if the field is an array
-                    ? user[column].length > 0
-                      ? user[column].join(', ') // Join array elements into a string
-                      : 'null'
-                    : user[column] !== null && user[column] !== undefined
-                    ? user[column]
-                    : 'null'}
-                </td>
+                <th key={column} className="border p-2 text-base md:text-lg">
+                  {column.charAt(0).toUpperCase() + column.slice(1)}
+                </th>
               ))}
-              <td className="border p-2 flex gap-2">
-                <button
-                  onClick={() => handleEditClick({ ...user })}
-                  className="text-yellow-500"
-                >
-                  <FaEdit />
-                </button>
-                <button
-                  onClick={() => deleteUser(user._id)}
-                  className="text-red-500"
-                >
-                  <FaTrash />
-                </button>
-              </td>
+              <th className="border p-2 text-base md:text-lg">Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-
+          </thead>
+          <tbody>
+            {currentUsers.map((user) => (
+              <tr key={user._id}>
+                {columns.map((column) => (
+                  <td key={column} className="border p-2 text-sm md:text-base">
+                    {column === "parentContact"
+                      ? user.role === "student"
+                        ? user[column] || "null"
+                        : "null"
+                      : Array.isArray(user[column])
+                      ? user[column].length > 0
+                        ? user[column].join(", ")
+                        : "null"
+                      : user[column] || "null"}
+                  </td>
+                ))}
+                <td className="border p-2 flex gap-2 text-sm md:text-base">
+                  <button
+                    onClick={() => handleEditClick({ ...user })}
+                    className="text-yellow-500"
+                  >
+                    <FaEdit />
+                  </button>
+                  <button
+                    onClick={() => deleteUser(user._id)}
+                    className="text-red-500"
+                  >
+                    <FaTrash />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+  
       {/* Pagination Controls */}
-      <div className="flex justify-end items-center mt-4 space-x-2">
-        {/* Jump to First Page Button */}
+      <div className="flex justify-between sm:justify-end items-center mt-4 space-x-2 flex-wrap">
         <button
           onClick={goToFirstPage}
           className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
         >
           <MdKeyboardDoubleArrowLeft />
         </button>
-
-        {/* Previous Page Button */}
         <button
           onClick={prevPage}
           className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
@@ -179,8 +176,6 @@ const AdminUserDashboard = () => {
         >
           <MdKeyboardArrowLeft />
         </button>
-
-        {/* Page Numbers */}
         <div className="flex gap-2">
           {[...Array(totalPages)].map((_, index) => (
             <button
@@ -196,8 +191,6 @@ const AdminUserDashboard = () => {
             </button>
           ))}
         </div>
-
-        {/* Next Page Button */}
         <button
           onClick={nextPage}
           className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-600 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
@@ -205,8 +198,6 @@ const AdminUserDashboard = () => {
         >
           <MdKeyboardArrowRight />
         </button>
-
-        {/* Jump to Last Page Button */}
         <button
           onClick={goToLastPage}
           className="text-yellow-500 hover:text-white p-2 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-500 font-medium rounded-lg text-sm"
@@ -214,7 +205,8 @@ const AdminUserDashboard = () => {
           <MdKeyboardDoubleArrowRight />
         </button>
       </div>
-
+  
+      {/* Edit User Modal */}
       <AdminEditUser
         show={isEditModalOpen}
         handleClose={() => setEditModalOpen(false)}
@@ -224,6 +216,8 @@ const AdminUserDashboard = () => {
       />
     </div>
   );
+  
+  
 };
 
 export default AdminUserDashboard;

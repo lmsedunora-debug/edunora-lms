@@ -49,7 +49,7 @@ export default function Dashboard() {
           axios.get(`/api/videos/getById/${videoId}`)
               .then(function (response) {
                   if (response.data) {
-                      alert(JSON.stringify(response.data));
+                      //alert(JSON.stringify(response.data));
                       setVideoData(response.data);
                   }
               })

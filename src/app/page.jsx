@@ -1,5 +1,6 @@
 'use client'
 
+import Faq from "@/components/homeComponents/faq";
 import HomeContact from "@/components/homeComponents/HomeContact";
 import HomeFooter from "@/components/homeComponents/HomeFooter";
 import HomeIntro from "@/components/homeComponents/HomeIntro";
@@ -12,13 +13,14 @@ export default function HomePage() {
       <div>
         <HomeNavbar
           theme="themeL"
-          darkLogoPath="/images/logo/oracle-logo.jpeg"
-          lightLogoPath="/images/logo/oracle-logo.jpeg"
+          darkLogoPath="/images/logo/oracle-logo.png"
+          lightLogoPath="/images/logo/oracle-logo.png"
         />
         <HomeIntro/>
         <HomeServices/>
         <HomeNumbers/>
-        <HomeContact/>
+        <Faq/>
+        <HomeContact/>        
         <HomeFooter/>
       </div>
     );
