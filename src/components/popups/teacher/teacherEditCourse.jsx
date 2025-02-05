@@ -8,6 +8,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
     title: "",
     description: "",
     teacherId: "",
+    grade:"",
   });
   const [imagePreview, setImagePreview] = useState(""); // For displaying the current or new image
   const [newImage, setNewImage] = useState(null); // To store the new uploaded image
@@ -22,6 +23,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
         title: courseData.title || "",
         description: courseData.description || "",
         teacherId: courseData.teacherId || "",
+        grade: courseData.grade || "",
       });
       
       if (courseData.image && courseData.image.data) {
@@ -46,6 +48,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
       formDataToSend.append("title", formData.title);
       formDataToSend.append("description", formData.description);
       formDataToSend.append("teacherId", formData.teacherId);
+      formDataToSend.append("grade", formData.grade);
 
       if (newImage) {
         formDataToSend.append("image", newImage); // Append the new image if uploaded
@@ -103,6 +106,30 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
               required
             />
           </div>
+          {/* Grade Selection */}
+  <div>
+    <label className="block text-gray-600 font-medium mb-1">Choose Grade</label>
+    <select
+      name="grade"
+      title="grade"
+      value={formData.grade}
+      onChange={handleChange}
+      className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+      required
+    >
+      <option value="" disabled>
+        Select a grade
+      </option>
+      <option value="middle_1">Middle 1</option>
+      <option value="middle_2">Middle 2</option>
+      <option value="middle_3">Middle 3</option>
+      <option value="senior_1">Senior 1</option>
+      <option value="senior_2">Senior 2</option>
+      <option value="senior_3">Senior 3</option>
+    </select>
+  </div>
+    {/*  End Grade  */ }
+
 
            {/* Image Section */}
            <div className="mb-4">

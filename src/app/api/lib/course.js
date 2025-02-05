@@ -6,6 +6,7 @@ const courseSchema = new mongoose.Schema({
     description: { type: String, required: false },
     teacherId: { type: mongoose.Schema.Types.ObjectId, ref: 'teacher', required: true },
     createdAt: { type: Date, default: Date.now },
+    grade: { type: String, required: false },
     image: {
        data: Buffer, // Store the binary data of the image
        contentType: String, // Store the MIME type of the image (e.g., "image/jpeg", "image/png")

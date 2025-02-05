@@ -4,16 +4,16 @@ import axios from "axios";
 import { useRouter } from 'next/navigation'
 import { useCookies } from 'react-cookie';
 import TeacherNavLayout from "@/components/navigation/teacherNavigation/teacherNavLayout";
-//import NavLayout from "@/components/navigation/adminNavigation/adminNavLayout";
 import LazyLoad from "@/components/loading/lazyLoading";
 import TeacherProfile from "@/components/profiles/teacherProfile";
-//import AdminUserDashboard from "@/components/dashbord/admins/adminUsersDashboard";
+import { jwtDecode } from "jwt-decode";
 export default function Dashboard() {
   
     const [cookies, setCookie,removeCookie] = useCookies(['jwt']);
     const router = useRouter() ;
     //const [authinticate, setAuthinticate] = useState(false);
     const [authinticate, setAuthinticate] = useState(true);
+    const [teacherData, SetTeacherData] = useState([]);
   
   
     useEffect(() => {
@@ -47,12 +47,38 @@ export default function Dashboard() {
           }
         
      }, [])
-     const teacherData = {
-        name: "John Doe",
-        email: "john.doe@example.com",
-        phoneNumber: "+123456789",
-        subjects: ["Math", "Science"],
-      };
+
+     useEffect(() => {
+      if(cookies.jwt){
+         const decodedJwt = jwtDecode(cookies.jwt);
+         const id = decodedJwt.id;
+
+
+         axios.get(`/api/teachers/getById/${id}`)
+           .then(function(response) {
+             
+              if (response.data) {
+                SetTeacherData(response.data);   
+                }
+             //console.log(response)
+           }).catch(function(error) {
+             console.log(error)
+             
+           });
+
+          }else{
+              removeCookie("jwt")
+              router.push("/teacher/login")
+             }
+         
+      
+    }, [])
+    //  const teacherData = {
+    //     name: "John Doe",
+    //     email: "john.doe@example.com",
+    //     phoneNumber: "+123456789",
+    //     subjects: ["Math", "Science"],
+    //   };
 
 
 

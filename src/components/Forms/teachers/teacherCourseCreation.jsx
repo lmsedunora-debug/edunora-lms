@@ -17,6 +17,7 @@ const TeacherCourseCreation = ({ onClose, onCourseCreated }) => {
     title: "",
     description: "",
     teacherId: teacherId,
+    grade:"",
   });
   
   const [loading, setLoading] = useState(false);
@@ -50,6 +51,7 @@ const TeacherCourseCreation = ({ onClose, onCourseCreated }) => {
       formData.append("title", courseData.title);
       formData.append("description", courseData.description);
       formData.append("teacherId", courseData.teacherId);
+      formData.append("grade", courseData.grade);
       if (file) {
         formData.append("image", file); // Append the image file
       } else {
@@ -104,6 +106,30 @@ const TeacherCourseCreation = ({ onClose, onCourseCreated }) => {
           rows={3}
         />
       </div>
+
+         {/* Grade Selection */}
+  <div>
+    <label className="block text-gray-600 font-medium mb-1">Choose Grade</label>
+    <select
+      name="grade"
+      value={courseData.grade}
+      onChange={handleChange}
+      className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+      required
+    >
+      <option value="" disabled>
+        Select a grade
+      </option>
+      <option value="middle_1">Middle 1</option>
+      <option value="middle_2">Middle 2</option>
+      <option value="middle_3">Middle 3</option>
+      <option value="senior_1">Senior 1</option>
+      <option value="senior_2">Senior 2</option>
+      <option value="senior_3">Senior 3</option>
+    </select>
+  </div>
+    {/*  End Grade  */ }
+
 
       
 
