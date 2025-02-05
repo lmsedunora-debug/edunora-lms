@@ -96,6 +96,7 @@ const TeacherCoursesDashboard = () => {
             <th className="border p-2">Title</th>
             <th className="border p-2">Description</th>
             <th className="border p-2">Teacher</th>
+            <th className="border p-2">Grade</th>
             <th className="border p-2">Created At</th>
             <th className="border p-2">Actions</th>
           </tr>
@@ -113,6 +114,7 @@ const TeacherCoursesDashboard = () => {
                 <td className="border p-2">{course.title}</td>
                 <td className="border p-2">{course.description || "N/A"}</td>
                 <td className="border p-2">{course.teacherName || "Unknown Teacher"}</td>
+                <td className="border p-2">{course.grade || "N/A"}</td>
                 <td className="border p-2">{new Date(course.createdAt).toLocaleDateString()}</td>
                 <td className="border p-2 flex gap-2">
                   <button
