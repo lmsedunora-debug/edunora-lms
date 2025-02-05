@@ -101,7 +101,7 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
           value={courseData.title}
           onChange={handleChange}
           placeholder="Enter course title"
-          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
           required
         />
       </div>
@@ -113,7 +113,7 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
           value={courseData.description}
           onChange={handleChange}
           placeholder="Enter course description"
-          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
           rows={3}
         />
       </div>
@@ -124,7 +124,7 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
           name="teacherId"
           value={courseData.teacherId}
           onChange={handleChange}
-          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
           required
         >
           <option value="" disabled>
@@ -177,7 +177,7 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
         className={`w-full px-4 py-2 rounded-lg ${
           loading
             ? "bg-yellow-500 cursor-not-allowed"
-            : "text-blue-700 hover:text-white border border-yellow-500 hover:bg-yellow-500"
+            : "text-black-700 hover:text-white border border-yellow-500 hover:bg-yellow-500"
         }`}
         disabled={loading}
       >

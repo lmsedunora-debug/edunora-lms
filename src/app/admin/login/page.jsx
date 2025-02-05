@@ -1,133 +1,123 @@
-'use client'
+"use client";
 
 import axios from "axios";
-import React , {useState} from "react"
-
-import { useRouter } from 'next/navigation'
-import { useCookies } from 'react-cookie';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCookies } from "react-cookie";
 
 export default function Login() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [authinticate, setAuthinticate] = useState(false);
-    const [errorMessage, setErrorMessage] = useState(""); // State for error message
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState(""); // State for error message
 
+  const [cookies, setCookie] = useCookies(["jwt"]);
+  const router = useRouter();
 
-    const [cookies, setCookie] = useCookies(['jwt']);
-    const router = useRouter()
+  const handleEmail = (event) => {
+    setEmail(event.target.value);
+  };
 
+  const handlePassword = (event) => {
+    setPassword(event.target.value);
+  };
 
-    function handleEmail (event) {
-        const currentemail  = event.target.value; 
-        setEmail(currentemail);
-    }
+  const handleLogin = (event) => {
+    event.preventDefault();
+    setErrorMessage("");
 
-    function handlePassword (event) {
-        const currentPassword = event.target.value; 
-        setPassword(currentPassword);
-    }
+    axios
+      .post("/api/auth/admin/login", { email, password })
+      .then((response) => {
+        const token = response.data.token;
+        console.log("Login Successful:", response.data.message);
+        setCookie("jwt", token);
+        router.push("/admin"); // Navigate to dashboard or home page
+      })
+      .catch((error) => {
+        console.error("Login Error:", error);
+        setErrorMessage("Invalid email or password. Please try again.");
+      });
+  };
 
-     function handleLogin(event) {
-      event.preventDefault();
-      setErrorMessage("");
+  return (
+    <div className="flex h-screen items-center justify-center bg-gray-100">
+      <div className="relative w-full max-w-4xl rounded-lg shadow-md bg-white flex overflow-hidden">
+        {/* Left Section */}
+        <div
+          className="relative w-1/2 bg-yellow-500 p-10 flex flex-col justify-center"
+          style={{ borderTopRightRadius: "80px", borderBottomRightRadius: "80px" }}
+        >
+          <img
+            className="mx-auto h-32 w-auto mb-6"
+            src="/images/logo/oracle-logo.png"
+            alt="Logo"
+          />
+          <h2 className="text-4xl font-bold text-white mb-6">Welcome to FORSA</h2>
+          <p className="text-lg text-white">
+            To register with us, please contact technical support.
+          </p>
+        </div>
 
-
-      axios.post('/api/auth/admin/login', { email, password })
-    .then((response) => {
-      const token = response.data.token;
-      console.log("Login Successful:", response.data.message);
-      // Store token in a cookie 
-      setCookie("jwt", token);  
-      router.push("/admin"); // Navigate to dashboard or home page
-    })
-    .catch((error) => {
-      console.error("Login Error:", error);
-      setErrorMessage("Invalid email or password. Please try again.");
-
-      // Handle error UI updates if necessary
-    });
-    }
-
-    return (
-      <>
-        {/*
-          This example requires updating your template:
-  
-          ```
-          <html class="h-full bg-white">
-          <body class="h-full">
-          ```
-        */}
-        <div className=" bg-loginBackround pt-16 pb-12 h-screen sm:mt-0 flex min-h-full flex-1 flex-col justify-center px-6 sm:py-12 lg:px-8">
-          <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-            <img
-              className="mx-auto h-24 w-auto"
-              src="/images/logo/oracle-logo.jpeg"
-              alt="oracle image"
-            />
-            <h2 className="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
+        {/* Right Section */}
+        <div className="flex flex-col justify-center w-1/2 p-10">
+          <div className="text-center mb-8">
+            <h2 className="mt-6 text-3xl font-bold text-gray-900">
               Sign in to your account
             </h2>
           </div>
-  
-          <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-            <form className="space-y-6" action="#" method="POST">
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium leading-6 text-gray-900">
-                  Email address
-                </label>
-                <div className="mt-2">
-                  <input
-                    onChange={handleEmail}
-                    id="email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                  />
-                </div>
-              </div>
-  
-              <div>
-                <div className="flex items-center justify-between">
-                  <label htmlFor="password" className="block text-sm font-medium leading-6 text-gray-900">
-                    Password
-                  </label>
-                </div>
-                <div className="mt-2">
-                  <input
-                  onChange={handlePassword}
-                    id="password"
-                    name="password"
-                    type="password"
-                    autoComplete="current-password"
-                    required
-                    className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                  />
-                </div>
-              </div>
-               {/* Error Message Display */}
-               {errorMessage && (
-                        <p className="text-red-500 text-sm mt-2 text-center">{errorMessage}</p>
-                    )}
-  
-              <div>
-                <button
-                  type="submit"
-                  onClick={handleLogin}
-                  
-                  className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                >
-                  Sign in
-                </button>
-              </div>
-            </form>
-  
-           
-          </div>
+
+          <form onSubmit={handleLogin} className="space-y-6">
+            {/* Email Input */}
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Email Address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                onChange={handleEmail}
+                required
+                className="mt-2 block w-full rounded-md border border-gray-300 p-3 focus:border-yellow-500 focus:ring-yellow-500 sm:text-base"
+              />
+            </div>
+
+            {/* Password Input */}
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                onChange={handlePassword}
+                required
+                className="mt-2 block w-full rounded-md border border-gray-300 p-3 focus:border-yellow-500 focus:ring-yellow-500 sm:text-base"
+              />
+            </div>
+
+            {/* Error Message */}
+            {errorMessage && (
+              <p className="text-center text-sm text-red-500">{errorMessage}</p>
+            )}
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full rounded-md bg-yellow-500 py-3 px-4 text-base font-semibold text-white shadow hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2"
+            >
+              Sign In
+            </button>
+          </form>
         </div>
-      </>
-    )
-  }
-  
+      </div>
+    </div>
+  );
+}

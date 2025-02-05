@@ -99,7 +99,7 @@ useEffect(() => {
           value={videoData.title}
           onChange={handleChange}
           placeholder="Enter video title"
-          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
           required
         />
       </div>
@@ -111,7 +111,7 @@ useEffect(() => {
           value={videoData.description}
           onChange={handleChange}
           placeholder="Enter video description"
-          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
           rows={3}
         />
       </div>
@@ -122,7 +122,7 @@ useEffect(() => {
           name="courseId"
           value={videoData.courseId}
           onChange={handleChange}
-          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
           required
         >
           <option value="" disabled>
@@ -144,7 +144,7 @@ useEffect(() => {
           value={videoData.youtubeLink}
           onChange={handleChange}
           placeholder="Enter YouTube video link"
-          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
           required
         />
       </div>

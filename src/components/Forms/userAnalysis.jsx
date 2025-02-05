@@ -48,7 +48,7 @@ const EnrollmentByPhone = ({ closePopup }) => {
             placeholder="Enter Phone Number"
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
-            className="p-3 border rounded-xl focus:outline-none focus:ring focus:ring-blue-300"
+            className="p-3 border rounded-xl focus:outline-none focus:ring focus:ring-yellow-500"
           />
           <button
             type="submit"
