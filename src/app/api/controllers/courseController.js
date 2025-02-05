@@ -45,6 +45,7 @@ router.get("/courses-with-images", async (req, res) => {
         _id: course._id,
         title: course.title,
         description: course.description,
+        grade: course.grade || "unknown",
         teacherId: course.teacherId,
         createdAt: course.createdAt,
         image: imageExists
@@ -102,12 +103,12 @@ router.get("/courses/get-courseand-teachername", async (req, res) => {
 // Route to create a new course with an uploaded image
 router.post("/newCourse", upload.single("image"), async (req, res) => {
   
-  const { title, description, teacherId } = req.body;
-  console.log("title:" + title + "teacherId:" + teacherId )
+  const { title, description, teacherId ,grade} = req.body;
+  //console.log("title:" + title + "teacherId:" + teacherId )
   const file = req.file; // The uploaded image file
 
   // Validate incoming data
-  if (!title || !teacherId || !file) {
+  if (!title || !teacherId || !file || !grade ) {
     return res.status(400).json({ message: "Missing required fields" });
   }
 
@@ -120,6 +121,7 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
       title,
       description,
       teacherId,
+      grade,
       image: {
         data: file.buffer, // Store the binary data of the image
         contentType: file.mimetype, // Store the MIME type of the image
@@ -138,7 +140,7 @@ router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, 
   try {
     await connectToDataBase();
 
-    const { title, description, teacherId } = req.body;
+    const { title, description, teacherId , grade} = req.body;
     const file = req.file; // The uploaded image file
 
     // Find the course to update
@@ -151,6 +153,7 @@ router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, 
     if (title) course.title = title;
     if (description) course.description = description;
     if (teacherId) course.teacherId = teacherId;
+    if (grade) course.grade = grade;
 
     // If a new image is uploaded, replace the existing one
     if (file) {
