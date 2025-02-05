@@ -73,7 +73,7 @@ const HomeNavbarArab = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
           </Link>
 
           <Link
-            href="/home"
+            href="/"
             className="text-lg text-black hover:text-yellow-500"
             onClick={() => setMenuOpen(false)} // إغلاق القائمة عند النقر
           >
