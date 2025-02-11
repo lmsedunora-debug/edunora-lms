@@ -20,8 +20,8 @@ export default function HomePage() {
       <div>
         <HomeNavbarArab
         theme="themeL"
-        darkLogoPath="/images/logo/oracle-logo.png"
-        lightLogoPath="/images/logo/oracle-logo.png"
+        darkLogoPath="/images/homelogo.png"
+        lightLogoPath="/images/homelogo.png"
         />
         <HomeIntroArab/>
         <HomeServicesArab/>

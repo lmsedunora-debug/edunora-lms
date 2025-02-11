@@ -38,10 +38,10 @@ const HomeNavbar = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
 
         {/* Navigation Links */}
         <div
-  className={`fixed top-0 left-0 w-full h-full bg-white z-50 flex flex-col items-center justify-end transition-transform transform ${
-    menuOpen ? "translate-x-0" : "-translate-x-full"
-  } lg:static lg:translate-x-0 lg:flex lg:flex-row lg:items-center lg:space-x-8 lg:bg-transparent lg:h-auto`}
->
+          className={`fixed top-0 left-0 w-full h-full bg-white z-50 flex flex-col items-center justify-center transition-transform transform ${
+            menuOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:static lg:translate-x-0 lg:flex lg:flex-row lg:items-center lg:space-x-8 lg:bg-transparent lg:h-auto lg:justify-end`}
+        >
           {/* Close Icon for Mobile */}
           <button
             className="absolute top-5 right-5 text-black text-3xl lg:hidden focus:outline-none"
@@ -50,6 +50,7 @@ const HomeNavbar = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
             <FiX />
           </button>
 
+          {/* Links */}
           <Link
             href="/student/login"
             className="text-lg mb-4 lg:mb-0 text-black hover:text-yellow-500"
@@ -66,23 +67,23 @@ const HomeNavbar = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
           </Link>
           <Link
             href="/admin/login"
-            className="text-lg text-black hover:text-yellow-500"
+            className="text-lg mb-4 lg:mb-0 text-black hover:text-yellow-500"
             onClick={() => setMenuOpen(false)} // Close menu on click
           >
             Admin
           </Link>
 
           <Link
-              href="/home"
-              className="text-lg text-black hover:text-yellow-500"
-              onClick={() => setMenuOpen(false)} // Close menu on click
-            >
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg" 
-                alt="Egypt Flag" 
-                className="w-8 h-5 inline-block"
-              />
-            </Link>
+            href="/home"
+            className="text-lg text-black hover:text-yellow-500"
+            onClick={() => setMenuOpen(false)} // Close menu on click
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg"
+              alt="Egypt Flag"
+              className="w-8 h-5 inline-block"
+            />
+          </Link>
         </div>
       </div>
     </nav>

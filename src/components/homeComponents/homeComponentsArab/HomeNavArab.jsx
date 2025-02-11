@@ -38,9 +38,9 @@ const HomeNavbarArab = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
 
         {/* روابط التنقل */}
         <div
-          className={`fixed top-0 left-0 w-full h-full bg-white z-50 flex flex-col items-center justify-end transition-transform transform ${
+          className={`fixed top-0 left-0 w-full h-full bg-white z-50 flex flex-col items-center justify-center transition-transform transform ${
             menuOpen ? "translate-x-0" : "-translate-x-full"
-          } lg:static lg:translate-x-0 lg:flex lg:flex-row lg:items-center lg:space-x-8 lg:bg-transparent lg:h-auto`}
+          } lg:static lg:translate-x-0 lg:flex lg:flex-row lg:items-center lg:space-x-8 lg:bg-transparent lg:h-auto lg:justify-end`}
         >
           {/* زر الإغلاق للجوال */}
           <button
@@ -66,7 +66,7 @@ const HomeNavbarArab = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
           </Link>
           <Link
             href="/admin/login"
-            className="text-lg text-black hover:text-yellow-500"
+            className="text-lg mb-4 lg:mb-0 text-black hover:text-yellow-500"
             onClick={() => setMenuOpen(false)} // إغلاق القائمة عند النقر
           >
             المشرف
@@ -77,9 +77,9 @@ const HomeNavbarArab = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
             className="text-lg text-black hover:text-yellow-500"
             onClick={() => setMenuOpen(false)} // إغلاق القائمة عند النقر
           >
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" 
-              alt="علم أمريكا" 
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"
+              alt="علم أمريكا"
               className="w-8 h-5 inline-block"
             />
           </Link>
