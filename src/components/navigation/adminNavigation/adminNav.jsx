@@ -51,7 +51,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             <div className="flex items-center justify-start">
               <Link href="/admin" className="flex ml-2 md:mr-24">
-                <img src="/images/logo/oracle-logo.png" className="h-16 ml-[-20px] sm:mr-3 sm:h-7" alt="Forsa" />
+                <img src="/images/logo/oracle-logo.png" className="h-24 ml-[-20px] sm:mr-3 sm:h-12" alt="Forsa" />
                 <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white"></span>
               </Link>
               <button 
