@@ -1,5 +1,4 @@
 'use client'
-
 import Faq from "@/components/homeComponents/faq";
 import HomeContact from "@/components/homeComponents/HomeContact";
 import HomeFooter from "@/components/homeComponents/HomeFooter";
