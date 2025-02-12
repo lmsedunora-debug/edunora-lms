@@ -18,6 +18,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
+    <>
+    <head>
+      <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    </head>
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
@@ -25,5 +30,6 @@ export default function RootLayout({ children }) {
         {children}
       </body>
     </html>
+    </>
   );
 }
