@@ -78,8 +78,9 @@ router.post("/login", async (req, res) => {
   }
 });
 
-const isDeviceRegistered = (devices, deviceString) => {
-  return devices.includes(deviceString);
+const isDeviceRegistered = (devices, newDevice) => {
+  console.log("devces "+JSON.stringify(devices))
+  return devices.includes(newDevice);
 };
 
 // Login Route for students
@@ -102,7 +103,7 @@ router.post("/student/login", async (req, res) => {
     // ✅ Step 1: Allow login if device is already registered
     if (isDeviceRegistered(registeredDevices, newDevice)) {
       const token = jwt.sign({ id: user._id, role: user.role }, JWT_SECRET, { expiresIn: "1d" });
-      return res.status(200).json({ token, message: "Login successful" });
+      return res.status(200).json({registeredDevices:registeredDevices,newDevice:newDevice, token, message: "Login successful" });
     }
 
     // ✅ Step 2: Check if the student can register this device

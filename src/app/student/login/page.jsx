@@ -49,7 +49,7 @@ const loginStudent = async (event) => {
         axios.post('/api/auth/student/login', { email, password ,deviceId , deviceType  })
             .then((response) => {
               if (response.status === 200) {  // Check if the request was successful
-                alert(`message: ${ response.data.message}  deviceId: ${ response.data.deviceId} hasLaptop: ${ response.data.hasLaptop} hasMobile: ${response.data.hasMobile}`)
+                alert(`message: ${ response.data.message}  registeredDevices: ${response.data.registeredDevices} newDevice: ${response.data.newDevice} deviceId: ${ response.data.deviceId} hasLaptop: ${ response.data.hasLaptop} hasMobile: ${response.data.hasMobile}`)
                 const token = response.data.token;
                 setCookie('jwt', token);
                 router.push('/student');
