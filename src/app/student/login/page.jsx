@@ -1,6 +1,7 @@
 'use client';
 
 import axios from 'axios';
+import FingerprintJS from "@fingerprintjs/fingerprintjs";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCookies } from 'react-cookie';
@@ -19,12 +20,33 @@ export default function Login() {
     function handlePassword(event) {
         setPassword(event.target.value);
     }
+    // Function to get a unique device ID
+const getDeviceId = async () => {
+  const fp = await FingerprintJS.load();
+  const result = await fp.get();
+  const deviceId = result.visitorId; // Unique fingerprint
 
-    function handleLogin(event) {
+  // Store in localStorage for persistence
+  localStorage.setItem("deviceId", deviceId);
+
+  return deviceId;
+};
+
+// Function to detect if the user is on a laptop or mobile
+const getDeviceType = () => {
+  const userAgent = navigator.userAgent.toLowerCase();
+  if (/mobile|android|iphone|ipad/.test(userAgent)) return "mobile";
+  return "laptop";
+};
+
+    
+const loginStudent = async (event) => {
         event.preventDefault();
         setErrorMessage('');
+        const deviceId = localStorage.getItem("deviceId") || (await getDeviceId());
+        const deviceType = getDeviceType();
 
-        axios.post('/api/auth/login', { email, password })
+        axios.post('/api/auth/student/login', { email, password ,deviceId , deviceType  })
             .then((response) => {
                 const token = response.data.token;
                 setCookie('jwt', token);
@@ -72,7 +94,7 @@ export default function Login() {
                 </h2>
               </div>
       
-              <form onSubmit={handleLogin} className="space-y-4 lg:space-y-6">
+              <form onSubmit={loginStudent} className="space-y-4 lg:space-y-6">
                 {/* Email Input */}
                 <div>
                   <label
