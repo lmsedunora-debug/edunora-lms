@@ -46,13 +46,13 @@ export default function Navbar() {
   return (
     <>
       {/* Navigation Bar */}
-      <nav className={`sm:hidden fixed top-0 z-40 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700`}>
+      <nav className={`sm:hidden fixed top-0 z-40 w-full bg-white border-b border-gray-200 `}>
         <div className="px-3 py-3 lg:px-5 lg:pl-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center justify-start">
               <Link href="/admin" className="flex ml-2 md:mr-24">
                 <img src="/images/logo/oracle-logo.png" className="h-24 ml-[-20px] sm:mr-3 sm:h-12" alt="Forsa" />
-                <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white"></span>
+                <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap "></span>
               </Link>
               <button 
                 onClick={handleNavbarMobile} 
@@ -60,7 +60,7 @@ export default function Navbar() {
                 data-drawer-toggle="logo-sidebar" 
                 aria-controls="logo-sidebar" 
                 type="button" 
-                className="fixed top-[25px] right-[25px] inline-flex items-center p-2 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+                className="fixed top-[25px] right-[25px] inline-flex items-center p-2 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 ">
                 <span className="sr-only">Open sidebar</span>
                 <svg className="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                   <path clipRule="evenodd" fillRule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
@@ -73,17 +73,17 @@ export default function Navbar() {
   
       {/* Sidebar */}
       <aside id="default-sidebar" className={`fixed top-0 left-0 z-50 w-64 h-[100%] sm:h-screen transition-transform ${toggle ? "-translate-x-full" : ""} sm:translate-x-0`} aria-label="Sidebar">
-        <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
+        <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 ">
           <Link href="/admin" className="flex items-center sm:pl-2.5 sm:mt-0 mt-3.5 mb-3">
             <img src="/images/logo/oracle-logo.png" className="h-32 pl-4 ml-[-20px] sm:mr-3 sm:h-16" alt="Forsa Logo" />
-            <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white"></span>
+            <span className="self-center text-2xl font-semibold whitespace-nowrap "></span>
           </Link>
   
           <ul className="border-t border-gray-700 mt-2 space-y-2 font-medium">
             {/* Menu Items */}
             <li className="pt-8">
-              <Link href="/admin" className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+              <Link href="/admin" className="flex items-center p-2  rounded-lg  hover:bg-gray-100  group">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
                   <ProfileIcon size={25} />
                 </div>
                 <span className="ml-3 mt-[5px] text-sm sm:text-sm">Users</span> {/* Updated text size here */}
@@ -91,8 +91,8 @@ export default function Navbar() {
             </li>
   
             <li>
-              <Link href="/admin/courses" className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+              <Link href="/admin/courses" className="flex items-center p-2  rounded-lg  hover:bg-gray-100 group">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
                   <DashboardIcon size={25} />
                 </div>
                 <span className="ml-3 mt-[5px] text-sm sm:text-sm">Courses</span> {/* Updated text size here */}
@@ -100,8 +100,8 @@ export default function Navbar() {
             </li>
   
             <li>
-              <Link href="/admin/videos" className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+              <Link href="/admin/videos" className="flex items-center p-2 text-gray-900 rounded-lg  hover:bg-gray-100  group">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
                   <VideoIcon size={25} />
                 </div>
                 <span className="ml-3 mt-[5px] text-sm sm:text-sm">Videos</span> {/* Updated text size here */}
@@ -110,8 +110,8 @@ export default function Navbar() {
   
             {/* Enrollment Button */}
             <li>
-              <button onClick={toggleEnrollmentForm} className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+              <button onClick={toggleEnrollmentForm} className="flex items-center p-2 text-gray-900 rounded-lg  hover:bg-gray-100  group">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
                   <FaqIcon size={25} />
                 </div>
                 <span className="ml-3 mt-[5px] text-sm sm:text-sm">Student Enrollment</span> {/* Updated text size here */}
@@ -119,8 +119,8 @@ export default function Navbar() {
             </li>
   
             <li>
-              <Link href="/admin/analytics" className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+              <Link href="/admin/analytics" className="flex items-center p-2 text-gray-900 rounded-lg  hover:bg-gray-100  group">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
                   <BsGraphUp size={25} />
                 </div>
                 <span className="ml-3 mt-[5px] text-sm sm:text-sm">Analytics</span> {/* Updated text size here */}
@@ -132,9 +132,9 @@ export default function Navbar() {
                 href="https://wa.me/201092041291"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                className="flex items-center p-2 text-gray-900 rounded-lg  hover:bg-gray-100  group"
               >
-                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
                   <FaWhatsapp size={23} />
                 </div>
                 <span className="flex-1 ml-3 text-sm sm:text-sm whitespace-nowrap">Chat on WhatsApp</span> {/* Updated text size here */}
@@ -143,8 +143,8 @@ export default function Navbar() {
   
             {/* Sign Out Button */}
             <li>
-              <Link href="/admin/login" onClick={handleSignOut} className="sm:hidden flex absolute bottom-10 items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+              <Link href="/admin/login" onClick={handleSignOut} className="sm:hidden flex absolute bottom-10 items-center p-2 text-gray-900 rounded-lg  hover:bg-gray-100  group">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
                   <LogoutIcon size={23} />
                 </div>
                 <span className="flex-1 ml-3 text-sm sm:text-sm whitespace-nowrap">Sign Out</span> {/* Updated text size here */}
