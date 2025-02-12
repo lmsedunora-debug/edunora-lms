@@ -58,7 +58,7 @@ export default function Navbar() {
       <div className="flex items-center justify-start">
       <Link href="/" className="flex  ml-2 md:mr-24">
           <img src="/images/logo/oracle-logo.png" className=" h-16 ml-[-20px] sm:mr-3 sm:h-7" alt="Oracle Logo" />
-          <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white">Oracle</span>
+          <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white"></span>
         </Link>
         <button onClick={handleNavbarMobile} data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button" className=" fixed top-[25px] right-[25px] inline-flex items-center p-2 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
             <span className="sr-only">Open sidebar</span>

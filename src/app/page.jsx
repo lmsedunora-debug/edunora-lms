@@ -15,11 +15,13 @@ export default function HomePage() {
           darkLogoPath="/images/homelogo.png"
           lightLogoPath="/images/homelogo.png"
         />
+        <div className="p-4 sm:p-8">
         <HomeIntro/>
         <HomeServices/>
         <HomeNumbers/>
         <Faq/>
-        <HomeContact/>        
+        <HomeContact/>  
+        </div>      
         <HomeFooter/>
       </div>
     );
