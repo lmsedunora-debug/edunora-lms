@@ -79,7 +79,7 @@ router.post("/login", async (req, res) => {
 });
 
 const isDeviceRegistered = (devices, newDevice) => {
-  console.log("devces "+JSON.stringify(devices))
+ // console.log("devces "+JSON.stringify(devices))
   return devices.includes(newDevice);
 };
 
@@ -87,7 +87,7 @@ const isDeviceRegistered = (devices, newDevice) => {
 router.post("/student/login", async (req, res) => {
   const { email, password, deviceId, deviceType } = req.body;
   const newDevice = `${deviceType}-${deviceId}`; // Example: "laptop-xyz123"
-  console.log("device type: "+deviceType+" deviceID: " + deviceId)
+  //console.log("device type: "+deviceType+" deviceID: " + deviceId)
   try {
     await connectToDataBase();
     const user = await StudentModel.findOne({ email }).exec();
@@ -98,19 +98,19 @@ router.post("/student/login", async (req, res) => {
     if (!isPasswordValid) return res.status(401).json({ message: "Invalid credentials" });
 
     const registeredDevices = user.devices || [];
-    console.log("bolean if the same id is in db: "+isDeviceRegistered(registeredDevices, newDevice))
+    //console.log("bolean if the same id is in db: "+isDeviceRegistered(registeredDevices, newDevice))
 
     // ✅ Step 1: Allow login if device is already registered
     if (isDeviceRegistered(registeredDevices, newDevice)) {
       const token = jwt.sign({ id: user._id, role: user.role }, JWT_SECRET, { expiresIn: "1d" });
-      return res.status(200).json({registeredDevices:registeredDevices,newDevice:newDevice, token, message: "Login successful" });
+      return res.status(200).json({ token, message: "Login successful" });
     }
 
     // ✅ Step 2: Check if the student can register this device
     const hasLaptop = registeredDevices.some((d) => d.startsWith("laptop"));
     const hasMobile = registeredDevices.some((d) => d.startsWith("mobile"));
-    console.log("hasLaptop: " + hasLaptop);
-    console.log("hasMobile: " + hasMobile);
+    //console.log("hasLaptop: " + hasLaptop);
+    //console.log("hasMobile: " + hasMobile);
 
 
     if (registeredDevices.length < 2) {
@@ -124,7 +124,7 @@ router.post("/student/login", async (req, res) => {
       await user.save();
 
       const token = jwt.sign({ id: user._id, role: user.role }, JWT_SECRET, { expiresIn: "1d" });
-      return res.status(200).json({deviceId:deviceId,hasLaptop:hasLaptop,hasMobile:hasMobile, token, message: "Device registered, login successful" });
+      return res.status(200).json({ token, message: "Device registered, login successful" });
     }
 
     // ✅ Step 3: If two devices exist, deny login
