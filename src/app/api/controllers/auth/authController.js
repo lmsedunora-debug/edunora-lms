@@ -123,7 +123,7 @@ router.post("/student/login", async (req, res) => {
       await user.save();
 
       const token = jwt.sign({ id: user._id, role: user.role }, JWT_SECRET, { expiresIn: "1d" });
-      return res.status(200).json({ token, message: "Device registered, login successful" });
+      return res.status(200).json({deviceId:deviceId,hasLaptop:hasLaptop,hasMobile:hasMobile, token, message: "Device registered, login successful" });
     }
 
     // ✅ Step 3: If two devices exist, deny login
