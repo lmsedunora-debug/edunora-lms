@@ -33,7 +33,7 @@ export default function NavbarSearch(
 
     function handleSignOut() {
       removeCookie("jwt")
-      router.push("/login")
+      router.push("/student/login")
       
     }
 
@@ -61,7 +61,7 @@ export default function NavbarSearch(
     
  
    
-     <Link onClick={handleSignOut} href="/login" className="flex">
+     <Link onClick={handleSignOut} href="/student/login" className="flex">
     
               <div className="flex-shrink-0 mt-[3px] w-4 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
               
