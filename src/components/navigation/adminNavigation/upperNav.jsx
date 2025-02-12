@@ -44,7 +44,7 @@ export default function UpperNav() {
    
      <Link onClick={handleSignOut} href="/admin/login" className="flex">
     
-              <div className="flex-shrink-0 mt-[3px] w-4 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white">
+              <div className="flex-shrink-0 mt-[3px] w-4 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
               
               <LogoutIcon size={20} />
               </div>
