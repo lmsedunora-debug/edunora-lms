@@ -13,7 +13,7 @@ const HomeNavbar = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
   return (
     <nav
       ref={nr}
-      className={`navbar px-4 py-2 ${
+      className={`navbar pr-2 py-2 ${
         theme === "themeL" ? "bg-white text-black" : "bg-gray-800 text-white"
       }`}
     >
@@ -24,7 +24,7 @@ const HomeNavbar = ({ lr, nr, theme, darkLogoPath, lightLogoPath }) => {
             ref={lr}
             src={theme === "themeL" ? darkLogoPath : lightLogoPath}
             alt="logo"
-            className="h-32 w-auto"
+            className="sm:h-32 h-[7rem] w-auto"
           />
         </Link>
 
