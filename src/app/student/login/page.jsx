@@ -48,9 +48,13 @@ const loginStudent = async (event) => {
 
         axios.post('/api/auth/student/login', { email, password ,deviceId , deviceType  })
             .then((response) => {
+              if (response.status === 200) {  // Check if the request was successful
                 const token = response.data.token;
                 setCookie('jwt', token);
                 router.push('/student');
+            } else {
+                setErrorMessage('Unexpected response. Please try again.');
+            }
             })
             .catch((error) => {
                 setErrorMessage('Invalid email or password. Please try again.');
