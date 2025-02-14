@@ -66,10 +66,12 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       onAttendanceMarked(); // Refresh attendance list
 
       // Allow scanning the next student after 2 seconds
-      setTimeout(() => setScanned(false), 2000);
+      setScanned(false)
+      ///setTimeout(() => setScanned(false), 2000);
     } catch (err) {
-      setError("Attendance marking failed.");
-      setTimeout(() => setScanned(false), 2000); // Allow retry after 2 seconds
+      //setError("Attendance marking failed.");
+      setScanned(false)
+      //setTimeout(() => setScanned(false), 2000); // Allow retry after 2 seconds
     }
   };
 
