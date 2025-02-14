@@ -36,7 +36,7 @@ const lessonRouter = require("./controllers/lessonsController")
   app.use("/api" ,studentsRouter);
   app.use("/api/qrStudent" ,qrStudentsRouter);
   app.use("/api/attendance" ,attendanceRouter);
-  app.use("/api/lesson" ,lessonRouter);
+  app.use("/api/lessons" ,lessonRouter);
   app.use("/api/auth" ,authRouter);
   app.use("/api",videoRouter)
   app.use("/api",teacherRouter)
