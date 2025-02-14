@@ -1,3 +1,5 @@
+
+
 // "use client";
 
 // import { useRef, useEffect, useState } from "react";
@@ -8,6 +10,7 @@
 //   const videoRef = useRef(null);
 //   const canvasRef = useRef(null);
 //   const [error, setError] = useState("");
+//   const [scanned, setScanned] = useState(false); // Prevent duplicate scans
 
 //   useEffect(() => {
 //     if (!lessonId) return;
@@ -28,7 +31,7 @@
 
 //   useEffect(() => {
 //     const scanQRCode = () => {
-//       if (!videoRef.current || !canvasRef.current) return;
+//       if (!videoRef.current || !canvasRef.current || scanned) return; // Stop scanning if already scanned
 
 //       const video = videoRef.current;
 //       const canvas = canvasRef.current;
@@ -42,6 +45,7 @@
 //         const code = jsQR(imageData.data, imageData.width, imageData.height);
 
 //         if (code) {
+//           setScanned(true); // Prevent duplicate scans
 //           handleScan(code.data);
 //         }
 //       }
@@ -50,11 +54,10 @@
 //     };
 
 //     scanQRCode();
-//   }, []);
+//   }, [scanned]);
 
 //   const handleScan = async (qrCodeData) => {
 //     try {
-//         alert(qrCodeData);
 //       const response = await axios.post("/api/attendance/markAttendance", {
 //         lessonId,
 //         qrCode: qrCodeData,
@@ -62,8 +65,12 @@
 
 //       alert(response.data.message);
 //       onAttendanceMarked(); // Refresh attendance list
+
+//       // Allow scanning the next student after 2 seconds
+//       setTimeout(() => setScanned(false), 2000);
 //     } catch (err) {
 //       setError("Attendance marking failed.");
+//       setTimeout(() => setScanned(false), 2000); // Allow retry after 2 seconds
 //     }
 //   };
 
@@ -95,7 +102,9 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
     const startCamera = async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+        });
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
         }
@@ -123,7 +132,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
         const code = jsQR(imageData.data, imageData.width, imageData.height);
 
         if (code) {
-          setScanned(true); // Prevent duplicate scans
+          setScanned(true); // Mark as scanned before calling handleScan
           handleScan(code.data);
         }
       }
@@ -131,7 +140,9 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       requestAnimationFrame(scanQRCode);
     };
 
-    scanQRCode();
+    const animationFrame = requestAnimationFrame(scanQRCode);
+
+    return () => cancelAnimationFrame(animationFrame); // Clean up
   }, [scanned]);
 
   const handleScan = async (qrCodeData) => {
