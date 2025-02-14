@@ -1,54 +1,77 @@
-"use client"
-import { useEffect, useRef, useState } from "react";
-import { Html5QrcodeScanner } from "html5-qrcode";
+"use client";
+
+import { useRef, useEffect, useState } from "react";
+import jsQR from "jsqr";
 import axios from "axios";
 
 export default function QRScanner({ lessonId, onAttendanceMarked }) {
-  const scannerRef = useRef(null);
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!lessonId) return;
 
-    const scanner = new Html5QrcodeScanner("qr-reader", {
-      fps: 10, // Frames per second
-      qrbox: 250, // QR code scanner box size
-    });
-
-    scanner.render(
-      async (decodedText) => {
-        try {
-          const response = await axios.post("/api/attendance/markAttendance", {
-            lessonId,
-            qrCode: decodedText, // Scanned QR Code contains student ID or link
-          });
-
-          alert(response.data.message);
-          onAttendanceMarked(); // Refresh the attendance list
-        } catch (err) {
-          setError("Attendance marking failed.");
+    const startCamera = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
         }
-      },
-      (err) => {
-        console.error(err);
-        setError("Error scanning QR code.");
-      }
-    );
-
-    scannerRef.current = scanner;
-
-    return () => {
-      if (scannerRef.current) {
-        scannerRef.current.clear();
+      } catch (err) {
+        setError("Camera access denied.");
       }
     };
+
+    startCamera();
   }, [lessonId]);
+
+  useEffect(() => {
+    const scanQRCode = () => {
+      if (!videoRef.current || !canvasRef.current) return;
+
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext("2d");
+
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+        if (code) {
+          handleScan(code.data);
+        }
+      }
+
+      requestAnimationFrame(scanQRCode);
+    };
+
+    scanQRCode();
+  }, []);
+
+  const handleScan = async (qrCodeData) => {
+    try {
+      const response = await axios.post("/api/attendance/markAttendance", {
+        lessonId,
+        qrCode: qrCodeData,
+      });
+
+      alert(response.data.message);
+      onAttendanceMarked(); // Refresh attendance list
+    } catch (err) {
+      setError("Attendance marking failed.");
+    }
+  };
 
   return (
     <div>
       <h2 className="text-xl font-bold">Scan Student QR Code</h2>
-      <div id="qr-reader" className="mt-4"></div>
       {error && <p className="text-red-500">{error}</p>}
+      <video ref={videoRef} autoPlay playsInline className="w-full h-auto"></video>
+      <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
     </div>
   );
 }
