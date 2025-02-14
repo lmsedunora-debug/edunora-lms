@@ -12,7 +12,7 @@ export default function StudentQR() {
 
 
     if (studentId) {
-        axios.get(`/api/qrStudent/getStudentById/67af89ae75c0c029f82898e5`)
+        axios.get(`/api/qrStudent/getStudentById/67afa1abd740eb036b532822`)
         .then(function(response) {
             setStudent(response.data);
             setLoading(false);

@@ -54,6 +54,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
   const handleScan = async (qrCodeData) => {
     try {
+        alert(qrCodeData);
       const response = await axios.post("/api/attendance/markAttendance", {
         lessonId,
         qrCode: qrCodeData,
