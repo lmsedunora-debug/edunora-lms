@@ -42,7 +42,7 @@ router.post("/markAttendance", async (req, res) => {
       const studentId = qrCode.split("/").pop(); // Get the last part of the URL
   
       // Find student by ID
-      const student = await QrStudentModel.findById(studentId).exec();
+      const student = await QrStudentModel.findById(studentId);
       if (!student) return res.status(404).json({ message: "Student not found" });
   
       // Check if student is already marked for this lesson
