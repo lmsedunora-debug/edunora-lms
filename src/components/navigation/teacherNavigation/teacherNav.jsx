@@ -78,7 +78,7 @@ export default function TeacherNavbar() {
    <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 ">
      <Link  href="/teacher" className="flex items-center sm:pl-2.5 sm:mt-0 mt-3.5 mb-3">
          <img src="/images/logo/oracle-logo.png" className="h-32 pl-4 ml-[-20px] sm:mr-3 sm:h-16" alt="Oracle Logo" />
-         <span className="self-center text-2xl font-semibold whitespace-nowrap ">Oracle</span>
+         <span className="self-center text-2xl font-semibold whitespace-nowrap "></span>
      </Link>
       
       <ul className="border-t border-gray-700 mt-2 space-y-2 font-medium">
