@@ -195,8 +195,6 @@
 // }
 
 
-
-
 "use client";
 
 import { useRef, useEffect, useState } from "react";
@@ -207,8 +205,9 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [error, setError] = useState("");
-  const [scanned, setScanned] = useState(false);
+  const [scannedStudents, setScannedStudents] = useState(new Set());
   const [stream, setStream] = useState(null);
+  const scanningRef = useRef(false);
 
   const startCamera = async () => {
     try {
@@ -219,6 +218,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       if (videoRef.current) {
         videoRef.current.srcObject = videoStream;
       }
+      scanningRef.current = true; // Enable scanning
+      scanQRCode();
     } catch (err) {
       setError("Camera access denied.");
     }
@@ -229,36 +230,31 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       stream.getTracks().forEach((track) => track.stop());
       setStream(null);
     }
+    scanningRef.current = false; // Stop scanning
+    setScannedStudents(new Set()); // Reset scanned students
   };
 
-  useEffect(() => {
-    if (!lessonId || !stream) return;
+  const scanQRCode = () => {
+    if (!videoRef.current || !canvasRef.current || !scanningRef.current) return;
 
-    const scanQRCode = () => {
-      if (!videoRef.current || !canvasRef.current || scanned) return;
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
 
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      const ctx = canvas.getContext("2d");
+    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imageData.data, imageData.width, imageData.height);
 
-      if (video.readyState === video.HAVE_ENOUGH_DATA) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const code = jsQR(imageData.data, imageData.width, imageData.height);
-
-        if (code) {
-          // setScanned(true); // Temporarily block new scans
-          handleScan(code.data);
-        }
+      if (code && !scannedStudents.has(code.data)) {
+        handleScan(code.data);
       }
+    }
 
-      requestAnimationFrame(scanQRCode);
-    };
-
-    scanQRCode();
-  }, [scanned, stream]);
+    requestAnimationFrame(scanQRCode); // Keep scanning
+  };
 
   const handleScan = async (qrCodeData) => {
     try {
@@ -270,11 +266,10 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       alert(response.data.message);
       onAttendanceMarked();
 
-      // Reset scan status after 1 second to allow scanning another code
-      //setTimeout(() => setScanned(false), 1000);
-      setScanned(false);
+      // Add student to scanned set to avoid duplicates
+      setScannedStudents((prev) => new Set(prev).add(qrCodeData));
     } catch (err) {
-      setTimeout(() => setScanned(false), 1000);
+      alert("Attendance marking failed.");
     }
   };
 
@@ -284,7 +279,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       {error && <p className="text-red-500">{error}</p>}
       <video ref={videoRef} autoPlay playsInline className="w-full h-auto"></video>
       <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
-      
+
       {/* Start and Stop Camera Buttons */}
       <div className="mt-4 flex gap-4">
         <button
