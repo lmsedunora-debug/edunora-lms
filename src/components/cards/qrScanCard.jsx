@@ -269,16 +269,21 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   };
 
   const handleScan = async (qrCodeData) => {
-    setNumberApi((prev) => prev + 1);
+    // setNumberApi((prev) => prev + 1);
 
-    // Prevent duplicate API calls
-    if (scannedStudents.includes(qrCodeData)) return;
+    // // Prevent duplicate API calls
+    // if (scannedStudents.includes(qrCodeData)) return;
 
-    // Add student to prevent multiple scans
-    setScannedStudents((prev) => [...prev, qrCodeData]);
+    // // Add student to prevent multiple scans
+    // setScannedStudents((prev) => [...prev, qrCodeData]);
+
+    setNumberApi((prev )=> prev +1 );
+    if(!scannedStudents.includes(code.data)) return;
 
     try {
-      setNumberActualApi((prev) => prev + 1);
+     // setNumberActualApi((prev) => prev + 1);
+      setScannedStudents((prev) => [...prev, qrCodeData]); // Add student to prevent duplicate API calls
+      setNumberActualApi((prev )=> prev +1 );
       const response = await axios.post("/api/attendance/markAttendance", {
         lessonId,
         qrCode: qrCodeData,
