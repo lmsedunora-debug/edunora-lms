@@ -84,7 +84,6 @@
 //     </div>
 //   );
 // }
-
 "use client";
 
 import { useRef, useEffect, useState } from "react";
@@ -112,6 +111,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       }
 
       setCameraActive(true);
+      scanQRCode(); // Start scanning when camera starts
     } catch (err) {
       setError("Camera access denied.");
     }
@@ -121,6 +121,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const stopCamera = () => {
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
       setCameraActive(false);
     }
   };
@@ -154,13 +155,6 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
     scanFrame();
   };
-
-  // Automatically start scanning when the camera is on
-  useEffect(() => {
-    if (cameraActive) {
-      scanQRCode();
-    }
-  }, [cameraActive]);
 
   // Handle Scanned QR Code
   const handleScan = async (qrCodeData) => {
