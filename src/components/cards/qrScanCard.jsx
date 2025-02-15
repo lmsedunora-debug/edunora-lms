@@ -207,6 +207,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const [error, setError] = useState("");
   const [scannedStudents, setScannedStudents] = useState([]); // Track scanned students
   const [stream, setStream] = useState(null);
+  const [numberApi, setnumberApi] = useState(0);
   const scanningRef = useRef(false); // Keep scanning active
 
   const startCamera = async () => {
@@ -220,6 +221,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       }
       scanningRef.current = true; // Enable scanning
       scanQRCode(); // Start scanning loop
+      setError("");
     } catch (err) {
       setError("Camera access denied.");
     }
@@ -257,6 +259,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   };
 
   const handleScan = async (qrCodeData) => {
+    setnumberApi((prev )=> prev +1 );
+    if(!scannedStudents.includes(code.data)) return;
     try {
       setScannedStudents((prev) => [...prev, qrCodeData]); // Add student to prevent duplicate API calls
 
@@ -267,8 +271,10 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
       alert(response.data.message);
       onAttendanceMarked();
+      startCamera();
     } catch (err) {
       setError("Attendance marking failed.");
+      startCamera();
     }
   };
 
@@ -276,6 +282,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     <div>
       <h2 className="text-xl font-bold">Scan Student QR Code</h2>
       {error && <p className="text-red-500">{error}</p>}
+      <p>{numberApi}</p>
       <video ref={videoRef} autoPlay playsInline className="w-full h-auto"></video>
       <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
 
