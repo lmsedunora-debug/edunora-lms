@@ -85,7 +85,6 @@
 //   );
 // }
 
-
 "use client";
 
 import { useRef, useEffect, useState } from "react";
@@ -106,10 +105,12 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" },
       });
+
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
       }
+
       setCameraActive(true);
     } catch (err) {
       setError("Camera access denied.");
@@ -124,22 +125,16 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     }
   };
 
-  useEffect(() => {
-    if (cameraActive) {
-      scanQRCode();
-    }
-  }, [cameraActive]);
-
   // QR Code Scanner Function
   const scanQRCode = () => {
-    if (!videoRef.current || !canvasRef.current || scanned) return;
+    if (!videoRef.current || !canvasRef.current || scanned || !cameraActive) return;
 
     const video = videoRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
 
     const scanFrame = () => {
-      if (!cameraActive) return; // Stop scanning if camera is turned off
+      if (!cameraActive) return; // Stop scanning if camera is off
 
       if (video.readyState === video.HAVE_ENOUGH_DATA) {
         canvas.width = video.videoWidth;
@@ -160,9 +155,16 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     scanFrame();
   };
 
+  // Automatically start scanning when the camera is on
+  useEffect(() => {
+    if (cameraActive) {
+      scanQRCode();
+    }
+  }, [cameraActive]);
+
   // Handle Scanned QR Code
   const handleScan = async (qrCodeData) => {
-    if (scanned) return; // Prevent duplicate scanning
+    if (scanned) return; // Prevent duplicate scans
 
     setScanned(true);
 
@@ -182,34 +184,28 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   };
 
   return (
-    <div>
+    <div className="p-4">
       <h2 className="text-xl font-bold">Scan Student QR Code</h2>
-      
+
       {error && <p className="text-red-500">{error}</p>}
 
       <div className="flex gap-4 mt-4">
         {!cameraActive ? (
-          <button
-            onClick={startCamera}
-            className="bg-green-500 text-white px-4 py-2 rounded"
-          >
+          <button onClick={startCamera} className="bg-green-500 text-white px-4 py-2 rounded">
             Start Camera
           </button>
         ) : (
-          <button
-            onClick={stopCamera}
-            className="bg-red-500 text-white px-4 py-2 rounded"
-          >
+          <button onClick={stopCamera} className="bg-red-500 text-white px-4 py-2 rounded">
             Stop Camera
           </button>
         )}
       </div>
 
       {cameraActive && (
-        <>
-          <video ref={videoRef} autoPlay playsInline className="w-full h-auto"></video>
+        <div className="mt-4">
+          <video ref={videoRef} autoPlay playsInline className="w-full h-auto border rounded"></video>
           <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
-        </>
+        </div>
       )}
     </div>
   );
