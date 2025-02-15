@@ -10,9 +10,10 @@ export default function StudentQR() {
 
   useEffect(() => {
    //67af89ae75c0c029f82898e5
+   //67afa5bb699709804ba5495c
 
     if (studentId) {
-        axios.get(`/api/qrStudent/getStudentById/67afa5bb699709804ba5495c`)
+        axios.get(`/api/qrStudent/getStudentById/67af89ae75c0c029f82898e5`)
         .then(function(response) {
             setStudent(response.data);
             setLoading(false);
