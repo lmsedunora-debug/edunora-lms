@@ -233,7 +233,6 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
   useEffect(() => {
     if (!lessonId || !stream) return;
-     startCamera();
 
     const scanQRCode = () => {
       if (!videoRef.current || !canvasRef.current || scanned) return;
@@ -272,7 +271,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       onAttendanceMarked();
 
       // Reset scan status after 1 second to allow scanning another code
-      setTimeout(() => setScanned(false), 1000);
+      //setTimeout(() => setScanned(false), 1000);
+      setScanned(false);
     } catch (err) {
       setTimeout(() => setScanned(false), 1000);
     }
