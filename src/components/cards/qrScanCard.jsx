@@ -208,6 +208,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const [scannedStudents, setScannedStudents] = useState([]); // Track scanned students
   const [stream, setStream] = useState(null);
   const [numberApi, setnumberApi] = useState(0);
+  const [numberActualApi, setnumberActualApi] = useState(0);
+  
   const scanningRef = useRef(false); // Keep scanning active
 
   const startCamera = async () => {
@@ -263,7 +265,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     if(!scannedStudents.includes(code.data)) return;
     try {
       setScannedStudents((prev) => [...prev, qrCodeData]); // Add student to prevent duplicate API calls
-
+      setnumberActualApi((prev )=> prev +1 );
       const response = await axios.post("/api/attendance/markAttendance", {
         lessonId,
         qrCode: qrCodeData,
@@ -283,7 +285,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       <h2 className="text-xl font-bold">Scan Student QR Code</h2>
       {error && <p className="text-red-500">{error}</p>}
       <p>{numberApi}</p>
-      <video ref={videoRef} autoPlay playsInline className="w-full h-auto"></video>
+      <p>Actual: {numberActualApi}</p>
+      <video ref={videoRef} autoPlay playsInline className="w-full mt-2 h-auto"></video>
       <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
 
       {/* Start and Stop Camera Buttons */}
