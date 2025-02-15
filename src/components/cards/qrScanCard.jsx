@@ -233,6 +233,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
   useEffect(() => {
     if (!lessonId || !stream) return;
+     startCamera();
 
     const scanQRCode = () => {
       if (!videoRef.current || !canvasRef.current || scanned) return;
