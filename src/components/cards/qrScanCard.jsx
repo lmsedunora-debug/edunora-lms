@@ -233,14 +233,15 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       setStream(null);
     }
     scanningRef.current = false; // Stop scanning loop
-    setScannedStudents([]); // Clear scanned students on stop
+    //setScannedStudents([]); // Clear scanned students on stop
   };
 
   const restartCamera = () => {
     stopCamera();
-    setTimeout(() => {
-      startCamera();
-    }, 500); // Small delay to ensure proper restart
+    // setTimeout(() => {
+    //   startCamera();
+    // }, 500); // Small delay to ensure proper restart
+    startCamera();
   };
 
   const scanQRCode = () => {
