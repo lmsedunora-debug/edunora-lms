@@ -203,12 +203,12 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [error, setError] = useState("");
-  const [scannedStudents, setScannedStudents] = useState([]); // Track scanned students
+  const [scannedStudents, setScannedStudents] = useState(new Set()); // Track scanned students
   const [stream, setStream] = useState(null);
   const [numberApi, setNumberApi] = useState(0);
   const [numberActualApi, setNumberActualApi] = useState(0);
-
   const scanningRef = useRef(false); // Control scanning state
+  const scanCooldownRef = useRef(false); // Prevent rapid scanning
 
   const startCamera = async () => {
     try {
@@ -219,7 +219,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       if (videoRef.current) {
         videoRef.current.srcObject = videoStream;
       }
-      scanningRef.current = true; // Enable scanning
+      scanningRef.current = true;
       setError("");
       scanQRCode(); // Start scanning loop
     } catch (err) {
@@ -232,16 +232,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       stream.getTracks().forEach((track) => track.stop());
       setStream(null);
     }
-    scanningRef.current = false; // Stop scanning loop
-    //setScannedStudents([]); // Clear scanned students on stop
-  };
-
-  const restartCamera = () => {
-    stopCamera();
-    // setTimeout(() => {
-    //   startCamera();
-    // }, 500); // Small delay to ensure proper restart
-    startCamera();
+    scanningRef.current = false;
   };
 
   const scanQRCode = () => {
@@ -258,8 +249,14 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const code = jsQR(imageData.data, imageData.width, imageData.height);
 
-      if (code && !scannedStudents.includes(code.data)) {
+      if (code && !scannedStudents.has(code.data) && !scanCooldownRef.current) {
+        scanCooldownRef.current = true; // Block further scans temporarily
         handleScan(code.data);
+
+        // Cooldown to prevent scanning the same QR too fast
+        setTimeout(() => {
+          scanCooldownRef.current = false;
+        }, 2000); // 2 seconds delay before next scan
       }
     }
 
@@ -269,21 +266,15 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   };
 
   const handleScan = async (qrCodeData) => {
-    // setNumberApi((prev) => prev + 1);
+    setNumberApi((prev) => prev + 1);
 
-    // // Prevent duplicate API calls
-    // if (scannedStudents.includes(qrCodeData)) return;
-
-    // // Add student to prevent multiple scans
-    // setScannedStudents((prev) => [...prev, qrCodeData]);
-
-    setNumberApi((prev )=> prev +1 );
-    if(qrCodeData && scannedStudents.includes(qrCodeData)) return;
+    // Prevent duplicate API calls
+    if (scannedStudents.has(qrCodeData)) return;
 
     try {
-     // setNumberActualApi((prev) => prev + 1);
-      setScannedStudents((prev) => [...prev, qrCodeData]); // Add student to prevent duplicate API calls
-      setNumberActualApi((prev )=> prev +1 );
+      setScannedStudents((prev) => new Set(prev).add(qrCodeData)); // Add to Set (no duplicates)
+      setNumberActualApi((prev) => prev + 1);
+
       const response = await axios.post("/api/attendance/markAttendance", {
         lessonId,
         qrCode: qrCodeData,
@@ -291,10 +282,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
       alert(response.data.message);
       onAttendanceMarked();
-      restartCamera(); // Restart the camera after a successful scan
     } catch (err) {
       setError("Attendance marking failed.");
-      restartCamera(); // Restart even after an error
     }
   };
 
@@ -307,7 +296,6 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       <video ref={videoRef} autoPlay playsInline className="w-full mt-2 h-auto"></video>
       <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
 
-      {/* Start and Stop Camera Buttons */}
       <div className="mt-4 flex gap-4">
         <button
           onClick={startCamera}
