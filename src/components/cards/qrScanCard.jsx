@@ -203,12 +203,12 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [error, setError] = useState("");
-  const [scannedStudents, setScannedStudents] = useState(new Set()); // Track scanned students
   const [stream, setStream] = useState(null);
   const [numberApi, setNumberApi] = useState(0);
   const [numberActualApi, setNumberActualApi] = useState(0);
-  const scanningRef = useRef(false); // Control scanning state
-  const scanCooldownRef = useRef(false); // Prevent rapid scanning
+  const scanningRef = useRef(false);
+  const scanCooldownRef = useRef(false);
+  const scannedStudentsRef = useRef(new Set()); // Store scanned QR codes
 
   const startCamera = async () => {
     try {
@@ -220,8 +220,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
         videoRef.current.srcObject = videoStream;
       }
       scanningRef.current = true;
-      setError("");
-      scanQRCode(); // Start scanning loop
+      setError(""); // ✅ Reset error when scanning starts
+      scanQRCode();
     } catch (err) {
       setError("Camera access denied.");
     }
@@ -249,11 +249,10 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const code = jsQR(imageData.data, imageData.width, imageData.height);
 
-      if (code && !scannedStudents.has(code.data) && !scanCooldownRef.current) {
-        scanCooldownRef.current = true; // Block further scans temporarily
+      if (code && !scannedStudentsRef.current.has(code.data) && !scanCooldownRef.current) {
+        scanCooldownRef.current = true;
         handleScan(code.data);
 
-        // Cooldown to prevent scanning the same QR too fast
         setTimeout(() => {
           scanCooldownRef.current = false;
         }, 2000); // 2 seconds delay before next scan
@@ -261,18 +260,17 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     }
 
     if (scanningRef.current) {
-      requestAnimationFrame(scanQRCode); // Continue scanning
+      requestAnimationFrame(scanQRCode);
     }
   };
 
   const handleScan = async (qrCodeData) => {
     setNumberApi((prev) => prev + 1);
 
-    // Prevent duplicate API calls
-    if (scannedStudents.has(qrCodeData)) return;
+    if (scannedStudentsRef.current.has(qrCodeData)) return; // ✅ Properly prevent duplicate calls
 
     try {
-      setScannedStudents((prev) => new Set(prev).add(qrCodeData)); // Add to Set (no duplicates)
+      scannedStudentsRef.current.add(qrCodeData); // ✅ Add to Set in ref (no re-renders)
       setNumberActualApi((prev) => prev + 1);
 
       const response = await axios.post("/api/attendance/markAttendance", {
