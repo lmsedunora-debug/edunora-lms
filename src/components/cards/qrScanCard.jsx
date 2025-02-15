@@ -278,7 +278,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     // setScannedStudents((prev) => [...prev, qrCodeData]);
 
     setNumberApi((prev )=> prev +1 );
-    if(!scannedStudents.includes(qrCodeData)) return;
+    if(scannedStudents.includes(qrCodeData)) return;
 
     try {
      // setNumberActualApi((prev) => prev + 1);
