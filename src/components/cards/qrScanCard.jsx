@@ -249,7 +249,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
         const code = jsQR(imageData.data, imageData.width, imageData.height);
 
         if (code) {
-          setScanned(true); // Temporarily block new scans
+          // setScanned(true); // Temporarily block new scans
           handleScan(code.data);
         }
       }
