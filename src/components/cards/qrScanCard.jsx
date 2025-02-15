@@ -269,7 +269,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       // Add student to scanned set to avoid duplicates
       setScannedStudents((prev) => new Set(prev).add(qrCodeData));
     } catch (err) {
-      alert("Attendance marking failed.");
+      setError("Attendance marking failed." + err);
     }
   };
 
