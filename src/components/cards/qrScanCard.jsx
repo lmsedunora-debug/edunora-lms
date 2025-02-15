@@ -84,6 +84,7 @@
 //     </div>
 //   );
 // }
+
 "use client";
 
 import { useRef, useEffect, useState } from "react";
@@ -93,49 +94,40 @@ import axios from "axios";
 export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
-  const streamRef = useRef(null);
   const [error, setError] = useState("");
-  const [scanned, setScanned] = useState(false);
-  const [cameraActive, setCameraActive] = useState(false);
+  const [scanned, setScanned] = useState(false); // Prevent duplicate scans
+  const [stream, setStream] = useState(null);
 
-  // Start Camera Function
   const startCamera = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const videoStream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment" },
       });
-
-      streamRef.current = stream;
+      setStream(videoStream);
       if (videoRef.current) {
-        videoRef.current.srcObject = stream;
+        videoRef.current.srcObject = videoStream;
       }
-
-      setCameraActive(true);
-      scanQRCode(); // Start scanning when camera starts
     } catch (err) {
       setError("Camera access denied.");
     }
   };
 
-  // Stop Camera Function
   const stopCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-      setCameraActive(false);
+    if (stream) {
+      stream.getTracks().forEach((track) => track.stop());
+      setStream(null);
     }
   };
 
-  // QR Code Scanner Function
-  const scanQRCode = () => {
-    if (!videoRef.current || !canvasRef.current || scanned || !cameraActive) return;
+  useEffect(() => {
+    if (!lessonId || !stream) return;
 
-    const video = videoRef.current;
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
+    const scanQRCode = () => {
+      if (!videoRef.current || !canvasRef.current || scanned) return; // Stop scanning if already scanned
 
-    const scanFrame = () => {
-      if (!cameraActive) return; // Stop scanning if camera is off
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext("2d");
 
       if (video.readyState === video.HAVE_ENOUGH_DATA) {
         canvas.width = video.videoWidth;
@@ -145,23 +137,18 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
         const code = jsQR(imageData.data, imageData.width, imageData.height);
 
         if (code) {
+          setScanned(true); // Prevent duplicate scans
           handleScan(code.data);
-          return;
         }
       }
 
-      requestAnimationFrame(scanFrame);
+      requestAnimationFrame(scanQRCode);
     };
 
-    scanFrame();
-  };
+    scanQRCode();
+  }, [scanned, stream]);
 
-  // Handle Scanned QR Code
   const handleScan = async (qrCodeData) => {
-    if (scanned) return; // Prevent duplicate scans
-
-    setScanned(true);
-
     try {
       const response = await axios.post("/api/attendance/markAttendance", {
         lessonId,
@@ -170,37 +157,35 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
       alert(response.data.message);
       onAttendanceMarked(); // Refresh attendance list
+
+      setScanned(false);
     } catch (err) {
-      alert("Attendance marking failed.");
-    } finally {
-      setTimeout(() => setScanned(false), 2000); // Allow next scan after 2 seconds
+      setScanned(false);
     }
   };
 
   return (
-    <div className="p-4">
+    <div>
       <h2 className="text-xl font-bold">Scan Student QR Code</h2>
-
       {error && <p className="text-red-500">{error}</p>}
-
-      <div className="flex gap-4 mt-4">
-        {!cameraActive ? (
-          <button onClick={startCamera} className="bg-green-500 text-white px-4 py-2 rounded">
-            Start Camera
-          </button>
-        ) : (
-          <button onClick={stopCamera} className="bg-red-500 text-white px-4 py-2 rounded">
-            Stop Camera
-          </button>
-        )}
+      <video ref={videoRef} autoPlay playsInline className="w-full h-auto"></video>
+      <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
+      
+      {/* Start and Stop Camera Buttons */}
+      <div className="mt-4 flex gap-4">
+        <button
+          onClick={startCamera}
+          className="px-4 py-2 bg-green-500 text-white rounded"
+        >
+          Start Camera
+        </button>
+        <button
+          onClick={stopCamera}
+          className="px-4 py-2 bg-red-500 text-white rounded"
+        >
+          Stop Camera
+        </button>
       </div>
-
-      {cameraActive && (
-        <div className="mt-4">
-          <video ref={videoRef} autoPlay playsInline className="w-full h-auto border rounded"></video>
-          <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
-        </div>
-      )}
     </div>
   );
 }
