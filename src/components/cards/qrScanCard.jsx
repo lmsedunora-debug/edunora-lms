@@ -204,7 +204,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const canvasRef = useRef(null);
   const [error, setError] = useState("");
   const [stream, setStream] = useState(null);
-  const [scannedStudents, setScannedStudents] = useState(new Set());
+  const [scannedStudents, setScannedStudents] = useState([]);
   const isProcessingRef = useRef(false);
   const scanningRef = useRef(false);
 
@@ -234,7 +234,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       setStream(null);
     }
     scanningRef.current = false; // Stop scanning
-    setScannedStudents(new Set()); // Reset scanned students
+    setScannedStudents([]); // Reset scanned students
   };
 
   // QR Code Scanning Function
@@ -252,7 +252,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const code = jsQR(imageData.data, imageData.width, imageData.height);
 
-      if (code && !scannedStudents.has(code.data) && !isProcessingRef.current) {
+      if (code && !scannedStudents.includes(code.data) && !isProcessingRef.current) {
         isProcessingRef.current = true;
         handleScan(code.data);
       }
@@ -263,6 +263,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
   // Handle QR Scan API Call
   const handleScan = async (qrCodeData) => {
+    if (scannedStudents.includes(qrCodeData)) return; // Prevent duplicate scans
     try {
       const response = await axios.post("/api/attendance/markAttendance", {
         lessonId,
@@ -272,7 +273,9 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       alert(response.data.message);
       onAttendanceMarked();
 
-      setScannedStudents((prev) => new Set(prev).add(qrCodeData));
+      setScannedStudents((prev) =>
+      prev.includes(qrCodeData) ? prev : [...prev, qrCodeData]
+    );
     } catch (err) {
       if (err.response && err.response.status === 400) {
         alert("Student is already registered for this lesson.");
