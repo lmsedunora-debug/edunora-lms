@@ -9,7 +9,7 @@ export default function StudentQR() {
   const studentId = "hellooo"
 
   useEffect(() => {
-
+   //67af89ae75c0c029f82898e5
 
     if (studentId) {
         axios.get(`/api/qrStudent/getStudentById/67afa5bb699709804ba5495c`)
