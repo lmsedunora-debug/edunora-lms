@@ -131,7 +131,7 @@ const TeacherAttendanceDashboard = () => {
   const [filteredLessons, setFilteredLessons] = useState([]); // Filtered list
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState("");
-  const [selectedDate, setSelectedDate] = useState(""); // State for date filter
+  const [selectedDate, setSelectedDate] = useState("DD/MM/YYYY"); // State for date filter
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cookies] = useCookies(["jwt"]);
@@ -164,7 +164,7 @@ const TeacherAttendanceDashboard = () => {
 
   // Filter lessons by selected date
   useEffect(() => {
-    if (selectedDate) {
+    if (selectedDate && selectedDate != "DD/MM/YYYY") {
       const filtered = lessons.filter((lesson) => {
         const lessonDate = new Date(lesson.date).toISOString().split("T")[0]; // Format as YYYY-MM-DD
         return lessonDate === selectedDate;
@@ -244,14 +244,14 @@ const TeacherAttendanceDashboard = () => {
     />
 
     {/* Display Selected Date in DD/MM/YYYY Format */}
-    {selectedDate && (
+    {selectedDate  && selectedDate != "DD/MM/YYYY" && (
       <span className="text-gray-700 font-medium">
         Selected: {new Date(selectedDate).toLocaleDateString("en-GB")}
       </span>
     )}
 
     {/* Reset Filter Button */}
-    {selectedDate && (
+    {selectedDate  && selectedDate != "DD/MM/YYYY" && (
       <button
         onClick={() => setSelectedDate("")}
         className="bg-red-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-red-600 transition duration-300"
