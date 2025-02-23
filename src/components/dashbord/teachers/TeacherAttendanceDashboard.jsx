@@ -230,15 +230,17 @@ const TeacherAttendanceDashboard = () => {
       {error && <p className="text-red-500 text-center">{error}</p>}
 
       {/* Date Filter */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 bg-white shadow-md p-4 rounded-lg">
+<div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 bg-white shadow-md p-4 rounded-lg">
   <h2 className="text-xl font-semibold text-gray-700">📅 Filter by Date</h2>
-  <div className="flex flex-col md:flex-row items-center gap-2">
+  <div className="flex flex-col md:flex-row items-center gap-3">
+    
     {/* Date Input */}
     <input
       type="date"
       value={selectedDate}
       onChange={(e) => setSelectedDate(e.target.value)}
       className="border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none"
+      placeholder="DD/MM/YYYY"
     />
 
     {/* Display Selected Date in DD/MM/YYYY Format */}
@@ -246,6 +248,16 @@ const TeacherAttendanceDashboard = () => {
       <span className="text-gray-700 font-medium">
         Selected: {new Date(selectedDate).toLocaleDateString("en-GB")}
       </span>
+    )}
+
+    {/* Reset Filter Button */}
+    {selectedDate && (
+      <button
+        onClick={() => setSelectedDate("")}
+        className="bg-red-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-red-600 transition duration-300"
+      >
+        Reset Filter
+      </button>
     )}
   </div>
 </div>
@@ -268,7 +280,7 @@ const TeacherAttendanceDashboard = () => {
                 href={`/teacher/attendance/lesson/${lesson._id}`}
                 className="inline-block mt-3 bg-yellow-400 text-gray-900 font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-yellow-500 transition duration-300"
               >
-                📝 Take Attendance
+                Take Attendance
               </a>
             </div>
           ))}
