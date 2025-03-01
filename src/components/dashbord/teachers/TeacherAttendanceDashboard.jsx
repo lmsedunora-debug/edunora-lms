@@ -228,52 +228,31 @@ const TeacherAttendanceDashboard = () => {
 
       {/* Error Message */}
       {error && <p className="text-red-500 text-center">{error}</p>}
-
-      {/* Date Filter */}
-<div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 bg-white shadow-md p-4 rounded-lg">
+    {/* Date Filter */}
+    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 bg-white shadow-md p-4 rounded-lg">
   <h2 className="text-xl font-semibold text-gray-700">📅 Filter by Date</h2>
   <div className="flex flex-col md:flex-row items-center gap-3">
-
+    
     {/* Date Input */}
-    <div className="relative">
-      {!selectedDate || selectedDate === "DD/MM/YYYY" ? (
-        <input
-          type="text"
-          value="DD/MM/YYYY"
-          className="border border-gray-300 p-2 rounded-lg text-gray-400 cursor-pointer w-[140px] text-center"
-          onFocus={(e) => {
-            e.target.type = "date"; // Change input to date picker when clicked
-            e.target.value = ""; // Clear value
-          }}
-          onBlur={(e) => {
-            if (!e.target.value) {
-              e.target.type = "text"; // Revert to text if no date is selected
-              e.target.value = "DD/MM/YYYY";
-            }
-          }}
-          onChange={(e) => setSelectedDate(e.target.value)}
-        />
-      ) : (
-        <input
-          type="date"
-          value={selectedDate}
-          onChange={(e) => setSelectedDate(e.target.value)}
-          className="border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none w-[140px]"
-        />
-      )}
-    </div>
+    <input
+      type="date"
+      value={selectedDate}
+      onChange={(e) => setSelectedDate(e.target.value)}
+      className="border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none"
+      placeholder="DD/MM/YYYY"
+    />
 
     {/* Display Selected Date in DD/MM/YYYY Format */}
-    {selectedDate && selectedDate !== "DD/MM/YYYY" && (
+    {selectedDate  && selectedDate != "DD/MM/YYYY" && (
       <span className="text-gray-700 font-medium">
         Selected: {new Date(selectedDate).toLocaleDateString("en-GB")}
       </span>
     )}
 
     {/* Reset Filter Button */}
-    {selectedDate && selectedDate !== "DD/MM/YYYY" && (
+    {selectedDate  && selectedDate != "DD/MM/YYYY" && (
       <button
-        onClick={() => setSelectedDate("DD/MM/YYYY")}
+        onClick={() => setSelectedDate("")}
         className="bg-red-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-red-600 transition duration-300"
       >
         Reset Filter
@@ -281,6 +260,7 @@ const TeacherAttendanceDashboard = () => {
     )}
   </div>
 </div>
+
 
 
 

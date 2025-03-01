@@ -89,6 +89,14 @@ export default function Navbar() {
                 <span className="ml-3 mt-[5px] text-sm sm:text-sm">Users</span> {/* Updated text size here */}
               </Link>
             </li>
+            <li>
+              <Link href="/admin/qrStudents" className="flex items-center p-2  rounded-lg  hover:bg-gray-100  group">
+                <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
+                  <ProfileIcon size={25} />
+                </div>
+                <span className="ml-3 mt-[5px] text-sm sm:text-sm">Qr Students</span> {/* Updated text size here */}
+              </Link>
+            </li>
   
             <li>
               <Link href="/admin/courses" className="flex items-center p-2  rounded-lg  hover:bg-gray-100 group">
