@@ -14,7 +14,7 @@ export default function Dashboard() {
     const [cookies, setCookie,removeCookie] = useCookies(['jwt']);
     const router = useRouter() ;
     //const [authinticate, setAuthinticate] = useState(false);
-    const [authinticate, setAuthinticate] = useState(true);
+    const [authinticate, setAuthinticate] = useState(false);
   
   
     useEffect(() => {

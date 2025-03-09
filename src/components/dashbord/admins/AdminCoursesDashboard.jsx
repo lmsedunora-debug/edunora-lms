@@ -13,6 +13,7 @@ const AdminCoursesDashboard = () => {
   const [isEditModalOpen, setEditModalOpen] = useState(false);
   const [loading, setLoading] = useState(true); // Loading state
 
+  
   const fetchCourses = async () => {
     try {
       setLoading(true); // Set loading to true while fetching data
