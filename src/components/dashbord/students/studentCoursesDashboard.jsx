@@ -1,13 +1,16 @@
+
 'use client'
 import { useRouter, useSearchParams } from "next/navigation";
 import CourseCard from "@/components/cards/courseCard";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import axios from "axios";
+import { debounce } from "lodash"; // Import debounce function
 
 export default function StudentDashboard({ searchquery }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  // Grade Filter Options
   const grades = [
     { label: "All Grades", value: "" },
     { label: "Middle 1", value: "middle_1" },
@@ -18,96 +21,141 @@ export default function StudentDashboard({ searchquery }) {
     { label: "Senior 3", value: "senior_3" },
   ];
 
+  // **State Variables**
   const [courses, setCourses] = useState([]);
-  const [filteredCourses, setFilteredCourses] = useState([]);
-  const [selectedGrade, setSelectedGrade] = useState(""); // Grade filter state
-  const [loading, setLoading] = useState(true); // Loading state
-  const searchTerm = searchquery || ""; // Use the search query passed from the navbar
+  const [courseImages, setCourseImages] = useState({});
+  const [selectedGrade, setSelectedGrade] = useState("");
+  const [searchTerm, setSearchTerm] = useState(""); 
+  const [filterValues, setFilterValues] = useState({ search: "", grade: "" }); // **Stores user input before applying filter**
+  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+  const limit = 10;
 
-  // Fetch all courses with images
-  useEffect(() => {
-    setLoading(true); // Set loading before fetching
-    axios.get('/api/courses-with-images')
-      .then((response) => {
-        setCourses(response.data);
-        setFilteredCourses(response.data); // Initially show all courses
-      })
-      .catch((error) => {
-        console.log(error);
-      })
-      .finally(() => {
-        setLoading(false); // Set loading to false after fetching
-      });
-  }, []);
+  // **Debounced Fetch Courses Function**
+  const fetchCourses = useCallback(
+    debounce(async (newPage, newGrade, newSearchTerm) => {
+      setLoading(true);
+      try {
+        const response = await axios.get(`/api/courses-with-pagination`, {
+          params: { page: newPage, grade: newGrade, search: newSearchTerm },
+        });
 
-  // Combine Search & Grade Filtering Together
-  useEffect(() => {
-    let filtered = courses;
+        setCourses(response.data.courses);
+        setHasMore(response.data.hasMore);
 
-    // Apply grade filter if selected
-    if (selectedGrade) {
-      filtered = filtered.filter((course) => course.grade === selectedGrade);
+        // Fetch images separately
+        response.data.courses.forEach((course) => fetchCourseImage(course._id));
+      } catch (error) {
+        console.error("Error fetching courses:", error);
+      } finally {
+        setLoading(false);
+      }
+    }, 500), // **Debounce API call to 500ms**
+    []
+  );
+
+  // **Fetch Course Image Separately**
+  const fetchCourseImage = async (courseId) => {
+    try {
+      if (!courseImages[courseId]) {
+        const response = await axios.get(`/api/course-image/${courseId}`);
+        setCourseImages((prevImages) => ({ ...prevImages, [courseId]: response.data.image }));
+      }
+    } catch (error) {
+      console.error("Error fetching course image:", error);
     }
+  };
 
-    // Apply search filter if there's a query from the navbar
-    if (searchTerm) {
-      filtered = filtered.filter((course) =>
-        course.title.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
+  // **Trigger API Call When Page, Grade, or Search Changes**
+  useEffect(() => {
+    fetchCourses(page, selectedGrade, searchTerm);
+  }, [page, selectedGrade, searchTerm, fetchCourses]); 
 
-    setFilteredCourses(filtered);
-  }, [searchTerm, selectedGrade, courses]); // Runs when search term, grade, or courses change
-
-  // Grade filter function
-  const handleGradeFilter = (event) => {
-    setSelectedGrade(event.target.value);
+  // **Apply Filters When Button is Clicked**
+  const applyFilters = () => {
+    setSearchTerm(filterValues.search); // Apply search
+    setSelectedGrade(filterValues.grade); // Apply grade filter
   };
 
   return (
     <div>
-      {loading ? (
-        // Show a loading message or spinner while fetching courses
-        <div className="flex justify-center items-center h-screen">
-          <p className="text-gray-600 text-lg font-semibold">Loading courses...</p>
-        </div>
-      ) : (
-        <>
-          {/* Grade Filter Dropdown */}
-          <div className="mb-4">
-            <label className="block text-gray-600 font-medium mb-1">Filter by Grade</label>
-            <select
-              value={selectedGrade}
-              onChange={handleGradeFilter}
-              className="w-[20] px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
-            >
-              {grades.map((grade) => (
-                <option key={grade.value} value={grade.value}>
-                  {grade.label}
-                </option>
-              ))}
-            </select>
-          </div>
+      {/* **Search & Filter Row with Apply Button** */}
+      <div className="flex items-center gap-4 mb-4">
+        {/* **Search Input** */}
+        <input
+          type="text"
+          value={filterValues.search}
+          onChange={(e) => setFilterValues({ ...filterValues, search: e.target.value })}
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-300"
+          placeholder="Search for a course..."
+        />
 
-          {/* Course Cards */}
-          <div className="grid sm:mt-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
-            {filteredCourses.length > 0 ? (
-              filteredCourses.map((course) => (
-                <CourseCard
-                  key={course._id}
-                  id={"student/videos/" + course._id}
-                  title={course.title}
-                  category={course.category || "No category"}
-                  imageUrl={course.image || "/testlms.PNG"}
-                  duration={course.duration || "N/A"}
-                />
-              ))
-            ) : (
-              <p className="text-gray-600 text-center col-span-full">No courses found.</p>
-            )}
-          </div>
-        </>
-      )}
+        {/* **Grade Filter Dropdown** */}
+        <select
+          value={filterValues.grade}
+          onChange={(e) => setFilterValues({ ...filterValues, grade: e.target.value })}
+          className="px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-300"
+        >
+          {grades.map((grade) => (
+            <option key={grade.value} value={grade.value}>
+              {grade.label}
+            </option>
+          ))}
+        </select>
+
+        {/* **Apply Button** */}
+        <button
+          onClick={applyFilters}
+          className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
+        >
+          Apply
+        </button>
+      </div>
+
+      {/* **Course Cards** */}
+
+        {/* **Loading Indicator** */}
+        {loading && <p className="text-gray-600 text-center mt-4">Loading courses...</p>}
+      <div className="grid sm:mt-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
+        
+
+        {courses.length > 0 ? (
+          courses.map((course, index) => (
+            <CourseCard
+              key={course._id}
+              id={"student/videos/" + course._id}
+              title={course.title}
+              category={course.category || "No category"}
+              imageUrl={courseImages[course._id] || "/images/oracle-logo2.jpeg"} 
+              duration={course.duration || "N/A"}
+            />
+          ))
+        ) : (
+          <p className="text-gray-600 text-center col-span-full">No courses found.</p>
+        )}
+      </div>
+
+      {/* **Pagination Buttons** */}
+      <div className="flex justify-center mt-6">
+        <button
+          className="px-4 py-2 mx-2 bg-gray-300 rounded-lg disabled:opacity-50"
+          disabled={page === 1}
+          onClick={() => setPage((prev) => prev - 1)}
+        >
+          Previous Page
+        </button>
+
+        <button
+          className="px-4 py-2 mx-2 bg-yellow-500 text-white rounded-lg disabled:opacity-50"
+          disabled={!hasMore}
+          onClick={() => setPage((prev) => prev + 1)}
+        >
+          Next Page
+        </button>
+      </div>
+
+      
     </div>
   );
 }

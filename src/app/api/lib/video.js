@@ -13,4 +13,6 @@ const videoSchema = new mongoose.Schema({
     createdAt: { type: Date, default: Date.now }
 });
 
+videoSchema.index({ courseId: 1 }); 
+
 module.exports = mongoose.model('video', videoSchema);

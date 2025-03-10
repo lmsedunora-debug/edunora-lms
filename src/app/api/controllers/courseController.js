@@ -31,35 +31,100 @@ const upload = multer({
 
 // End multer setup
 
-
-// Route to get all courses but with images
-router.get("/courses-with-images", async (req, res) => {
+router.get("/courses-with-pagination", async (req, res) => {
   try {
-    await connectToDataBase(); // Ensure DB connection
-    const courses = await courseModel.find({}).exec();
+    await connectToDataBase();
 
-    // Transform the response to include Base64-encoded images
-    const transformedCourses = courses.map((course) => {
-      const imageExists = course.image && course.image.data && course.image.contentType;
-      return {
-        _id: course._id,
-        title: course.title,
-        description: course.description,
-        grade: course.grade || "unknown",
-        teacherId: course.teacherId,
-        createdAt: course.createdAt,
-        image: imageExists
-          ? `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`
-          : null, // If no image, send null
-      };
-    });
+    // Pagination parameters (default: page 1, 10 items per page)
+    const page = parseInt(req.query.page) || 1;
+    const limit = 10;
+    const skip = (page - 1) * limit;
 
-    res.status(200).json(transformedCourses);
+    // Build the filter dynamically
+    let filter = {};
+
+    // Apply grade filter if selected
+    if (req.query.grade) {
+      filter.grade = req.query.grade;
+    }
+
+    // Apply search filter (case-insensitive search by title)
+    if (req.query.search) {
+      filter.title = { $regex: req.query.search, $options: "i" }; // Case-insensitive search
+    }
+
+    // Fetch paginated courses with search & grade filtering
+    const courses = await courseModel
+      .find(filter, "-image.data") // Exclude large image data
+      .skip(skip)
+      .limit(limit)
+      .lean()
+      .exec();
+
+    const totalCourses = await courseModel.countDocuments(filter);
+    const hasMore = skip + limit < totalCourses; // Check if there are more pages
+
+    res.status(200).json({ courses, page, hasMore });
   } catch (error) {
     console.error("Error fetching courses:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 });
+
+
+router.get("/course-image/:id", async (req, res) => {
+  try {
+    await connectToDataBase();
+    const course = await courseModel.findById(req.params.id).select("image").lean().exec();
+
+    if (!course || !course.image || !course.image.data) {
+      return res.status(404).json({ message: "Image not found" });
+    }
+
+    // Convert image data to Base64
+    const base64Image = `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`;
+
+    res.status(200).json({ image: base64Image });
+  } catch (error) {
+    console.error("Error fetching course image:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+router.get("/courses-with-images", async (req, res) => {
+  try {
+    await connectToDataBase();
+
+    // Get pagination parameters (default page 1, limit 10)
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+    const gradeFilter = req.query.grade ? { grade: req.query.grade } : {};
+
+    // Fetch paginated courses
+    const courses = await courseModel.find(gradeFilter).skip(skip).limit(limit).lean().exec();
+
+    // Transform courses to include Base64-encoded images
+    const transformedCourses = courses.map((course) => ({
+      _id: course._id,
+      title: course.title,
+      description: course.description,
+      grade: course.grade || "unknown",
+      teacherId: course.teacherId,
+      createdAt: course.createdAt,
+      image: course.image?.data
+        ? `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`
+        : null, // Encode image data in Base64
+    }));
+
+    res.status(200).json({ courses: transformedCourses, page, limit });
+  } catch (error) {
+    console.error("Error fetching courses:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
 
 
 
