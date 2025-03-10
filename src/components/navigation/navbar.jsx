@@ -121,16 +121,6 @@ export default function Navbar() {
             </Link>
          </li>
          <li>
-            <Link href="/faq" className="flex items-center p-2 text-gray-900 rounded-lg  hover:bg-gray-100  group">
-            <div className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
-              
-            <FaqIcon size={25} />
-              </div>
-               
-               <span className="ml-3 mt-[5px] text-2xl sm:text-base">FAQ</span>
-            </Link>
-         </li>
-         <li>
               <Link
                 href="https://wa.me/201092041291"
                 target="_blank"
