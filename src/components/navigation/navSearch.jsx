@@ -42,7 +42,7 @@ export default function NavbarSearch(
      
 < >
 
-  <div className="hidden sm:ml-72 sm:mt-6 sm:mb-6 md:block">
+  <div className="hidden sm:ml-72 sm:mt-6 sm:mb-6 ">
   <div className="relative">
       <SearchIcon
         className="h-4 w-4 absolute top-3 left-3 text-slate-600"
@@ -61,7 +61,7 @@ export default function NavbarSearch(
     
  
    
-     <Link onClick={handleSignOut} href="/student/login" className="flex">
+     <Link onClick={handleSignOut} href="/student/login" className="flex py-5">
     
               <div className="flex-shrink-0 mt-[3px] w-4 h-5 text-gray-500 transition duration-75  group-hover:text-gray-900 ">
               

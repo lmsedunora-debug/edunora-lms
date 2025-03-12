@@ -16,92 +16,195 @@ const baseRouter = createBaseRouter(videoModel);
 router.use("/videos", baseRouter);
 
 
-// this is the api that will get videos assigned to a specific course
-/*router.get('/videos/course/:courseId', async (req, res) => {
-  try {
-    await connectToDataBase(); // Ensure DB connection
-    const { courseId } = req.params; // Extract courseId from the URL
+// router.get('/videos/course/:courseId', async (req, res) => {
+//   try {
+//     await connectToDataBase(); // Ensure DB connection
+//     const { courseId } = req.params; // Extract courseId from the URL
 
-    if (!mongoose.Types.ObjectId.isValid(courseId)) {
-      return res.status(400).json({ message: "Invalid courseId format" });
-    }
+//     if (!mongoose.Types.ObjectId.isValid(courseId)) {
+//       return res.status(400).json({ message: "Invalid courseId format" });
+//     }
+
+//     // Fetch videos related to the course
+//     const videos = await videoModel.find({ courseId }).exec();
+
+//     // Fetch the course and populate the teacher
+//     const course = await CourseModel.findById(courseId).populate("teacherId").exec();
+//     if (!course) {
+//       return res.status(404).json({ message: "Course not found." });
+//     }
+
+//     // Prepare the course response with the Base64-encoded image
+//     const imageExists = course.image && course.image.data && course.image.contentType;
+//     const courseWithImage = {
+//       _id: course._id,
+//       title: course.title,
+//       description: course.description,
+//       teacherId: course.teacherId,
+//       createdAt: course.createdAt,
+//       image: imageExists
+//         ? `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`
+//         : null, // If no image, send null
+//     };
+
+//     const videosWithImages = videos.map((video) => {
+//       const videoImageExists = video.image && video.image.data && video.image.contentType;
+//       return {
+//         _id: video._id,
+//         title: video.title,
+//         description: video.description,
+//         youtubeLink: video.youtubeLink,
+//         createdAt: video.createdAt,
+//         image: videoImageExists
+//           ? `data:${video.image.contentType};base64,${video.image.data.toString("base64")}`
+//           : null, // If no image, send null
+//       };
+//     });
+
+//     res.status(200).json({
+//       Course: courseWithImage, // Include course with image
+//       videos: videosWithImages, // Include videos related to this course
+//       Teacher: course.teacherId, // Send only the teacher details
+//     });
+//   } catch (error) {
+//     console.error('Error fetching videos:', error);
+//     res.status(500).json({ message: 'Error fetching videos.' });
+//   }
+// });
+
+
+//    debuginnggggg
+
+// router.get("/videos/get-all-data-test-videos", async (req, res) => {
+//   try {
+    
+//     await connectToDataBase(); 
+//     let filter = {};   
+//     const videos = await videoModel
+//     .find(filter,"-image.data") // Exclude large image data
+//     .lean()
+//     .exec(); 
    
-    const videos = await videoModel.find({ courseId }).exec(); // Find videos by courseId
-    const Course = await CourseModel.findOne({ _id: courseId }).exec(); // find the course
-    const Teacher = await CourseModel.findOne({ _id: courseId })
-    .populate('teacherId') // Populate the teacher document using the reference
-    .exec();
+//     res.status(200).json(videos);
+//   } catch (error) {
+//     console.error(error);
+//     res.status(500).json({ message: "Error fetching items" });
+//   }
+// });
+
+// router.delete('/videos/image-delete', async (req, res) => {
+//   try {
+    
+//     await connectToDataBase(); 
+//       await videoModel.updateMany({}, { $unset: { image: "" } });
+//       res.status(200).json({ message: 'Images removed from all videos' });
+//   } catch (error) {
+//       res.status(500).json({ message: error.message });
+//   }
+// });
+
+//    debuginnggggg
 
 
-    // if (videos.length === 0) {
-    //   return res.status(404).json({ message: 'No videos found for this course.' });
-    // }
-
-    res.status(200).json({
-      Course:Course,
-      videos:videos,
-      Teacher:Teacher.teacherId // send only the teacher here
-    }); 
-  } catch (error) {
-    console.error('Error fetching videos:', error);
-    res.status(500).json({ message: 'Error fetching videos.' });
-  }
-});*/
 router.get('/videos/course/:courseId', async (req, res) => {
   try {
-    await connectToDataBase(); // Ensure DB connection
-    const { courseId } = req.params; // Extract courseId from the URL
+    await connectToDataBase();
+    const { courseId } = req.params;
+    const page = parseInt(req.query.page) || 1;
+    const limit = 10;
+    const skip = (page - 1) * limit;
 
     if (!mongoose.Types.ObjectId.isValid(courseId)) {
       return res.status(400).json({ message: "Invalid courseId format" });
     }
 
-    // Fetch videos related to the course
-    const videos = await videoModel.find({ courseId }).exec();
+    // Fetch videos related to the course (paginated, exclude images)
+    // const videos = await videoModel.find({ courseId }, "-image.data")
+    //   .skip(skip)
+    //   .limit(limit)
+    //   .lean()
+    //   .exec();
+    const videos = await videoModel.find({ courseId },)
+       .skip(skip)
+       .limit(limit)
+       .lean()
+       .exec();
 
-    // Fetch the course and populate the teacher
-    const course = await CourseModel.findById(courseId).populate("teacherId").exec();
+    // Fetch the course and populate the teacher (exclude image data)
+    const course = await CourseModel.findById(courseId).populate("teacherId").select("-image.data").lean().exec();
     if (!course) {
       return res.status(404).json({ message: "Course not found." });
     }
 
-    // Prepare the course response with the Base64-encoded image
-    const imageExists = course.image && course.image.data && course.image.contentType;
-    const courseWithImage = {
-      _id: course._id,
-      title: course.title,
-      description: course.description,
-      teacherId: course.teacherId,
-      createdAt: course.createdAt,
-      image: imageExists
-        ? `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`
-        : null, // If no image, send null
-    };
+    // Get total videos count
+    const totalVideos = await videoModel.countDocuments({ courseId });
+    const hasMore = skip + limit < totalVideos;
 
-    const videosWithImages = videos.map((video) => {
-      const videoImageExists = video.image && video.image.data && video.image.contentType;
-      return {
-        _id: video._id,
-        title: video.title,
-        description: video.description,
-        youtubeLink: video.youtubeLink,
-        createdAt: video.createdAt,
-        image: videoImageExists
-          ? `data:${video.image.contentType};base64,${video.image.data.toString("base64")}`
-          : null, // If no image, send null
-      };
-    });
+    // Modify course object to include an image URL (fetch separately)
+    // const courseWithImage = {
+    //   ...course,
+    //   image: `/api/course-image/${course._id}` // Separate API for image
+    // };
+
+    // Modify videos list to include image URLs (fetch separately)
+    const videosWithImages = videos.map((video) => ({
+      ...video,
+      image: `/api/video-image/${video._id}`
+    }));
 
     res.status(200).json({
-      Course: courseWithImage, // Include course with image
-      videos: videosWithImages, // Include videos related to this course
-      Teacher: course.teacherId, // Send only the teacher details
+      Course: course, // Course with image API URL
+      videos: videosWithImages, // Videos with image API URLs
+      Teacher: course.teacherId,
+      page,
+      hasMore
     });
   } catch (error) {
     console.error('Error fetching videos:', error);
     res.status(500).json({ message: 'Error fetching videos.' });
   }
 });
+
+router.get("/course-image/:id", async (req, res) => {
+  try {
+    await connectToDataBase();
+    const course = await CourseModel.findById(req.params.id).select("image").lean().exec();
+
+    if (!course || !course.image || !course.image.data) {
+      return res.status(404).json({ message: "Image not found" });
+    }
+
+    // Convert image data to Base64
+    const base64Image = `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`;
+
+    res.status(200).json({ image: base64Image });
+  } catch (error) {
+    console.error("Error fetching course image:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
+router.get("/video-image/:id", async (req, res) => {
+  try {
+    await connectToDataBase();
+    const video = await videoModel.findById(req.params.id).select("image").lean().exec();
+
+    if (!video || !video.image || !video.image.data) {
+      return res.status(404).json({ message: "Image not found" });
+    }
+
+    // Convert image data to Base64
+    const base64Image = `data:${video.image.contentType};base64,${video.image.data.toString("base64")}`;
+
+    res.status(200).json({ image: base64Image });
+  } catch (error) {
+    console.error("Error fetching video image:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
 
 //module.exports = router;
 

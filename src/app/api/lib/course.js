@@ -7,10 +7,9 @@ const courseSchema = new mongoose.Schema({
     teacherId: { type: mongoose.Schema.Types.ObjectId, ref: 'teacher', required: true },
     createdAt: { type: Date, default: Date.now },
     grade: { type: String, required: false },
-    image: {
-       data: Buffer, // Store the binary data of the image
-       contentType: String, // Store the MIME type of the image (e.g., "image/jpeg", "image/png")
-      }, 
+    imageUrl: {type: String, required: false}, 
 });
+
+courseSchema.index({ teacherId: 1 }); 
 
 module.exports = mongoose.model('course', courseSchema);
