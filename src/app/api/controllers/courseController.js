@@ -204,12 +204,10 @@ router.get("/courses/get-courseand-teachername", async (req, res) => {
 // Route to create a new course with an uploaded image
 router.post("/newCourse", upload.single("image"), async (req, res) => {
   
-  const { title, description, teacherId ,grade} = req.body;
-  //console.log("title:" + title + "teacherId:" + teacherId )
-  const file = req.file; // The uploaded image file
+  const { title, description, teacherId ,grade,imageUrl} = req.body;
 
   // Validate incoming data
-  if (!title || !teacherId || !file || !grade ) {
+  if (!title || !teacherId || !imageUrl || !grade ) {
     return res.status(400).json({ message: "Missing required fields" });
   }
 
@@ -223,10 +221,7 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
       description,
       teacherId,
       grade,
-      image: {
-        data: file.buffer, // Store the binary data of the image
-        contentType: file.mimetype, // Store the MIME type of the image
-      },
+      imageUrl,
     });
 
     // Respond with the created course
@@ -237,13 +232,11 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
   }
 });
 
-router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, res) => {
+router.put("/courses/updateCourseById/:id", async (req, res) => {
   try {
     await connectToDataBase();
 
-    const { title, description, teacherId , grade} = req.body;
-    const file = req.file; // The uploaded image file
-
+    const { title, description ,teacherId , grade, imageUrl} = req.body;
     // Find the course to update
     const course = await courseModel.findById(req.params.id);
     if (!course) {
@@ -255,15 +248,10 @@ router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, 
     if (description) course.description = description;
     if (teacherId) course.teacherId = teacherId;
     if (grade) course.grade = grade;
+    if (imageUrl) course.imageUrl = imageUrl;
 
-    // If a new image is uploaded, replace the existing one
-    if (file) {
-      course.image = {
-        data: file.buffer,
-        contentType: file.mimetype,
-      };
-    }
-
+   
+    
     // Save the updated course
     const updatedCourse = await course.save();
 
@@ -274,9 +262,7 @@ router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, 
       description: updatedCourse.description,
       teacherId: updatedCourse.teacherId,
       createdAt: updatedCourse.createdAt,
-      image: updatedCourse.image
-        ? `data:${updatedCourse.image.contentType};base64,${updatedCourse.image.data.toString("base64")}`
-        : null,
+      imageUrl:updatedCourse.imageUrl,
     });
   } catch (error) {
     console.error("Error updating course:", error);

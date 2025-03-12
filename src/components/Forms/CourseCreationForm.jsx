@@ -9,6 +9,7 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
     description: "",
     teacherId: "",
     grade:"",
+    imageUrl:"",
   });
   
   const [loading, setLoading] = useState(false);
@@ -63,11 +64,7 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
       formData.append("description", courseData.description);
       formData.append("teacherId", courseData.teacherId);
       formData.append("grade", courseData.grade);
-      if (file) {
-        formData.append("image", file); // Append the image file
-      } else {
-        throw new Error("Please select an image to upload.");
-      }
+      formData.append("imageUrl", courseData.imageUrl);
 
       // Send POST request to backend
       const response = await axios.post("/api/newCourse", formData, {
@@ -163,11 +160,17 @@ const CourseCreationForm = ({ onClose, onCourseCreated }) => {
 
       
 
-      <div>
-        <label className="block text-gray-600 font-medium mb-1">Image</label>
-        {/* UploadButton from Uploadthing */}
-        <input type="file" accept="image/*" onChange={handleFileChange}   />
-       
+    <div>
+        <label className="block text-gray-600 font-medium mb-1">Image Url</label>
+        <input
+          type="text"
+          name="imageUrl"
+          value={courseData.imageUrl}
+          onChange={handleChange}
+          placeholder="Enter course image Url"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
+          required
+        />
       </div>
 
       {errorMessage && <p className="text-red-500">{errorMessage}</p>}

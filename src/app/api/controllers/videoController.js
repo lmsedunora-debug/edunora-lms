@@ -236,7 +236,6 @@ router.get("/videos/videos-with-course-name", async (req, res) => {
 
     // Transform response to include Base64-encoded images and courseId
     const transformedVideos = videos.map((video) => {
-      const imageExists = video.image && video.image.data && video.image.contentType;
       return {
         _id: video._id,
         title: video.title,
@@ -245,9 +244,7 @@ router.get("/videos/videos-with-course-name", async (req, res) => {
         courseName: video.courseId?.title || "Unknown Course", // Course name from `populate`
         youtubeLink: video.youtubeLink,
         createdAt: video.createdAt,
-        image: imageExists
-          ? `data:${video.image.contentType};base64,${video.image.data.toString("base64")}`
-          : null, // If no image, send null
+        imageUrl: video.imageUrl,
       };
     });
 
@@ -275,12 +272,11 @@ router.get('/vidoes/video/:id', async (req, res) => {
 });
 
 // Route to create a new video with an uploaded image
-router.post("/newVideo", upload.single("image"), async (req, res) => {
-  const { title, description, courseId, youtubeLink, accessCodeCount } = req.body;
-  const file = req.file;
+router.post("/newVideo", async (req, res) => {
+  const { title, description, courseId, youtubeLink, accessCodeCount,imageUrl } = req.body;
 
   // Validate incoming data
-  if (!title || !courseId || !youtubeLink || !file) {
+  if (!title || !courseId || !youtubeLink || !imageUrl) {
     return res.status(400).json({ message: "Missing required fields" });
   }
 
@@ -293,10 +289,7 @@ router.post("/newVideo", upload.single("image"), async (req, res) => {
       description,
       courseId,
       youtubeLink,
-      image: {
-        data: file.buffer,
-        contentType: file.mimetype,
-      },
+      imageUrl,
     });
     const savedVideo = await newVideo.save();
 
@@ -312,7 +305,7 @@ router.post("/newVideo", upload.single("image"), async (req, res) => {
         courseId: savedVideo.courseId,
         youtubeLink: savedVideo.youtubeLink,
         createdAt: savedVideo.createdAt,
-        image: `data:${savedVideo.image.contentType};base64,${savedVideo.image.data.toString("base64")}`,
+        imageUrl: savedVideo.imageUrl,
       },
       accessCodes: accessCodes, // Return the codes
     });
@@ -324,13 +317,11 @@ router.post("/newVideo", upload.single("image"), async (req, res) => {
 
 
 // Route to update an existing video by ID, including replacing the image
-router.put("/videos/updateVideoById/:id", upload.single("image"), async (req, res) => {
+router.put("/videos/updateVideoById/:id", async (req, res) => {
   try {
     await connectToDataBase();
 
-    const { title, description, courseId, youtubeLink, numberOfCodes } = req.body;
-    const file = req.file;
-    
+    const { title, description, courseId, youtubeLink, numberOfCodes ,imageUrl} = req.body;
 
     // Step 1: Find the video to update
     const video = await videoModel.findById(req.params.id);
@@ -343,22 +334,15 @@ router.put("/videos/updateVideoById/:id", upload.single("image"), async (req, re
     if (description) video.description = description;
     if (courseId) video.courseId = courseId;
     if (youtubeLink) video.youtubeLink = youtubeLink;
+    if (imageUrl) video.imageUrl = imageUrl;
 
     // If a new image is uploaded, replace the existing one
-    if (file) {
-      video.image = {
-        data: file.buffer,
-        contentType: file.mimetype,
-      };
-    }
 
     const updatedVideo = await video.save();
 
     // Step 3: Optionally generate new access codes if requested
     
     await generateAccessCodes(updatedVideo._id, numberOfCodes || 10); // Default to 10 codes
-    
-   
 
     // Respond with the updated video and newly generated access codes (if any)
     res.status(200).json({
@@ -369,9 +353,7 @@ router.put("/videos/updateVideoById/:id", upload.single("image"), async (req, re
         courseId: updatedVideo.courseId,
         youtubeLink: updatedVideo.youtubeLink,
         createdAt: updatedVideo.createdAt,
-        image: updatedVideo.image
-          ? `data:${updatedVideo.image.contentType};base64,${updatedVideo.image.data.toString("base64")}`
-          : null,
+        imageUrl: updatedVideo.imageUrl,
       },
        // Include codes if generated
     });

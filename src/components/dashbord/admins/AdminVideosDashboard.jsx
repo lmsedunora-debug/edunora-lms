@@ -124,6 +124,7 @@ const AdminVideosDashboard = () => {
               <th className="border p-2 text-base md:text-lg">Description</th>
               <th className="border p-2 text-base md:text-lg">Course Name</th>
               <th className="border p-2 text-base md:text-lg">Youtube Link</th>
+              <th className="border p-2 text-base md:text-lg">image Url</th>
               <th className="border p-2 text-base md:text-lg">Created At</th>
               <th className="border p-2 text-base md:text-lg">Actions</th>
             </tr>
@@ -142,6 +143,7 @@ const AdminVideosDashboard = () => {
                   <td className="border p-2">{video.description || "N/A"}</td>
                   <td className="border p-2">{video.courseName || "Unknown Course"}</td>
                   <td className="border p-2">{video.youtubeLink || "Unknown youtubeLink"}</td>
+                  <td className="border p-2">{video.imageUrl || "Unknown "}</td>
                   <td className="border p-2">{new Date(video.createdAt).toLocaleDateString()}</td>
                   <td className="border p-2 flex gap-2">
                     <button
