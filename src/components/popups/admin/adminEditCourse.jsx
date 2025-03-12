@@ -9,9 +9,9 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
     description: "",
     teacherId: "",
     grade:"",
+    imageUrl:"",
   });
-  const [imagePreview, setImagePreview] = useState(""); // For displaying the current or new image
-  const [newImage, setNewImage] = useState(null); // To store the new uploaded image
+
   const [teachers, setTeachers] = useState([]); // To store Teachers 
   
 
@@ -41,13 +41,9 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
         description: courseData.description || "",
         teacherId: courseData.teacherId || "",
         grade: courseData.grade || "",
+        imageUrl:courseData.imageUrl || "",
       });
       
-      if (courseData.image && courseData.image.data) {
-        setImagePreview(`data:${courseData.image.contentType};base64,${courseData.image.data.toString("base64")}`);
-      } else {
-        setImagePreview(""); // Clear the preview if no image exists
-      }
     }
   }, [courseData]); // Re-run whenever courseData changes
 
@@ -61,19 +57,17 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      alert("title: "+formData.title + "imageUrl: " + formData.imageUrl )
       const formDataToSend = new FormData();
       formDataToSend.append("title", formData.title);
       formDataToSend.append("description", formData.description);
       formDataToSend.append("teacherId", formData.teacherId);
       formDataToSend.append("grade", formData.grade);
-
-      if (newImage) {
-        formDataToSend.append("image", newImage); // Append the new image if uploaded
-      }
+      formDataToSend.append("imageUrl", formData.imageUrl);
 
       await axios.put(`/api/courses/updateCourseById/${id}`, formDataToSend, {
         headers: {
-          "Content-Type": "multipart/form-data",
+          "Content-Type": "application/json",
         },
       });
 
@@ -84,15 +78,7 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
     }
   };
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file && file.size <= 4 * 1024 * 1024) {
-      setNewImage(file);
-      setImagePreview(URL.createObjectURL(file)); // Show a preview of the selected image
-    } else {
-      alert("File size must be less than 4MB.");
-    }
-  };
+ 
 
   if (!show) return null; // Don't render if not visible
 
@@ -171,24 +157,20 @@ const AdminEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) =>
   </div>
     {/*  End Grade  */ }
 
-
-           {/* Image Section */}
-           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Course Image</label>
-            {imagePreview && (
-              <img
-                src={`${imagePreview}`}
-                alt="Course"
-                className="w-full h-40 object-cover rounded-md mt-2"
-              />
-            )}
+     <div className="mb-2 mt-2">
+            <label className="block text-sm font-medium text-gray-700">Image Url</label>
             <input
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-              className="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+              type="text"
+              title="imageUrl"
+              value={formData.imageUrl}
+              onChange={handleChange}
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              required
             />
           </div>
+
+
+          
           
           <div className="flex justify-end">
             <button

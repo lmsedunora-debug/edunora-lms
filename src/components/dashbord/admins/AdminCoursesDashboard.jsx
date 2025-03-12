@@ -14,6 +14,7 @@ const AdminCoursesDashboard = () => {
   const [loading, setLoading] = useState(true); // Loading state
 
   
+  
   const fetchCourses = async () => {
     try {
       setLoading(true); // Set loading to true while fetching data
@@ -89,6 +90,7 @@ const AdminCoursesDashboard = () => {
             <th className="border p-2">Description</th>
             <th className="border p-2">Teacher</th>
             <th className="border p-2">Grade</th>
+            <th className="border p-2">imageUrl</th>
             <th className="border p-2">Created At</th>
             <th className="border p-2">Actions</th>
           </tr>
@@ -107,6 +109,7 @@ const AdminCoursesDashboard = () => {
                 <td className="border p-2">{course.description || "N/A"}</td>
                 <td className="border p-2">{course.teacherName || "Unknown Teacher"}</td>
                 <td className="border p-2">{course.grade || "N/A"}</td>
+                <td className="border p-2">{course.imageUrl || "N/A"}</td>
                 <td className="border p-2">{new Date(course.createdAt).toLocaleDateString()}</td>
                 <td className="border p-2 flex gap-2">
                   <button
