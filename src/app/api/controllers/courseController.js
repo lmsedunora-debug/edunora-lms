@@ -31,6 +31,35 @@ const upload = multer({
 
 // End multer setup
 
+router.get("/get-all-data-test", async (req, res) => {
+  try {
+    
+    await connectToDataBase(); 
+    let filter = {};   
+    const courses = await courseModel
+    .find(filter,"-image.data") // Exclude large image data
+    .lean()
+    .exec();
+   
+    res.status(200).json(courses);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error fetching items" });
+  }
+});
+
+router.delete('/courses/image-delete', async (req, res) => {
+  try {
+    
+    await connectToDataBase(); 
+      await courseModel.updateMany({}, { $unset: { image: "" } });
+      res.status(200).json({ message: 'Images removed from all courses' });
+  } catch (error) {
+      res.status(500).json({ message: error.message });
+  }
+});
+
+
 router.get("/courses-with-pagination", async (req, res) => {
   try {
     await connectToDataBase();
@@ -44,6 +73,7 @@ router.get("/courses-with-pagination", async (req, res) => {
     let filter = {};
 
     // Apply grade filter if selected
+    console.log("grade : " +  req.query.grade);
     if (req.query.grade) {
       filter.grade = req.query.grade;
     }
@@ -54,12 +84,18 @@ router.get("/courses-with-pagination", async (req, res) => {
     }
 
     // Fetch paginated courses with search & grade filtering
+    // const courses = await courseModel
+    //   .find(filter, "-image.data") // Exclude large image data
+    //   .skip(skip)
+    //   .limit(limit)
+    //   .lean()
+    //   .exec();
     const courses = await courseModel
-      .find(filter, "-image.data") // Exclude large image data
-      .skip(skip)
-      .limit(limit)
-      .lean()
-      .exec();
+       .find(filter) // Exclude large image data
+       .skip(skip)
+       .limit(limit)
+       .lean()
+       .exec();
 
     const totalCourses = await courseModel.countDocuments(filter);
     const hasMore = skip + limit < totalCourses; // Check if there are more pages

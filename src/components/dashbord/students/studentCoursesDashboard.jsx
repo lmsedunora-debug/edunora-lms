@@ -45,7 +45,7 @@ export default function StudentDashboard({ searchquery }) {
         setHasMore(response.data.hasMore);
 
         // Fetch images separately
-        response.data.courses.forEach((course) => fetchCourseImage(course._id));
+        //response.data.courses.forEach((course) => fetchCourseImage(course._id));
       } catch (error) {
         console.error("Error fetching courses:", error);
       } finally {

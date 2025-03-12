@@ -156,7 +156,7 @@ export default function VideoPage({ searchquery }) {
             // Fetch course, videos, and course image **at the same time**
             const [videosResponse, courseImageResponse] = await Promise.all([
                 axios.get(`/api/videos/course/${courseId}`, { params: { page } }),
-                axios.get(`/api/course-image/${courseId}`)
+               // axios.get(`/api/course-image/${courseId}`)
             ]);
 
             const { Course, Teacher, videos, hasMore } = videosResponse.data;
@@ -166,10 +166,10 @@ export default function VideoPage({ searchquery }) {
             setVideos((prevVideos) => [...prevVideos, ...videos]);
             setFilteredVideos((prevVideos) => [...prevVideos, ...videos]);
             setHasMore(hasMore);
-            setCourseImage(courseImageResponse.data.image);
+            //setCourseImage(courseImageResponse.data.image);
 
             // Fetch all video images in parallel
-            fetchVideoImages(videos);
+           // fetchVideoImages(videos);
         } catch (error) {
             console.error("Error fetching data:", error);
         }

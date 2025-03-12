@@ -72,6 +72,40 @@ router.use("/videos", baseRouter);
 //   }
 // });
 
+
+//    debuginnggggg
+
+// router.get("/videos/get-all-data-test-videos", async (req, res) => {
+//   try {
+    
+//     await connectToDataBase(); 
+//     let filter = {};   
+//     const videos = await videoModel
+//     .find(filter,"-image.data") // Exclude large image data
+//     .lean()
+//     .exec(); 
+   
+//     res.status(200).json(videos);
+//   } catch (error) {
+//     console.error(error);
+//     res.status(500).json({ message: "Error fetching items" });
+//   }
+// });
+
+// router.delete('/videos/image-delete', async (req, res) => {
+//   try {
+    
+//     await connectToDataBase(); 
+//       await videoModel.updateMany({}, { $unset: { image: "" } });
+//       res.status(200).json({ message: 'Images removed from all videos' });
+//   } catch (error) {
+//       res.status(500).json({ message: error.message });
+//   }
+// });
+
+//    debuginnggggg
+
+
 router.get('/videos/course/:courseId', async (req, res) => {
   try {
     await connectToDataBase();
@@ -85,11 +119,16 @@ router.get('/videos/course/:courseId', async (req, res) => {
     }
 
     // Fetch videos related to the course (paginated, exclude images)
-    const videos = await videoModel.find({ courseId }, "-image.data")
-      .skip(skip)
-      .limit(limit)
-      .lean()
-      .exec();
+    // const videos = await videoModel.find({ courseId }, "-image.data")
+    //   .skip(skip)
+    //   .limit(limit)
+    //   .lean()
+    //   .exec();
+    const videos = await videoModel.find({ courseId },)
+       .skip(skip)
+       .limit(limit)
+       .lean()
+       .exec();
 
     // Fetch the course and populate the teacher (exclude image data)
     const course = await CourseModel.findById(courseId).populate("teacherId").select("-image.data").lean().exec();
@@ -102,10 +141,10 @@ router.get('/videos/course/:courseId', async (req, res) => {
     const hasMore = skip + limit < totalVideos;
 
     // Modify course object to include an image URL (fetch separately)
-    const courseWithImage = {
-      ...course,
-      image: `/api/course-image/${course._id}` // Separate API for image
-    };
+    // const courseWithImage = {
+    //   ...course,
+    //   image: `/api/course-image/${course._id}` // Separate API for image
+    // };
 
     // Modify videos list to include image URLs (fetch separately)
     const videosWithImages = videos.map((video) => ({
@@ -114,7 +153,7 @@ router.get('/videos/course/:courseId', async (req, res) => {
     }));
 
     res.status(200).json({
-      Course: courseWithImage, // Course with image API URL
+      Course: course, // Course with image API URL
       videos: videosWithImages, // Videos with image API URLs
       Teacher: course.teacherId,
       page,
