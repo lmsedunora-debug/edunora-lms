@@ -134,7 +134,6 @@ export default function VideoPage({ searchquery }) {
     const [videos, setVideos] = useState([]);
     const [course, setCourse] = useState({});
     const [teacher, setTeacher] = useState({});
-    const [courseImage, setCourseImage] = useState(null);
     const [videoImages, setVideoImages] = useState({});
     const [filteredVideos, setFilteredVideos] = useState([]);
     const [page, setPage] = useState(1);
@@ -175,27 +174,6 @@ export default function VideoPage({ searchquery }) {
         }
     };
 
-    const fetchVideoImages = async (videos) => {
-        try {
-            const videoImageRequests = videos.map((video) =>
-                axios.get(`/api/video-image/${video._id}`).then(res => ({
-                    id: video._id,
-                    image: res.data.image
-                }))
-            );
-
-            const videoImagesData = await Promise.all(videoImageRequests);
-            const newImages = videoImagesData.reduce((acc, { id, image }) => {
-                acc[id] = image;
-                return acc;
-            }, {});
-
-            setVideoImages((prevImages) => ({ ...prevImages, ...newImages }));
-        } catch (error) {
-            console.error("Error fetching video images:", error);
-        }
-    };
-
     useEffect(() => {
         if (searchquery) {
             const filtered = videos.filter((video) =>
@@ -208,41 +186,43 @@ export default function VideoPage({ searchquery }) {
     }, [searchquery, videos]);
 
     return (
-        <div>
-            <CourseBanner
-                title={course?.title || "Loading..."}
-                description={course?.description || "Loading..."}
-                teacherName={teacher?.name || "Loading..."}
-                bannerImageUrl={courseImage || "/images/oracle-logo3.jpeg"}
-            />
-
-            <div className="grid sm:mt-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
-                {filteredVideos.length > 0 ? (
-                    filteredVideos.map((video, index) => (
-                        <VideoCard
-                            key={video._id ? `${video._id}-${index}` : `fallback-key-${index}`}
-                            videoId={video._id}
-                            urlToNavigate={"/student/video/" + video._id}
-                            title={video.title}
-                            description={video.description}
-                            imageUrl={videoImages[video._id] || "/images/oracle-logo2.jpeg"}
-                        />
-                    ))
-                ) : (
-                    <p className="text-gray-600 text-center col-span-full">No courses found.</p>
-                )}
-            </div>
-
-            {hasMore && (
-                <div className="flex justify-center mt-6">
-                    <button
-                        className="px-4 py-2 mx-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
-                        onClick={() => setPage((prev) => prev + 1)}
-                    >
-                        Load More Videos
-                    </button>
-                </div>
-            )}
+        <div className="w-full">
+        {/* Course Banner */}
+        <CourseBanner
+          title={course?.title || "Loading..."}
+          description={course?.description || "Loading..."}
+          teacherName={teacher?.name || "Loading..."}
+        />
+  
+        {/* Video Grid */}
+        <div className="grid sm:mt-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
+          {filteredVideos.length > 0 ? (
+            filteredVideos.map((video, index) => (
+              <VideoCard
+                key={video._id ? `${video._id}-${index}` : `fallback-key-${index}`}
+                videoId={video._id}
+                urlToNavigate={"/student/video/" + video._id}
+                title={video.title}
+                description={video.description}
+                imageUrl={video.imageUrl|| "/images/oracle-logo2.jpeg"}
+              />
+            ))
+          ) : (
+            <p className="text-gray-600 text-center col-span-full">No courses found.</p>
+          )}
         </div>
+  
+        {/* Load More Button */}
+        {hasMore && (
+          <div className="flex justify-center mt-6">
+            <button
+              className="px-4 py-2 mx-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
+              onClick={() => setPage((prev) => prev + 1)}
+            >
+              Load More Videos
+            </button>
+          </div>
+        )}
+      </div>
     );
 }

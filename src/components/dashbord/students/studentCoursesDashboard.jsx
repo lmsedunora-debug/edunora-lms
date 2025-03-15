@@ -2,6 +2,7 @@
 'use client'
 import { useRouter, useSearchParams } from "next/navigation";
 import CourseCard from "@/components/cards/courseCard";
+import CourseCard2 from "@/components/cards/courseCard2";
 import React, { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import { debounce } from "lodash"; // Import debounce function
@@ -23,7 +24,6 @@ export default function StudentDashboard({ searchquery }) {
 
   // **State Variables**
   const [courses, setCourses] = useState([]);
-  const [courseImages, setCourseImages] = useState({});
   const [selectedGrade, setSelectedGrade] = useState("");
   const [searchTerm, setSearchTerm] = useState(""); 
   const [filterValues, setFilterValues] = useState({ search: "", grade: "" }); // **Stores user input before applying filter**
@@ -55,17 +55,7 @@ export default function StudentDashboard({ searchquery }) {
     []
   );
 
-  // **Fetch Course Image Separately**
-  const fetchCourseImage = async (courseId) => {
-    try {
-      if (!courseImages[courseId]) {
-        const response = await axios.get(`/api/course-image/${courseId}`);
-        setCourseImages((prevImages) => ({ ...prevImages, [courseId]: response.data.image }));
-      }
-    } catch (error) {
-      console.error("Error fetching course image:", error);
-    }
-  };
+  
 
   // **Trigger API Call When Page, Grade, or Search Changes**
   useEffect(() => {
@@ -122,12 +112,12 @@ export default function StudentDashboard({ searchquery }) {
 
         {courses.length > 0 ? (
           courses.map((course, index) => (
-            <CourseCard
+            <CourseCard2
               key={course._id}
               id={"student/videos/" + course._id}
               title={course.title}
               category={course.category || "No category"}
-              imageUrl={courseImages[course._id] || "/images/oracle-logo2.jpeg"} 
+              imageUrl={course.imageUrl || "/images/oracle-logo2.jpeg"} 
               duration={course.duration || "N/A"}
             />
           ))
