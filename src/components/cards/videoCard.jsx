@@ -56,7 +56,7 @@ const truncatedDescription = description.length > 100 ? description.slice(0, 100
                 width: "100%",
                 height: "100%",
                 objectFit: "cover", // Ensures full coverage
-                transform: "scale(1.4, 1)", // Scale width only
+              //  transform: "scale(1.4, 1)", // Scale width only
                 transformOrigin: "center", // Keep it centered
               }}
               allowFullScreen={false} // No fullscreen option
