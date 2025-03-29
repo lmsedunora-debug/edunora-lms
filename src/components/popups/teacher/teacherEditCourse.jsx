@@ -2,82 +2,44 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) => {
-  // Initialize formData with empty values
+const TeacherEditCourse = ({ show, handleClose, courseData, id, fetchCourses }) => {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
     teacherId: "",
-    grade:"",
+    grade: "",
+    imageUrl: ""
   });
-  const [imagePreview, setImagePreview] = useState(""); // For displaying the current or new image
-  const [newImage, setNewImage] = useState(null); // To store the new uploaded image
 
-
-  // Sync formData with courseData when courseData changes
   useEffect(() => {
     if (courseData) {
-        //alert(JSON.stringify(courseData.image));
-        
       setFormData({
         title: courseData.title || "",
         description: courseData.description || "",
         teacherId: courseData.teacherId || "",
         grade: courseData.grade || "",
+        imageUrl: courseData.imageUrl || ""
       });
-      
-      if (courseData.image && courseData.image.data) {
-        setImagePreview(`data:${courseData.image.contentType};base64,${courseData.image.data.toString("base64")}`);
-      } else {
-        setImagePreview(""); // Clear the preview if no image exists
-      }
     }
-  }, [courseData]); // Re-run whenever courseData changes
+  }, [courseData]);
 
-  // Handle form field changes
   const handleChange = (e) => {
-    const { title, value } = e.target;
-    setFormData((prev) => ({ ...prev, [title]: value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Handle form submission to update user data
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const formDataToSend = new FormData();
-      formDataToSend.append("title", formData.title);
-      formDataToSend.append("description", formData.description);
-      formDataToSend.append("teacherId", formData.teacherId);
-      formDataToSend.append("grade", formData.grade);
-
-      if (newImage) {
-        formDataToSend.append("image", newImage); // Append the new image if uploaded
-      }
-
-      await axios.put(`/api/courses/updateCourseById/${id}`, formDataToSend, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-
-      fetchCourses(); // Fetch updated courses list
-      handleClose(); // Close the modal
+      await axios.put(`/api/courses/updateCourseById/${id}`, formData);
+      fetchCourses();
+      handleClose();
     } catch (error) {
       console.error("Error updating course", error);
     }
   };
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file && file.size <= 4 * 1024 * 1024) {
-      setNewImage(file);
-      setImagePreview(URL.createObjectURL(file)); // Show a preview of the selected image
-    } else {
-      alert("File size must be less than 4MB.");
-    }
-  };
-
-  if (!show) return null; // Don't render if not visible
+  if (!show) return null;
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
@@ -85,70 +47,61 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
         <h2 className="text-xl font-bold mb-4">Edit Course</h2>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">title</label>
+            <label className="block text-sm font-medium text-gray-700">Title</label>
             <input
               type="text"
-              title="title"
+              name="title"
               value={formData.title}
               onChange={handleChange}
               className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
               required
             />
           </div>
+
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">description</label>
+            <label className="block text-sm font-medium text-gray-700">Description</label>
             <input
-              type="description"
-              title="description"
+              type="text"
+              name="description"
               value={formData.description}
               onChange={handleChange}
               className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
               required
             />
           </div>
-          {/* Grade Selection */}
-  <div>
-    <label className="block text-gray-600 font-medium mb-1">Choose Grade</label>
-    <select
-      name="grade"
-      title="grade"
-      value={formData.grade}
-      onChange={handleChange}
-      className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
-      required
-    >
-      <option value="" disabled>
-        Select a grade
-      </option>
-      <option value="middle_1">Middle 1</option>
-      <option value="middle_2">Middle 2</option>
-      <option value="middle_3">Middle 3</option>
-      <option value="senior_1">Senior 1</option>
-      <option value="senior_2">Senior 2</option>
-      <option value="senior_3">Senior 3</option>
-    </select>
-  </div>
-    {/*  End Grade  */ }
 
+          <div>
+            <label className="block text-gray-600 font-medium mb-1">Choose Grade</label>
+            <select
+              name="grade"
+              value={formData.grade}
+              onChange={handleChange}
+              className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+              required
+            >
+              <option value="" disabled>Select a grade</option>
+              <option value="middle_1">Middle 1</option>
+              <option value="middle_2">Middle 2</option>
+              <option value="middle_3">Middle 3</option>
+              <option value="senior_1">Senior 1</option>
+              <option value="senior_2">Senior 2</option>
+              <option value="senior_3">Senior 3</option>
+            </select>
+          </div>
 
-           {/* Image Section */}
-           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Course Image</label>
-            {imagePreview && (
-              <img
-                src={`${imagePreview}`}
-                alt="Course"
-                className="w-full h-40 object-cover rounded-md mt-2"
-              />
-            )}
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700">Image URL</label>
             <input
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-              className="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:bg-yellow-50 file:text-yellow-500 hover:file:bg-yellow-500"
+              type="text"
+              name="imageUrl"
+              value={formData.imageUrl}
+              onChange={handleChange}
+              placeholder="Enter image URL"
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
+              required
             />
           </div>
-          
+
           <div className="flex justify-end">
             <button
               type="button"
@@ -159,7 +112,7 @@ const TeacherEditCourse = ({ show, handleClose, courseData, id ,fetchCourses }) 
             </button>
             <button
               type="submit"
-              className="bg-yellow-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-yellow-500"
+              className="bg-yellow-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-yellow-600"
             >
               Update
             </button>

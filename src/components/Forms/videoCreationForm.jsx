@@ -9,11 +9,11 @@ const VideoCreationForm = ({ onClose, onVideoCreated }) => {
     description: "",
     courseId: "",
     youtubeLink: "",
+    imageUrl:"",
   });
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [file, setFile] = useState(null);
   const [courses, setCourses] = useState([]); // To store courses for the teacher
 // Fetch all courses for the admin dropdown menu
 useEffect(() => {
@@ -39,15 +39,6 @@ useEffect(() => {
     setVideoData({ ...videoData, [name]: value });
   };
 
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files[0];
-    if (selectedFile && selectedFile.size <= 4 * 1024 * 1024) {
-      setFile(selectedFile);
-    } else {
-      alert("File size must be less than 4MB.");
-    }
-  };
-
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -61,23 +52,18 @@ useEffect(() => {
       formData.append("description", videoData.description);
       formData.append("courseId", videoData.courseId);
       formData.append("youtubeLink", videoData.youtubeLink);
-      if (file) {
-        formData.append("image", file); // Append the image file
-      } else {
-        throw new Error("Please select an image to upload.");
-      }
+      formData.append("imageUrl", videoData.imageUrl);
 
       // Send POST request to backend
       const response = await axios.post("/api/newVideo", formData, {
         headers: {
-          "Content-Type": "multipart/form-data", // Ensure correct headers for file uploads
+          "Content-Type": "application/json",
         },
       });
 
       if (response.status === 201) {
         onVideoCreated(response.data); // Notify parent of the new video
-        setVideoData({ title: "", description: "", courseId: "", youtubeLink: "" });
-        setFile(null); // Reset image after creation
+        setVideoData({ title: "", description: "", courseId: "", youtubeLink: "" ,imageUrl:"",});
         onClose(); // Close the modal or form
       } else {
         throw new Error("Video creation failed.");
@@ -150,9 +136,18 @@ useEffect(() => {
       </div>
 
       <div>
-        <label className="block text-gray-600 font-medium mb-1">Image</label>
-        <input type="file" accept="image/*" onChange={handleFileChange} />
+        <label className="block text-gray-600 font-medium mb-1">image Url</label>
+        <input
+          type="text"
+          name="imageUrl"
+          value={videoData.imageUrl}
+          onChange={handleChange}
+          placeholder="Enter video image Url"
+          className="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-yellow-500"
+          required
+        />
       </div>
+
 
       {errorMessage && <p className="text-red-500">{errorMessage}</p>}
 

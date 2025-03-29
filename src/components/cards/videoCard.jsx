@@ -19,6 +19,18 @@ export default function VideoCard({
 }
 ) {
 
+  const extractDriveFileId = (url) => {
+    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)\//);
+    return match ? match[1] : null;
+  };
+
+  // Extract Google Drive file ID
+  const driveFileId = extractDriveFileId(imageUrl);
+  const driveEmbedUrl = driveFileId
+    ? `https://drive.google.com/file/d/${driveFileId}/preview`
+    : null;
+
+
 const [isModalOpen, setIsModalOpen] = useState(false);
 const [isExpanded, setIsExpanded] = useState(false);
 
@@ -32,14 +44,35 @@ const truncatedDescription = description.length > 100 ? description.slice(0, 100
     return(
             
    <div className="group hover:shadow-sm transition overflow-hidden border rounded-lg p-3 h-full">
-     <div className="relative w-full aspect-video rounded-md overflow-hidden">
-       <Image
-         fill
-         className="object-cover"
-         alt={title}
-         src={`${imageUrl}`}
-       />
-     </div>
+     {driveEmbedUrl ? (
+          // Google Drive Iframe
+          <div className="relative w-full aspect-video rounded-md overflow-hidden bg-gray-200">
+            <iframe
+              src={driveEmbedUrl}
+              className="absolute inset-0 w-full h-full"
+              style={{
+                border: "none",
+                pointerEvents: "none", // Disable clicks
+                width: "100%",
+                height: "100%",
+                objectFit: "cover", // Ensures full coverage
+              //  transform: "scale(1.4, 1)", // Scale width only
+                transformOrigin: "center", // Keep it centered
+              }}
+              allowFullScreen={false} // No fullscreen option
+            ></iframe>
+          </div>
+        ) : (
+          // Regular Image
+          <div className="relative w-full aspect-video rounded-md overflow-hidden">
+            <Image
+              fill
+              className="object-cover"
+              alt={title}
+              src={imageUrl}
+            />
+          </div>
+        )}
      <div className="flex flex-col pt-2">
        <div className="text-lg md:text-base font-medium group-hover:text-pink-700 transition line-clamp-2">
          {title}

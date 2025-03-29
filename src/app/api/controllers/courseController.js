@@ -31,35 +31,136 @@ const upload = multer({
 
 // End multer setup
 
-
-// Route to get all courses but with images
-router.get("/courses-with-images", async (req, res) => {
+router.get("/get-all-data-test", async (req, res) => {
   try {
-    await connectToDataBase(); // Ensure DB connection
-    const courses = await courseModel.find({}).exec();
+    
+    await connectToDataBase(); 
+    let filter = {};   
+    const courses = await courseModel
+    .find(filter,"-image.data") // Exclude large image data
+    .lean()
+    .exec();
+   
+    res.status(200).json(courses);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error fetching items" });
+  }
+});
 
-    // Transform the response to include Base64-encoded images
-    const transformedCourses = courses.map((course) => {
-      const imageExists = course.image && course.image.data && course.image.contentType;
-      return {
-        _id: course._id,
-        title: course.title,
-        description: course.description,
-        grade: course.grade || "unknown",
-        teacherId: course.teacherId,
-        createdAt: course.createdAt,
-        image: imageExists
-          ? `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`
-          : null, // If no image, send null
-      };
-    });
+router.delete('/courses/image-delete', async (req, res) => {
+  try {
+    
+    await connectToDataBase(); 
+      await courseModel.updateMany({}, { $unset: { image: "" } });
+      res.status(200).json({ message: 'Images removed from all courses' });
+  } catch (error) {
+      res.status(500).json({ message: error.message });
+  }
+});
 
-    res.status(200).json(transformedCourses);
+
+router.get("/courses-with-pagination", async (req, res) => {
+  try {
+    await connectToDataBase();
+
+    // Pagination parameters (default: page 1, 10 items per page)
+    const page = parseInt(req.query.page) || 1;
+    const limit = 10;
+    const skip = (page - 1) * limit;
+
+    // Build the filter dynamically
+    let filter = {};
+
+    // Apply grade filter if selected
+    console.log("grade : " +  req.query.grade);
+    if (req.query.grade) {
+      filter.grade = req.query.grade;
+    }
+
+    // Apply search filter (case-insensitive search by title)
+    if (req.query.search) {
+      filter.title = { $regex: req.query.search, $options: "i" }; // Case-insensitive search
+    }
+
+    // Fetch paginated courses with search & grade filtering
+    // const courses = await courseModel
+    //   .find(filter, "-image.data") // Exclude large image data
+    //   .skip(skip)
+    //   .limit(limit)
+    //   .lean()
+    //   .exec();
+    const courses = await courseModel
+       .find(filter) // Exclude large image data
+       .skip(skip)
+       .limit(limit)
+       .lean()
+       .exec();
+
+    const totalCourses = await courseModel.countDocuments(filter);
+    const hasMore = skip + limit < totalCourses; // Check if there are more pages
+
+    res.status(200).json({ courses, page, hasMore });
   } catch (error) {
     console.error("Error fetching courses:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 });
+
+
+router.get("/course-image/:id", async (req, res) => {
+  try {
+    await connectToDataBase();
+    const course = await courseModel.findById(req.params.id).select("image").lean().exec();
+
+    if (!course || !course.image || !course.image.data) {
+      return res.status(404).json({ message: "Image not found" });
+    }
+
+    // Convert image data to Base64
+    const base64Image = `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`;
+
+    res.status(200).json({ image: base64Image });
+  } catch (error) {
+    console.error("Error fetching course image:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+router.get("/courses-with-images", async (req, res) => {
+  try {
+    await connectToDataBase();
+
+    // Get pagination parameters (default page 1, limit 10)
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+    const gradeFilter = req.query.grade ? { grade: req.query.grade } : {};
+
+    // Fetch paginated courses
+    const courses = await courseModel.find(gradeFilter).skip(skip).limit(limit).lean().exec();
+
+    // Transform courses to include Base64-encoded images
+    const transformedCourses = courses.map((course) => ({
+      _id: course._id,
+      title: course.title,
+      description: course.description,
+      grade: course.grade || "unknown",
+      teacherId: course.teacherId,
+      createdAt: course.createdAt,
+      image: course.image?.data
+        ? `data:${course.image.contentType};base64,${course.image.data.toString("base64")}`
+        : null, // Encode image data in Base64
+    }));
+
+    res.status(200).json({ courses: transformedCourses, page, limit });
+  } catch (error) {
+    console.error("Error fetching courses:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+
 
 
 
@@ -103,12 +204,10 @@ router.get("/courses/get-courseand-teachername", async (req, res) => {
 // Route to create a new course with an uploaded image
 router.post("/newCourse", upload.single("image"), async (req, res) => {
   
-  const { title, description, teacherId ,grade} = req.body;
-  //console.log("title:" + title + "teacherId:" + teacherId )
-  const file = req.file; // The uploaded image file
+  const { title, description, teacherId ,grade,imageUrl} = req.body;
 
   // Validate incoming data
-  if (!title || !teacherId || !file || !grade ) {
+  if (!title || !teacherId || !imageUrl || !grade ) {
     return res.status(400).json({ message: "Missing required fields" });
   }
 
@@ -122,10 +221,7 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
       description,
       teacherId,
       grade,
-      image: {
-        data: file.buffer, // Store the binary data of the image
-        contentType: file.mimetype, // Store the MIME type of the image
-      },
+      imageUrl,
     });
 
     // Respond with the created course
@@ -136,13 +232,11 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
   }
 });
 
-router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, res) => {
+router.put("/courses/updateCourseById/:id", async (req, res) => {
   try {
     await connectToDataBase();
 
-    const { title, description, teacherId , grade} = req.body;
-    const file = req.file; // The uploaded image file
-
+    const { title, description ,teacherId , grade, imageUrl} = req.body;
     // Find the course to update
     const course = await courseModel.findById(req.params.id);
     if (!course) {
@@ -154,15 +248,10 @@ router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, 
     if (description) course.description = description;
     if (teacherId) course.teacherId = teacherId;
     if (grade) course.grade = grade;
+    if (imageUrl) course.imageUrl = imageUrl;
 
-    // If a new image is uploaded, replace the existing one
-    if (file) {
-      course.image = {
-        data: file.buffer,
-        contentType: file.mimetype,
-      };
-    }
-
+   
+    
     // Save the updated course
     const updatedCourse = await course.save();
 
@@ -173,9 +262,7 @@ router.put("/courses/updateCourseById/:id", upload.single("image"), async (req, 
       description: updatedCourse.description,
       teacherId: updatedCourse.teacherId,
       createdAt: updatedCourse.createdAt,
-      image: updatedCourse.image
-        ? `data:${updatedCourse.image.contentType};base64,${updatedCourse.image.data.toString("base64")}`
-        : null,
+      imageUrl:updatedCourse.imageUrl,
     });
   } catch (error) {
     console.error("Error updating course:", error);

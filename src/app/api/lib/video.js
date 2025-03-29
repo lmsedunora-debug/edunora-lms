@@ -6,11 +6,10 @@ const videoSchema = new mongoose.Schema({
     title: { type: String, required: true },
     description: { type: String, required: false },
     youtubeLink: { type: String, required: true },
-    image: {
-        data: Buffer, // Store the binary data of the image
-        contentType: String, // Store the MIME type of the image (e.g., "image/jpeg", "image/png")
-       }, 
+    imageUrl: {type: String, required: false}, 
     createdAt: { type: Date, default: Date.now }
 });
+
+videoSchema.index({ courseId: 1 }); 
 
 module.exports = mongoose.model('video', videoSchema);
