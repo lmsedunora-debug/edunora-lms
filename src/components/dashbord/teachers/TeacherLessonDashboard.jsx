@@ -84,6 +84,7 @@ const TeacherLessonDashboard = () => {
               {students.map((record) => (
                 <li key={record._id} className="border p-2 rounded">
                   <h3 className="text-lg font-semibold">{record.studentId.name}</h3>
+                  <p>Parent Contact: {record.studentId.parentContact}</p>
                   <p>Email: {record.studentId.email}</p>
                   <p>Grade: {record.studentId.grade}</p>
                 </li>

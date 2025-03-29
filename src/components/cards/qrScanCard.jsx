@@ -431,13 +431,13 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       <div className="mt-4 flex gap-4">
         <button
           onClick={startCamera}
-          className="px-4 py-2 bg-green-500 text-white rounded"
+          className="px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 text-white "
         >
           Start Camera
         </button>
         <button
           onClick={stopCamera}
-          className="px-4 py-2 bg-red-500 text-white rounded"
+          className="px-4 py-2 rounded-md bg-red-500 hover:bg-red-600 text-white "
         >
           Stop Camera
         </button>
