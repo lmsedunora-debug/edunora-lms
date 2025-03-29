@@ -6,16 +6,19 @@ const qrStudentSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   parentContact: { type: String, required: true },
   grade: { type: String, required: true },
-  qrCode: { type: String, unique: true }, // Stores the QR code URL
+  qrUrl:{ type: String, unique: true },
 });
 
 // Middleware to generate QR code before saving
 qrStudentSchema.pre("save", async function (next) {
-  if (!this.qrCode) {
+  if (!this.qrUrl) {
     const qrData = `https://www.forsaonline.com/verify-qr/${this._id}`;
-    this.qrCode = await QRCode.toDataURL(qrData);
+    
+    // ✅ Generate a direct URL instead of Base64
+    this.qrUrl = qrData ;
   }
   next();
 });
+
 
 module.exports = mongoose.model("QrStudent", qrStudentSchema);

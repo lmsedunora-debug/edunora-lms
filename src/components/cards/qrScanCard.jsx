@@ -423,8 +423,8 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     <div>
       <h2 className="text-xl font-bold">Scan Student QR Code</h2>
       {error && <p className="text-red-500">{error}</p>}
-      <p>Total Scans Attempted: {numberApi}</p>
-      <p>Actual API Calls: {numberActualApi}</p>
+      {/* <p>Total Scans Attempted: {numberApi}</p>
+      <p>Actual API Calls: {numberActualApi}</p> */}
       <video ref={videoRef} autoPlay playsInline className="w-full mt-2 h-auto"></video>
       <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
 
