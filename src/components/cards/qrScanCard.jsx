@@ -400,6 +400,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     setNumberApi((prev) => prev + 1);
 
     if (scannedStudentsRef.current.has(qrCodeData)) return;
+    alert(response.data.message);
 
     try {
       scannedStudentsRef.current.add(qrCodeData);
