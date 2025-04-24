@@ -264,7 +264,7 @@ const QrPopup = ({ student, onClose }) => {
         <div className="absolute right-[0.6rem] bottom-[7.45rem]">
           <QRCodeSVG 
             value={student.qrUrl} 
-            size={70} 
+            size={65} 
             bgColor="#000" 
             fgColor="#fff" 
             level="H"
