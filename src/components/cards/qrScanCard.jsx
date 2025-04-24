@@ -379,6 +379,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       canvas.height = video.videoHeight;
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      alert("image data is : " + imageData ); 
       const code = jsQR(imageData.data, imageData.width, imageData.height);
 
       if (code && !scannedStudentsRef.current.has(code.data) && !scanCooldownRef.current) {
