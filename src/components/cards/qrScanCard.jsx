@@ -398,9 +398,9 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
 
   const handleScan = async (qrCodeData) => {
     setNumberApi((prev) => prev + 1);
-
+    alert(scannedStudentsRef.current.has(qrCodeData) + "the alert is ");
     if (scannedStudentsRef.current.has(qrCodeData)) return;
-    alert(response.data.message);
+    
 
     try {
       scannedStudentsRef.current.add(qrCodeData);
@@ -446,5 +446,6 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     </div>
   );
 }
+
 
 
