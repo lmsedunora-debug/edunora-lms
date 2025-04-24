@@ -340,7 +340,11 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const startCamera = async () => {
     try {
       const videoStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "environment" },
+        video: { 
+        facingMode: "environment" ,
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      },
       });
       setStream(videoStream);
       if (videoRef.current) {
@@ -379,9 +383,14 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       canvas.height = video.videoHeight;
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      alert("image data is : " + imageData.data ); 
+      //alert("image data is : " + imageData.data ); 
       const code = jsQR(imageData.data, imageData.width, imageData.height);
-      alert("image code is : " + code.data  + "code : " + code);
+      if (code) {
+        //console.log("✅ Code found:", code.data);
+        alert("image code is : " + code.data);
+      } else {
+        alert("❌ No code detected");
+      }
       if (code && !scannedStudentsRef.current.has(code.data) && !scanCooldownRef.current) {
         scanCooldownRef.current = true;
         handleScan(code.data);
