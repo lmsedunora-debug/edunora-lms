@@ -46,11 +46,11 @@ router.post("/markAttendance", async (req, res) => {
       if (!student) return res.status(404).json({ message: "Student not found" });
   
       // Check if student is already marked for this lesson
-      const existingRecord = await AttendanceModel.findOne({ lessonId, studentId: student._id });
+      const existingRecord = await AttendanceModel.findOne({ lessonId, studentId: student });
       if (existingRecord) return res.status(400).json({ message: "Student already marked present" });
   
       // Save attendance record
-      const attendance = new AttendanceModel({ lessonId, studentId: student._id });
+      const attendance = new AttendanceModel({ lessonId, studentId: student });
       await attendance.save();
   
       res.status(201).json({ message: "Attendance recorded successfully", attendance });
