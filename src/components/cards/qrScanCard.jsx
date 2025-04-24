@@ -465,13 +465,13 @@ import axios from "axios";
 
 export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const scannerRef = useRef(null);
+  const html5QrCodeRef = useRef(null);
   const [error, setError] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [numberApi, setNumberApi] = useState(0);
   const [numberActualApi, setNumberActualApi] = useState(0);
   const scanCooldownRef = useRef(false);
   const scannedStudentsRef = useRef(new Set());
-  const html5QrCodeRef = useRef(null);
 
   const startCamera = async () => {
     try {
@@ -482,23 +482,22 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
         aspectRatio: 1.0,
       };
 
-      const scannerId = "reader";
-      html5QrCodeRef.current = new Html5Qrcode(scannerId);
+      html5QrCodeRef.current = new Html5Qrcode("reader");
 
       await html5QrCodeRef.current.start(
         { facingMode: "environment" },
         config,
-        (qrCodeMessage) => {
-          handleScan(qrCodeMessage);
+        async (decodedText) => {
+          handleScan(decodedText);
         },
         (errorMessage) => {
-          // Scan errors (ignored silently)
+          // You can optionally log or ignore scan errors
         }
       );
 
       setStreaming(true);
     } catch (err) {
-      setError("Camera access denied or initialization failed.");
+      setError("Camera access denied or failed to start.");
     }
   };
 
@@ -557,7 +556,12 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       <p>Total Scans Attempted: {numberApi}</p>
       <p>Actual API Calls: {numberActualApi}</p>
 
-      <div id="reader" className="w-full mt-2 h-auto"></div>
+      <div
+        id="reader"
+        ref={scannerRef}
+        style={{ width: "100%", height: "300px" }}
+        className="mt-2"
+      ></div>
 
       <div className="mt-4 flex gap-4">
         <button
