@@ -457,7 +457,6 @@
 //   );
 // }
 
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -467,33 +466,25 @@ import axios from "axios";
 export default function QRScanner({ lessonId, onAttendanceMarked }) {
   const scannerRef = useRef(null);
   const [error, setError] = useState("");
+  const [streaming, setStreaming] = useState(false);
   const [numberApi, setNumberApi] = useState(0);
   const [numberActualApi, setNumberActualApi] = useState(0);
-  const scannedStudentsRef = useRef(new Set());
   const scanCooldownRef = useRef(false);
+  const scannedStudentsRef = useRef(new Set());
   const html5QrCodeRef = useRef(null);
 
-  useEffect(() => {
-    return () => {
-      stopCamera();
-    };
-  }, []);
-
   const startCamera = async () => {
-    setError("");
-
-    const config = {
-      fps: 10,
-      qrbox: { width: 250, height: 250 },
-      aspectRatio: 1.7778,
-    };
-
-    const scannerId = "reader";
-    if (!html5QrCodeRef.current) {
-      html5QrCodeRef.current = new Html5Qrcode(scannerId);
-    }
-
     try {
+      setError("");
+      const config = {
+        fps: 10,
+        qrbox: { width: 300, height: 300 },
+        aspectRatio: 1.0,
+      };
+
+      const scannerId = "reader";
+      html5QrCodeRef.current = new Html5Qrcode(scannerId);
+
       await html5QrCodeRef.current.start(
         { facingMode: "environment" },
         config,
@@ -501,18 +492,29 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
           handleScan(qrCodeMessage);
         },
         (errorMessage) => {
-          // Optionally log or ignore scan errors
+          // Scan errors (ignored silently)
         }
       );
+
+      setStreaming(true);
     } catch (err) {
-      setError("Camera initialization failed: " + err);
+      setError("Camera access denied or initialization failed.");
     }
   };
 
-  const stopCamera = () => {
-    if (html5QrCodeRef.current && html5QrCodeRef.current._isScanning) {
-      html5QrCodeRef.current.stop().catch(console.error);
+  const stopCamera = async () => {
+    if (html5QrCodeRef.current) {
+      await html5QrCodeRef.current.stop();
+      await html5QrCodeRef.current.clear();
+      html5QrCodeRef.current = null;
     }
+    setStreaming(false);
+  };
+
+  const restartCamera = () => {
+    stopCamera().then(() => {
+      setTimeout(startCamera, 500);
+    });
   };
 
   const handleScan = async (qrCodeData) => {
@@ -533,33 +535,40 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       alert(response.data.message);
       onAttendanceMarked();
     } catch (err) {
-      setError("Attendance failed: " + err);
+      setError("Attendance marking failed: " + err.message);
     } finally {
       setTimeout(() => {
         scanCooldownRef.current = false;
-      }, 2000); // 2s cooldown
+      }, 2000);
+      restartCamera();
     }
   };
 
+  useEffect(() => {
+    return () => {
+      stopCamera();
+    };
+  }, []);
+
   return (
     <div>
-      <h2 className="text-xl font-bold mb-2">Scan Student QR Code</h2>
-      {error && <p className="text-red-500 mb-2">{error}</p>}
+      <h2 className="text-xl font-bold">Scan Student QR Code</h2>
+      {error && <p className="text-red-500">{error}</p>}
       <p>Total Scans Attempted: {numberApi}</p>
       <p>Actual API Calls: {numberActualApi}</p>
 
-      <div id="reader" className="w-full max-w-md h-64 border my-4 mx-auto" ref={scannerRef}></div>
+      <div id="reader" className="w-full mt-2 h-auto"></div>
 
-      <div className="mt-4 flex gap-4 justify-center">
+      <div className="mt-4 flex gap-4">
         <button
           onClick={startCamera}
-          className="px-4 py-2 rounded-md bg-green-600 hover:bg-green-700 text-white"
+          className="px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 text-white"
         >
           Start Camera
         </button>
         <button
           onClick={stopCamera}
-          className="px-4 py-2 rounded-md bg-red-600 hover:bg-red-700 text-white"
+          className="px-4 py-2 rounded-md bg-red-500 hover:bg-red-600 text-white"
         >
           Stop Camera
         </button>
@@ -567,4 +576,3 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     </div>
   );
 }
-
