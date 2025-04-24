@@ -349,7 +349,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
         videoRef.current.srcObject = videoStream;
       }
       scanningRef.current = true;
-      // setError(""); // ✅ Reset error when scanning starts
+       setError(""); // ✅ Reset error when scanning starts
       scanQRCode();
     } catch (err) {
       setError("Camera access denied.");
@@ -381,14 +381,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       canvas.height = video.videoHeight;
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      //alert("image data is : " + imageData.data ); 
       const code = jsQR(imageData.data, imageData.width, imageData.height);
-      // if (code) {
-      //   //console.log("✅ Code found:", code.data);
-      //   alert("image code is : " + code.data);
-      // } else {
-      //   alert("❌ No code detected");
-      // }
       if (code && !scannedStudentsRef.current.has(code.data) && !scanCooldownRef.current) {
         alert("image code is : " + code.data+ "code : " + code );
         scanCooldownRef.current = true;
@@ -433,8 +426,6 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
     <div>
       <h2 className="text-xl font-bold">Scan Student QR Code</h2>
       {error && <p className="text-red-500">{error}</p>}
-      <p>Total Scans Attempted: {numberApi}</p>
-      <p>Actual API Calls: {numberActualApi}</p>
       <video ref={videoRef} autoPlay playsInline className="w-full mt-2 h-auto"></video>
       <canvas ref={canvasRef} style={{ display: "none" }}></canvas>
 
