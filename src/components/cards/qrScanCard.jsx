@@ -347,7 +347,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
         videoRef.current.srcObject = videoStream;
       }
       scanningRef.current = true;
-      setError(""); // ✅ Reset error when scanning starts
+      // setError(""); // ✅ Reset error when scanning starts
       scanQRCode();
     } catch (err) {
       setError("Camera access denied.");
@@ -414,7 +414,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       alert(response.data.message);
       onAttendanceMarked();
     } catch (err) {
-      setError("Attendance marking failed.");
+      setError("Attendance marking failed." + err );
     } finally {
       restartCamera(); // ✅ Restart camera after API call (success or failure)
     }
