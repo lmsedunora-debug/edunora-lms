@@ -421,6 +421,7 @@ export default function QRScanner({ lessonId, onAttendanceMarked }) {
       restartCamera(); // ✅ Restart camera after API call (success or failure)
     }
   };
+  
 
   return (
     <div>
