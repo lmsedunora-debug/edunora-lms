@@ -10,6 +10,8 @@ const mongoose = require("mongoose");
 
 
 const studentsRouter = require("./controllers/studentController");
+const qrStudentsRouter = require("./controllers/qrStudentController");
+const attendanceRouter = require("./controllers/attendanceController");
 const authRouter = require("./controllers/auth/authController");
 const teacherRouter = require("./controllers/teacherController")
 const videoRouter = require("./controllers/videoController")
@@ -24,6 +26,7 @@ const jwtTeacherAuth = require("./Middlewares/jwtTeacherAuth");
 
 const jwtAuth = require("./Middlewares/jwtAuth");
 const analyticsRouter = require("./controllers/analyticsController")
+const lessonRouter = require("./controllers/lessonsController")
 
 
   app.use(cors());
@@ -31,6 +34,9 @@ const analyticsRouter = require("./controllers/analyticsController")
   app.use(express.urlencoded({ extended: true }));
 
   app.use("/api" ,studentsRouter);
+  app.use("/api/qrStudent" ,qrStudentsRouter);
+  app.use("/api/attendance" ,attendanceRouter);
+  app.use("/api/lessons" ,lessonRouter);
   app.use("/api/auth" ,authRouter);
   app.use("/api",videoRouter)
   app.use("/api",teacherRouter)

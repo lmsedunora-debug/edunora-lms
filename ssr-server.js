@@ -6,6 +6,8 @@ require('dotenv').config();
 
 //const mainRouter = require("./src/pages/api/Routes/main")
 const studentsRouter = require("./src/app/api/controllers/studentController");
+const qrStudentsRouter = require("./src/app/api/controllers/qrStudentController");
+const attendanceRouter = require("./src/app/api/controllers/attendanceController");
 const authRouter = require("./src/app/api/controllers/auth/authController");
 const teacherRouter = require("./src/app/api/controllers/teacherController")
 const videoRouter = require("./src/app/api/controllers/videoController")
@@ -20,6 +22,7 @@ const jwtTeacherAuth = require("./src/app/api/Middlewares/jwtTeacherAuth");
 
 const jwtAuth = require("./src/app/api/Middlewares/jwtAuth");
 const analyticsRouter = require("./src/app/api/controllers/analyticsController")
+const lessonsRouter = require("./src/app/api/controllers/lessonsController")
 const seedData = require('./src/app/api/lib/seeder');
 
 const dev = process.env.NODE_ENV !== 'production'
@@ -76,6 +79,9 @@ app.prepare()
   server.use(express.urlencoded({ extended: true }));
 
   server.use("/api" ,studentsRouter);
+  server.use("/api/qrStudent" ,qrStudentsRouter);
+  server.use("/api/lessons" ,lessonsRouter);
+  server.use("/api/attendance" ,attendanceRouter);
   server.use("/api/auth" ,authRouter);
   server.use("/api",videoRouter)
   server.use("/api",teacherRouter)
