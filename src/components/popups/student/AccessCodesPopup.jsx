@@ -26,16 +26,23 @@ export default function AccessCodesPopup({ videoId, isOpen, setIsModalOpen }) {
 
   const onSubmit = async (accessCode) => {
     try {
+      console.log('JWT Token:', token);
+      console.log('Decoded JWT:', decodedJwt);
+      console.log('Student ID from JWT:', studentId);
+      console.log('Submitting access code:', { videoId, code: accessCode, studentId });
+      
       // Validate the access code
-      const validationResponse = await axios.post("/api/AccessCode/validate", {
+      const validationResponse = await axios.post("/api/accessCode/validate", {
         videoId,
         code: accessCode,
         studentId,
       });
 
+      console.log('Validation response:', validationResponse.data);
+
       if (validationResponse.data.isValid) {
         // Enroll the student in the course
-        await axios.post("/api/enroll-student", {
+        const enrollmentResponse = await axios.post("/api/enroll-student", {
           studentId,
           videosWatched: [
             {
@@ -45,12 +52,17 @@ export default function AccessCodesPopup({ videoId, isOpen, setIsModalOpen }) {
           ],
         });
 
+        console.log('Enrollment response:', enrollmentResponse.data);
+
         // Redirect the user to the video page
         router.push(`/student/video/${videoId}`);
+      } else {
+        setErrorMassage(validationResponse.data.message || "Access Code Denied");
       }
     } catch (error) {
-      setErrorMassage("Access Code Denied");
       console.error("Error during access code validation or enrollment:", error);
+      console.error("Error response:", error.response?.data);
+      setErrorMassage(error.response?.data?.message || "Access Code Denied");
     }
   };
 

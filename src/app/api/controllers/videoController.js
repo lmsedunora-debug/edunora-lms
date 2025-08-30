@@ -273,28 +273,53 @@ router.get('/vidoes/video/:id', async (req, res) => {
 
 // Route to create a new video with an uploaded image
 router.post("/newVideo", async (req, res) => {
-  const { title, description, courseId, youtubeLink, accessCodeCount,imageUrl } = req.body;
+  const { title, description, courseId, youtubeLink, accessCodeCount, imageUrl, isSegmented, segments } = req.body;
 
   // Validate incoming data
-  if (!title || !courseId || !youtubeLink || !imageUrl) {
+  if (!title || !courseId || !imageUrl) {
     return res.status(400).json({ message: "Missing required fields" });
+  }
+
+  // For segmented videos, validate segments
+  if (isSegmented && (!segments || segments.length === 0)) {
+    return res.status(400).json({ message: "Segmented videos must have at least one segment" });
+  }
+
+  // For non-segmented videos, validate youtubeLink
+  if (!isSegmented && !youtubeLink) {
+    return res.status(400).json({ message: "Non-segmented videos must have a youtubeLink" });
   }
 
   try {
     await connectToDataBase();
 
-    // Step 1: Create and save the video with the uploaded image
-    const newVideo = new videoModel({
+    // Step 1: Create and save the video
+    const videoData = {
       title,
       description,
       courseId,
-      youtubeLink,
       imageUrl,
-    });
+      isSegmented: isSegmented || false,
+    };
+
+    // Add youtubeLink for non-segmented videos
+    if (!isSegmented) {
+      videoData.youtubeLink = youtubeLink;
+    }
+
+    // Add segments for segmented videos
+    if (isSegmented && segments) {
+      videoData.segments = segments.map((segment, index) => ({
+        ...segment,
+        order: segment.order || index + 1
+      }));
+    }
+
+    const newVideo = new videoModel(videoData);
     const savedVideo = await newVideo.save();
 
     // Step 2: Generate access codes for the video
-    const accessCodes = await generateAccessCodes(savedVideo._id, accessCodeCount || 10); // Default to 10 codes
+    const accessCodes = await generateAccessCodes(savedVideo._id, accessCodeCount || 10);
 
     // Respond with the video and generated access codes
     res.status(201).json({
@@ -304,10 +329,12 @@ router.post("/newVideo", async (req, res) => {
         description: savedVideo.description,
         courseId: savedVideo.courseId,
         youtubeLink: savedVideo.youtubeLink,
+        isSegmented: savedVideo.isSegmented,
+        segments: savedVideo.segments,
         createdAt: savedVideo.createdAt,
         imageUrl: savedVideo.imageUrl,
       },
-      accessCodes: accessCodes, // Return the codes
+      accessCodes: accessCodes,
     });
   } catch (error) {
     console.error("Error creating video:", error);
@@ -321,7 +348,7 @@ router.put("/videos/updateVideoById/:id", async (req, res) => {
   try {
     await connectToDataBase();
 
-    const { title, description, courseId, youtubeLink, numberOfCodes ,imageUrl} = req.body;
+    const { title, description, courseId, youtubeLink, numberOfCodes, imageUrl, isSegmented, segments } = req.body;
 
     // Step 1: Find the video to update
     const video = await videoModel.findById(req.params.id);
@@ -333,18 +360,33 @@ router.put("/videos/updateVideoById/:id", async (req, res) => {
     if (title) video.title = title;
     if (description) video.description = description;
     if (courseId) video.courseId = courseId;
-    if (youtubeLink) video.youtubeLink = youtubeLink;
     if (imageUrl) video.imageUrl = imageUrl;
+    if (typeof isSegmented === 'boolean') video.isSegmented = isSegmented;
 
-    // If a new image is uploaded, replace the existing one
+    // Handle youtubeLink and segments based on video type
+    if (isSegmented) {
+      if (segments && segments.length > 0) {
+        video.segments = segments.map((segment, index) => ({
+          ...segment,
+          order: segment.order || index + 1
+        }));
+      }
+      // Clear youtubeLink for segmented videos
+      video.youtubeLink = undefined;
+    } else {
+      if (youtubeLink) video.youtubeLink = youtubeLink;
+      // Clear segments for non-segmented videos
+      video.segments = undefined;
+    }
 
     const updatedVideo = await video.save();
 
     // Step 3: Optionally generate new access codes if requested
-    
-    await generateAccessCodes(updatedVideo._id, numberOfCodes || 10); // Default to 10 codes
+    if (numberOfCodes) {
+      await generateAccessCodes(updatedVideo._id, numberOfCodes);
+    }
 
-    // Respond with the updated video and newly generated access codes (if any)
+    // Respond with the updated video
     res.status(200).json({
       video: {
         _id: updatedVideo._id,
@@ -352,10 +394,11 @@ router.put("/videos/updateVideoById/:id", async (req, res) => {
         description: updatedVideo.description,
         courseId: updatedVideo.courseId,
         youtubeLink: updatedVideo.youtubeLink,
+        isSegmented: updatedVideo.isSegmented,
+        segments: updatedVideo.segments,
         createdAt: updatedVideo.createdAt,
         imageUrl: updatedVideo.imageUrl,
       },
-       // Include codes if generated
     });
   } catch (error) {
     console.error("Error updating video:", error);

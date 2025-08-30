@@ -79,10 +79,14 @@ const validateAndUseAccessCode = async (videoId, code, studentId) => {
     // Find the specific code entry within the codes array
     const codeEntry = accessCodeEntry.codes.find((c) => c.code === code);
 
-    if (!codeEntry || codeEntry && codeEntry.usageCount == 2 ) {
+    if (!codeEntry) {
+      throw new Error('Invalid access code');
+    }
+
+    if (codeEntry.usageCount >= 2) {
       codeEntry.status = "expired";
       await accessCodeEntry.save();
-      throw new Error('Invalid access code');
+      throw new Error('Access code has exceeded maximum usage limit');
     }
 
     // Check if the code is already assigned to the same user
@@ -136,7 +140,7 @@ const assignAccessCode = async (videoId, studentId) => {
       throw new Error('No access codes found for this video');
     }
 
-    const availableCode = accessCodeEntry.codes.find(code => code.status === 'active' && !code.assignedTo).exec();
+    const availableCode = accessCodeEntry.codes.find(code => code.status === 'active' && !code.assignedTo);
 
     if (!availableCode) {
       throw new Error('No available access codes for this video');

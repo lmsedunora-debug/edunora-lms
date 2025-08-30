@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const enrollmentModel = require("../lib/enrollment");
 const studentModel = require("../lib/student");
 const courseModel = require("../lib/course"); // Add course model for course linking
@@ -66,7 +67,18 @@ router.post("/enroll-student", async (req, res) => {
     const { studentId, videosWatched } = req.body; // Expect student ID and videosWatched array in the request body
 
     // Find the student by ID
-    const student = await studentModel.findById(studentId);
+    console.log('Enrollment - Student ID:', studentId);
+    console.log('Enrollment - Student ID type:', typeof studentId);
+    
+    // Convert string ID to ObjectId if needed
+    let studentObjectId = studentId;
+    if (typeof studentId === 'string' && mongoose.Types.ObjectId.isValid(studentId)) {
+      studentObjectId = new mongoose.Types.ObjectId(studentId);
+      console.log('Enrollment - Converted to ObjectId:', studentObjectId);
+    }
+    
+    const student = await studentModel.findById(studentObjectId);
+    console.log('Enrollment - Found student:', student ? 'Yes' : 'No');
     if (!student) {
       return res.status(404).json({ message: "Student not found" });
     }
