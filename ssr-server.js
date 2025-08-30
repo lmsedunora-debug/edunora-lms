@@ -33,21 +33,23 @@ const handle = app.getRequestHandler()
 
 const mongoose = require("mongoose");
 
-const mongoURI = process.env.MONGODB_URI ;
+const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/edunora-lms';
 
 
 // Connect to MongoDB
 mongoose.connect(mongoURI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-    connectTimeoutMS: 30000,
-    socketTimeoutMS: 30000,
+    connectTimeoutMS: 60000,
+    socketTimeoutMS: 60000,
+    serverSelectionTimeoutMS: 60000,
+    maxPoolSize: 10,
+    minPoolSize: 1,
+    family: 4, // Force IPv4
 })
     .then(() => {
         console.log("Connected successfully to MongoDB");
 
         // Run seeder here after successful connection
-       // return seedData();
+        //return seedData();
     })
     .then(() => {
         console.log('Seeding completed successfully.');
@@ -55,9 +57,8 @@ mongoose.connect(mongoURI, {
     .catch(err => {
         console.error('Error during connection or seeding:', err);
     })
-    .finally(() => {
-        // Close the connection after seeding or if there's an error
-        mongoose.connection.close();
+    .catch(err => {
+        console.error('Error during connection or seeding:', err);
     });
 
 const db = mongoose.connection;
