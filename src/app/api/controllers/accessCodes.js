@@ -11,6 +11,24 @@ const { validateAndUseAccessCode } = require('../services/accessCodes');
 
 const router = express.Router();
 
+// Test endpoint to verify routing
+router.get('/test', (req, res) => {
+  res.status(200).json({ message: 'Access codes router is working!' });
+});
+
+// Test endpoint to check students in database
+router.get('/students', async (req, res) => {
+  try {
+    await connectToDataBase();
+    const Student = require('../lib/student');
+    const students = await Student.find({}).select('_id name email');
+    res.status(200).json({ students });
+  } catch (error) {
+    console.error('Error fetching students:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+});
+
 // Base CRUD routes
 
 
@@ -38,12 +56,16 @@ const router = express.Router();
 // };
 
 
-router.post('/AccessCode/validate' , async (req, res) => {
-
+router.post('/accessCode/validate' , async (req, res) => {
+    console.log('=== ACCESS CODE VALIDATION ENDPOINT HIT ===');
+    console.log('Request body:', req.body);
+    console.log('Request URL:', req.url);
+    console.log('Request method:', req.method);
     const { videoId, code, studentId } = req.body;
 
   // Validate input
   if (!videoId || !code || !studentId) {
+    console.log('Missing required fields:', { videoId, code, studentId });
     return res.status(400).json({
       message: "videoId, code, and studentId are required.",
     });
@@ -51,8 +73,20 @@ router.post('/AccessCode/validate' , async (req, res) => {
 
   try {
     await connectToDataBase(); 
+    console.log('Database connected, validating access code...');
+    console.log('Student ID from JWT:', studentId);
+    console.log('Student ID type:', typeof studentId);
+    
+    // Convert string ID to ObjectId if needed
+    let studentObjectId = studentId;
+    if (typeof studentId === 'string' && mongoose.Types.ObjectId.isValid(studentId)) {
+      studentObjectId = new mongoose.Types.ObjectId(studentId);
+      console.log('Converted to ObjectId:', studentObjectId);
+    }
+    
     // Call the service to validate the access code
-    const result = await validateAndUseAccessCode(videoId, code, studentId);
+    const result = await validateAndUseAccessCode(videoId, code, studentObjectId);
+    console.log('Validation result:', result);
 
     if (result.isValid) {
       return res.status(200).json(result);

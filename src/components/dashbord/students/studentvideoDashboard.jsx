@@ -124,6 +124,7 @@
 
 'use client'
 import { usePathname } from "next/navigation";
+import SegmentedVideoCard from "../../cards/SegmentedVideoCard";
 import CourseBanner from "../../cards/courseBanner";
 import VideoCard from "../../cards/videoCard";
 import React, { useEffect, useState } from "react";
@@ -197,16 +198,36 @@ export default function VideoPage({ searchquery }) {
         {/* Video Grid */}
         <div className="grid sm:mt-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-4">
           {filteredVideos.length > 0 ? (
-            filteredVideos.map((video, index) => (
-              <VideoCard
-                key={video._id ? `${video._id}-${index}` : `fallback-key-${index}`}
-                videoId={video._id}
-                urlToNavigate={"/student/video/" + video._id}
-                title={video.title}
-                description={video.description}
-                imageUrl={video.imageUrl|| "/images/oracle-logo2.jpeg"}
-              />
-            ))
+            filteredVideos.map((video, index) => {
+              // Check if video is segmented
+              const isSegmented = video.isSegmented && video.segments && video.segments.length > 0;
+              
+              if (isSegmented) {
+                return (
+                  <SegmentedVideoCard
+                    key={video._id ? `${video._id}-${index}` : `fallback-key-${index}`}
+                    videoId={video._id}
+                    urlToNavigate={"/student/video/" + video._id}
+                    title={video.title}
+                    description={video.description}
+                    imageUrl={video.imageUrl || "/images/oracle-logo2.jpeg"}
+                    isSegmented={video.isSegmented}
+                    segments={video.segments}
+                  />
+                );
+              } else {
+                return (
+                  <VideoCard
+                    key={video._id ? `${video._id}-${index}` : `fallback-key-${index}`}
+                    videoId={video._id}
+                    urlToNavigate={"/student/video/" + video._id}
+                    title={video.title}
+                    description={video.description}
+                    imageUrl={video.imageUrl || "/images/oracle-logo2.jpeg"}
+                  />
+                );
+              }
+            })
           ) : (
             <p className="text-gray-600 text-center col-span-full">No courses found.</p>
           )}

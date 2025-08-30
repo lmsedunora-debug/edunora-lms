@@ -50,6 +50,7 @@ mongoose.connect(mongoURI, {
 
         // Run seeder here after successful connection
         //return seedData();
+        console.log('Seeder disabled - using existing data');
     })
     .then(() => {
         console.log('Seeding completed successfully.');

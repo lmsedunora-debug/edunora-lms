@@ -2,8 +2,8 @@
 'use client'
 
 import NavLayout from "@/components/navigation/navLayout";
-
 import YoutubeIfram from "@/components/cards/youtubeIfram";
+import SegmentedVideoPlayer from "@/components/video/SegmentedVideoPlayer";
 
 import React, {useEffect , useState}from "react";
 import axios from "axios";
@@ -32,17 +32,35 @@ export default function Dashboard() {
       // console.log("the cat is : "+ category);
     };
     const convertToEmbedUrl = (youtubeUrl) => {
-        const url = new URL(youtubeUrl);
-        let videoId = null;
-    
-       if (url.hostname.includes("youtu.be")) {
-          videoId = url.pathname.substring(1);
+        // Check if youtubeUrl exists and is valid
+        if (!youtubeUrl || typeof youtubeUrl !== 'string') {
+            console.warn('Invalid or missing YouTube URL:', youtubeUrl);
+            return null;
         }
-    
-        if (!videoId) throw new Error("Invalid YouTube URL");
-    
-        // Return the formatted embed URL
-        return `https://www.youtube.com/embed/${videoId}?si=0kmlIz_3lH4oarE3&rel=0&modestbranding=1&autoplay=1`;
+
+        try {
+            const url = new URL(youtubeUrl);
+            let videoId = null;
+        
+            if (url.hostname.includes("youtu.be")) {
+                videoId = url.pathname.substring(1);
+            } else if (url.hostname.includes("youtube.com")) {
+                // Handle regular YouTube URLs
+                const urlParams = new URLSearchParams(url.search);
+                videoId = urlParams.get('v');
+            }
+        
+            if (!videoId) {
+                console.warn('Could not extract video ID from URL:', youtubeUrl);
+                return null;
+            }
+        
+            // Return the formatted embed URL
+            return `https://www.youtube.com/embed/${videoId}?si=0kmlIz_3lH4oarE3&rel=0&modestbranding=1&autoplay=1`;
+        } catch (error) {
+            console.error('Error converting YouTube URL:', error);
+            return null;
+        }
     };
     useEffect(() => {
       const videoId = extractLastUrl(pathname);
@@ -136,16 +154,25 @@ export default function Dashboard() {
      category={"test category"}
      phoneNumber={studentData.phoneNumber}
      /> */}
-      {videoData ? (
-                 <YoutubeIfram
-                  url={convertToEmbedUrl(videoData.youtubeLink)}
-                  title={videoData.title}
-                  category={videoData.description}
-                  phoneNumber={studentData.phoneNumber}
-                  />
-                  ) : (
-               <p>Loading video...</p>
-       )}
+             {videoData ? (
+         videoData.isSegmented ? (
+           // Modern segmented video layout
+           <SegmentedVideoPlayer 
+             videoData={videoData} 
+             convertToEmbedUrl={convertToEmbedUrl}
+           />
+         ) : (
+          // Handle regular videos
+          <YoutubeIfram
+            url={convertToEmbedUrl(videoData.youtubeLink)}
+            title={videoData.title}
+            category={videoData.description}
+            phoneNumber={studentData.phoneNumber}
+          />
+        )
+      ) : (
+        <p>Loading video...</p>
+      )}
      
      </div>
     </NavLayout>
