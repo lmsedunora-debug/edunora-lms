@@ -5,6 +5,7 @@ const StudentModel = require("../../lib/student");
 const TeacherModel = require("../../lib/teacher");
 const AdminModel = require("../../lib/admin");
 const connectToDataBase = require("../../lib/mongodb");
+const EnrollmentModel = require("../../lib/enrollment"); // Added EnrollmentModel
 
 require('dotenv').config();
 
@@ -132,6 +133,90 @@ router.post("/student/login", async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Error logging in" });
+  }
+});
+
+// Change Password Route for Students
+router.post("/change-password", async (req, res) => {
+  const { studentId, currentPassword, newPassword } = req.body;
+
+  try {
+    await connectToDataBase();
+
+    // Find the student
+    const student = await StudentModel.findById(studentId);
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    // Verify current password
+    const isCurrentPasswordValid = await bcrypt.compare(currentPassword, student.password);
+    if (!isCurrentPasswordValid) {
+      return res.status(401).json({ message: "Current password is incorrect" });
+    }
+
+    // Hash the new password
+    const hashedNewPassword = await bcrypt.hash(newPassword, 10);
+
+    // Update the password
+    student.password = hashedNewPassword;
+    await student.save();
+
+    res.status(200).json({ message: "Password changed successfully" });
+  } catch (error) {
+    console.error("Error changing password:", error);
+    res.status(500).json({ message: "Error changing password" });
+  }
+});
+
+// Get Student Profile Data
+router.get("/student-profile/:studentId", async (req, res) => {
+  const { studentId } = req.params;
+
+  try {
+    await connectToDataBase();
+
+    // Find the student
+    const student = await StudentModel.findById(studentId);
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    // Get enrollment data
+    const enrollment = await EnrollmentModel.findOne({ studentId })
+      .populate("coursesEnrolled.courseId", "title description")
+      .populate("videosWatched.videoId", "title description");
+
+    // Calculate statistics
+    const totalCoursesEnrolled = enrollment?.coursesEnrolled?.length || 0;
+    const totalVideosWatched = enrollment?.videosWatched?.length || 0;
+    const accountAge = Math.floor((Date.now() - new Date(student.createdAt).getTime()) / (1000 * 60 * 60 * 24)); // days
+
+    const profileData = {
+      student: {
+        id: student._id,
+        name: student.name,
+        email: student.email,
+        phoneNumber: student.phoneNumber,
+        parentContact: student.parentContact,
+        role: student.role,
+        devices: student.devices,
+        createdAt: student.createdAt,
+        accountAge: accountAge
+      },
+      statistics: {
+        totalCoursesEnrolled,
+        totalVideosWatched,
+        accountAge
+      },
+      enrollments: enrollment?.coursesEnrolled || [],
+      videosWatched: enrollment?.videosWatched || []
+    };
+
+    res.status(200).json(profileData);
+  } catch (error) {
+    console.error("Error fetching student profile:", error);
+    res.status(500).json({ message: "Error fetching student profile" });
   }
 });
 
