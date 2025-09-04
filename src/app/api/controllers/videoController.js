@@ -245,6 +245,8 @@ router.get("/videos/videos-with-course-name", async (req, res) => {
         youtubeLink: video.youtubeLink,
         createdAt: video.createdAt,
         imageUrl: video.imageUrl,
+        isSegmented: video.isSegmented || false, // Include isSegmented field
+        segments: video.segments || [], // Include segments array
       };
     });
 
@@ -365,11 +367,24 @@ router.put("/videos/updateVideoById/:id", async (req, res) => {
 
     // Handle youtubeLink and segments based on video type
     if (isSegmented) {
-      if (segments && segments.length > 0) {
-        video.segments = segments.map((segment, index) => ({
+      // Parse segments if it's a JSON string (from FormData)
+      let parsedSegments = segments;
+      if (typeof segments === 'string') {
+        try {
+          parsedSegments = JSON.parse(segments);
+        } catch (parseError) {
+          console.error("Error parsing segments JSON:", parseError);
+          return res.status(400).json({ message: "Invalid segments data format" });
+        }
+      }
+      
+      if (parsedSegments && Array.isArray(parsedSegments) && parsedSegments.length > 0) {
+        video.segments = parsedSegments.map((segment, index) => ({
           ...segment,
           order: segment.order || index + 1
         }));
+      } else {
+        return res.status(400).json({ message: "Segmented videos must have at least one segment" });
       }
       // Clear youtubeLink for segmented videos
       video.youtubeLink = undefined;
@@ -402,7 +417,7 @@ router.put("/videos/updateVideoById/:id", async (req, res) => {
     });
   } catch (error) {
     console.error("Error updating video:", error);
-    res.status(500).json({ message: "Internal server error" });
+    res.status(500).json({ message: "Internal server error", error: error.message });
   }
 });
 
@@ -479,6 +494,9 @@ router.get("/videos/videos-by-teacher/:teacherId", async (req, res) => {
         courseId: video.courseId?._id || null, // Include course ID
         courseName: video.courseId?.title || "Unknown Course", // Course name from `populate`
         youtubeLink: video.youtubeLink,
+        imageUrl: video.imageUrl, // Include imageUrl field
+        isSegmented: video.isSegmented || false, // Include isSegmented field
+        segments: video.segments || [], // Include segments array
         createdAt: video.createdAt,
         image: imageExists
           ? `data:${video.image.contentType};base64,${video.image.data.toString("base64")}`

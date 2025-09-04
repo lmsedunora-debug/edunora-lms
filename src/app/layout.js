@@ -20,8 +20,10 @@ export default function RootLayout({ children }) {
   return (
     <>
     <head>
-      <link rel="icon" href="/favicon.ico" sizes="any" />
-
+      <link rel="icon" href="/images/edunora-logo.png" type="image/png" sizes="32x32" />
+      <link rel="icon" href="/images/edunora-logo.png" type="image/png" sizes="16x16" />
+      <link rel="apple-touch-icon" href="/images/edunora-logo.png" />
+      <link rel="shortcut icon" href="/images/edunora-logo.png" />
     </head>
     <html lang="en">
       <body

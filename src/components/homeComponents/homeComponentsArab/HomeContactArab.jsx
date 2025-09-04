@@ -1,53 +1,233 @@
-import React from 'react';
-import Link from 'next/link';
+import React, { useState } from "react";
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaUser, FaPaperPlane, FaCheckCircle } from "react-icons/fa";
 
-const HomeContactArab = ({ img }) => {
+export default function HomeContactArab() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    // Simulate form submission
+    setTimeout(() => {
+      setSuccess(true);
+      setLoading(false);
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      
+      // Reset success message after 5 seconds
+      setTimeout(() => setSuccess(false), 5000);
+    }, 2000);
+  };
+
   return (
-    <section
-      className="py-16 md:py-28 min-h-[400px] md:min-h-[600px] relative overflow-hidden"
-      style={{
-        backgroundImage: `url(${img ? img : '/images/patrn.svg'})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-      dir="rtl" 
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between">
-          {/* Left Content */}
-          <div className="w-full lg:w-3/4 mb-6 md:mb-0 text-center lg:text-right"> {/* Changed text alignment to right */}
-            <h6 className="text-yellow-500 text-lg sm:text-xl md:text-2xl font-semibold mb-4 uppercase">
-              دعونا نتحدث
-            </h6>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-              <span
-                className="text-transparent stroke-[1px] stroke-black"
-                style={{ WebkitTextStroke: '1px black' }}
-              >
-                لا تتردد في
-              </span>
-              <br />
-              <span className="inline-block px-2 sm:px-4 bg-gradient-to-r from-yellow-500 to-yellow-600 text-white">
-                التواصل معنا
-              </span>
-              .
-            </h2>
+    <section className="py-20 bg-gray-50" dir="rtl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            تواصل معنا
+          </h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            هل لديك أسئلة حول منصتنا؟ نود أن نسمع منك. أرسل لنا رسالة وسنرد في أقرب وقت ممكن.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-12">
+          {/* Contact Information */}
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                دعنا نبدأ محادثة
+              </h3>
+              <p className="text-gray-600 leading-relaxed mb-8">
+                سواء كان لديك أسئلة حول دوراتنا، أو تحتاج دعم فني، أو تريد مناقشة فرص الشراكة، 
+                نحن هنا لمساعدتك على النجاح في رحلة التعلم.
+              </p>
+            </div>
+
+            {/* Contact Details */}
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FaPhone className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-gray-900 mb-1">الهاتف</h4>
+                  <p className="text-gray-600">+20 123 456 7890</p>
+                  <p className="text-gray-500 text-sm">الاثنين - الجمعة، 9:00 ص - 6:00 م</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FaEnvelope className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-gray-900 mb-1">البريد الإلكتروني</h4>
+                  <p className="text-gray-600">info@edunora.com</p>
+                  <p className="text-gray-500 text-sm">سنرد خلال 24 ساعة</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FaMapMarkerAlt className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-gray-900 mb-1">المكتب</h4>
+                  <p className="text-gray-600">القاهرة، مصر</p>
+                  <p className="text-gray-500 text-sm">زرنا خلال ساعات العمل</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Additional Info */}
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-100">
+              <h4 className="text-lg font-semibold text-purple-900 mb-3">لماذا تختارنا؟</h4>
+              <ul className="space-y-2 text-sm text-purple-800">
+                <li className="flex items-center space-x-2">
+                  <FaCheckCircle className="w-4 h-4 text-purple-600" />
+                  <span>دعم العملاء على مدار الساعة</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <FaCheckCircle className="w-4 h-4 text-purple-600" />
+                  <span>دورات بقيادة خبراء</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <FaCheckCircle className="w-4 h-4 text-purple-600" />
+                  <span>خيارات تعلم مرنة</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          {/* Right Button */}
-          <div className="w-full lg:w-1/4 text-center">
-            <Link
-              href="https://wa.me/01092041291"
-              target="_blank"
-              className="inline-block px-8 py-4 sm:px-10 sm:py-4 border border-yellow-500 rounded-full text-yellow-500 text-base sm:text-lg md:text-xl font-medium hover:bg-yellow-500 hover:text-white transition"
-            >
-              تواصل معنا
-            </Link>
+          {/* Contact Form */}
+          <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+            {success ? (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <FaCheckCircle className="w-8 h-8 text-green-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">تم إرسال الرسالة!</h3>
+                <p className="text-gray-600 mb-6">
+                  شكراً لك على التواصل. سنرد عليك في أقرب وقت ممكن.
+                </p>
+                <button
+                  onClick={() => setSuccess(false)}
+                  className="px-6 py-3 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 transition-colors duration-200"
+                >
+                  أرسل رسالة أخرى
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    الاسم الكامل
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                      <FaUser className="w-4 h-4 text-gray-400" />
+                    </div>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      className="block w-full pr-10 pl-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200"
+                      placeholder="أدخل اسمك الكامل"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    عنوان البريد الإلكتروني
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                      <FaEnvelope className="w-4 h-4 text-gray-400" />
+                    </div>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      className="block w-full pr-10 pl-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200"
+                      placeholder="أدخل بريدك الإلكتروني"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    الموضوع
+                  </label>
+                  <input
+                    type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    className="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200"
+                    placeholder="عن ماذا يتعلق هذا؟"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    الرسالة
+                  </label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    rows={5}
+                    className="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200"
+                    placeholder="أخبرنا المزيد عن استفسارك..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center space-x-2"
+                >
+                  {loading ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                      <span>جاري الإرسال...</span>
+                    </>
+                  ) : (
+                    <>
+                      <FaPaperPlane className="w-4 h-4" />
+                      <span>إرسال الرسالة</span>
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default HomeContactArab;
+}

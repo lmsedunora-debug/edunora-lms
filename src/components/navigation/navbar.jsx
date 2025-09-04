@@ -57,7 +57,7 @@ export default function Navbar() {
     <div className="flex items-center justify-between">
       <div className="flex items-center justify-start">
       <Link href="/" className="flex  ml-2 md:mr-24">
-          <img src="/images/logo/oracle-logo.png" className=" h-16 ml-[-20px] sm:mr-3 sm:h-7" alt="Oracle Logo" />
+                                                     <img src="/images/edunora-logo.png" className=" h-20 ml-[-20px] sm:mr-3 sm:h-10" alt="Oracle Logo" />
           <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap "></span>
         </Link>
         <button onClick={handleNavbarMobile} data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button" className=" fixed top-[25px] right-[25px] inline-flex items-center p-2 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200   ">
@@ -88,7 +88,7 @@ export default function Navbar() {
 <aside id="default-sidebar" className={`fixed top-0 left-0 z-50 w-64 h-[100%] sm:h-screen transition-transform ${toggle?"-translate-x-full":""} sm:translate-x-0`} aria-label="Sidebar">
    <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 ">
      <Link  href="/student" className="flex items-center sm:pl-2.5 sm:mt-0 mt-3.5 mb-3">
-         <img src="/images/logo/oracle-logo.png" className="h-24 pl-4 ml-[-20px] sm:mr-3 sm:h-16" alt="Oracle Logo" />
+                                                                                       <img src="/images/edunora-logo.png" className="h-32 pl-4 ml-[-20px] sm:mr-3 sm:h-20" alt="Oracle Logo" />
          <span className="self-center text-2xl font-semibold whitespace-nowrap "></span>
      </Link>
       

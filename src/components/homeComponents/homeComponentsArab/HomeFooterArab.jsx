@@ -1,106 +1,138 @@
 import React from "react";
 import Link from "next/link";
-import { 
-  FaMapMarkerAlt, 
-  FaEnvelope, 
-  FaPhoneAlt, 
-  FaFacebookF, 
-  FaTwitter, 
-  FaInstagram, 
-  FaYoutube, 
-  FaPaperPlane 
-} from "react-icons/fa";
+import { FaGraduationCap, FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaArrowUp } from "react-icons/fa";
 
-const HomeFooterArab = () => {
+export default function HomeFooterArab() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-gray-900 text-white py-16">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-right">
-          
-          {/* تواصل معنا */}
-          <div>
-            <h5 className="text-yellow-500 text-xl font-semibold mb-6">تواصل معنا</h5>
-            <ul className="space-y-4">
-              <li className="flex items-start justify-end">
-                <div>
-                  <h6 className="text-white font-medium">عنوان المكتب</h6>
-                  <p>مصر <br /></p>
-                </div>
-                <FaMapMarkerAlt className="text-yellow-500 text-lg ml-3" />
-              </li>
-              <li className="flex items-start justify-end">
-                <div>
-                  <h6 className="text-white font-medium">البريد الإلكتروني</h6>
-                  <p>Info@forsaonline.com</p>
-                </div>
-                <FaEnvelope className="text-yellow-500 text-lg ml-3" />
-              </li>
-              <li className="flex items-start justify-end">
-                <div>
-                  <h6 className="text-white font-medium">اتصل بنا</h6>
-                  <p>+20-109-2041-291</p>
-                </div>
-                <FaPhoneAlt className="text-yellow-500 text-lg ml-3" />
-              </li>
-            </ul>
-          </div>
-
-          {/* الدورات الحديثة */}
-          <div>
-            <h5 className="text-yellow-500 text-xl font-semibold mb-6">الدورات الحديثة</h5>
-            <ul className="space-y-6">
-              <li className="flex items-center justify-end">
-                <div>
-                  <Link href="/" className="text-white hover:text-yellow-500 font-medium">
-                    الدورة الأولى
-                  </Link>
-                  <p className="text-gray-400 text-sm">بواسطة أحمد</p>
-                </div>
-                <img src="/images/course1.jpg" alt="Course 1" className="w-16 h-16 rounded-lg ml-4" />
-              </li>
-              <li className="flex items-center justify-end">
-                <div>
-                  <Link href="/" className="text-white hover:text-yellow-500 font-medium">
-                    الدورة الثانية
-                  </Link>
-                  <p className="text-gray-400 text-sm">بواسطة أحمد</p>
-                </div>
-                <img src="/images/course2.jpg" alt="Course 2" className="w-16 h-16 rounded-lg ml-4" />
-              </li>
-            </ul>
-          </div>
-
-          {/* وسائل التواصل والاشتراك */}
-          <div className="text-center md:text-right">
-            
-            <div className="flex justify-center md:justify-end space-x-4 mb-6">
-              <a href="#" className="text-yellow-500 text-2xl hover:text-white"><FaFacebookF /></a>
-              <a href="#" className="text-yellow-500 text-2xl hover:text-white"><FaTwitter /></a>
-              <a href="#" className="text-yellow-500 text-2xl hover:text-white"><FaInstagram /></a>
-              <a href="#" className="text-yellow-500 text-2xl hover:text-white"><FaYoutube /></a>
+    <footer className="bg-gray-900 text-white" dir="rtl">
+      {/* Main Footer Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Company Info */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                <FaGraduationCap className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold">إيدو نورا</h3>
             </div>
-
-            <div className="relative">
-              <input 
-                type="email" 
-                placeholder="أدخل بريدك الإلكتروني" 
-                className="w-full py-3 pr-4 pl-12 rounded-full bg-gray-800 text-white outline-none text-right"
-              />
-              <button className="absolute top-1/2 left-3 transform -translate-y-1/2 bg-yellow-500 text-gray-900 px-4 py-2 rounded-full hover:bg-yellow-600">
-                <FaPaperPlane />
-              </button>
-            </div>
-
-            <p className="text-gray-400 text-sm mt-6">
-              © 2024 منصة فرصة. تطوير بواسطة{" "}
-              <Link href="/" className="text-yellow-500 hover:text-white">SayTech</Link>.
+            <p className="text-gray-300 mb-6 leading-relaxed max-w-md">
+              تمكين الطلاب بتجارب تعلم مبتكرة. انضم إلى آلاف المتعلمين 
+              الذين يحولون بالفعل مستقبلهم مع دوراتنا الشاملة عبر الإنترنت.
             </p>
+            
+            {/* CTA Button */}
+            <Link
+              href="/student/register"
+              className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105"
+            >
+              <FaGraduationCap className="w-4 h-4 ml-2" />
+              ابدأ التعلم اليوم
+            </Link>
           </div>
-          
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-lg font-semibold mb-6 text-white">روابط سريعة</h4>
+            <ul className="space-y-3">
+              <li>
+                <Link href="/" className="text-gray-300 hover:text-purple-400 transition-colors duration-200">
+                  الرئيسية
+                </Link>
+              </li>
+              <li>
+                <Link href="/student/register" className="text-gray-300 hover:text-purple-400 transition-colors duration-200">
+                  تسجيل الطالب
+                </Link>
+              </li>
+              <li>
+                <Link href="/student/login" className="text-gray-300 hover:text-purple-400 transition-colors duration-200">
+                  دخول الطالب
+                </Link>
+              </li>
+              <li>
+                <Link href="/teacher/login" className="text-gray-300 hover:text-purple-400 transition-colors duration-200">
+                  دخول المعلم
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin/login" className="text-gray-300 hover:text-purple-400 transition-colors duration-200">
+                  دخول المدير
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-lg font-semibold mb-6 text-white">اتصل بنا</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start space-x-3">
+                <FaPhone className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
+                <span className="text-gray-300">+20 123 456 7890</span>
+              </li>
+              <li className="flex items-start space-x-3">
+                <FaEnvelope className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
+                <span className="text-gray-300">info@edunora.com</span>
+              </li>
+              <li className="flex items-start space-x-3">
+                <FaMapMarkerAlt className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
+                <span className="text-gray-300">القاهرة، مصر</span>
+              </li>
+            </ul>
+
+            {/* Social Links */}
+            <div className="mt-6">
+              <h5 className="text-sm font-medium text-gray-400 mb-3">تابعنا</h5>
+              <div className="flex space-x-3">
+                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-200">
+                  <FaFacebook className="w-4 h-4" />
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-200">
+                  <FaTwitter className="w-4 h-4" />
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-200">
+                  <FaInstagram className="w-4 h-4" />
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-200">
+                  <FaLinkedin className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex flex-col md:flex-row items-center justify-between">
+            <p className="text-gray-400 text-sm text-center md:text-right">
+              © 2024 إيدو نورا. جميع الحقوق محفوظة.
+            </p>
+            <div className="flex items-center space-x-6 mt-4 md:mt-0">
+              <Link href="#" className="text-gray-400 hover:text-purple-400 text-sm transition-colors duration-200">
+                سياسة الخصوصية
+              </Link>
+              <Link href="#" className="text-gray-400 hover:text-purple-400 text-sm transition-colors duration-200">
+                شروط الخدمة
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll to Top Button */}
+      <button
+        onClick={scrollToTop}
+        className="fixed bottom-6 left-6 w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center"
+      >
+        <FaArrowUp className="w-5 h-5" />
+      </button>
     </footer>
   );
-};
-
-export default HomeFooterArab;
+}

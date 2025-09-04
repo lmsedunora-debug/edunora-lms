@@ -1,8 +1,9 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { FaUser, FaEnvelope, FaPhone, FaUserShield, FaLock, FaEdit } from "react-icons/fa";
 
-const AdminEditUser = ({ show, handleClose, userData, id ,fetchUsers }) => {
+const AdminEditUser = ({ show, handleClose, userData, id, fetchUsers }) => {
   // Initialize formData with empty values
   const [formData, setFormData] = useState({
     name: "",
@@ -59,85 +60,125 @@ const AdminEditUser = ({ show, handleClose, userData, id ,fetchUsers }) => {
   if (!show) return null; // Don't render if not visible
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
-      <div className="bg-white rounded-lg shadow-lg w-96 p-6">
-        <h2 className="text-xl font-bold mb-4">Edit User</h2>
-        <form onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Name</label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-              required
-            />
+    <div className="bg-white rounded-lg">
+      <div className="mb-6">
+        <div className="flex items-center space-x-3 mb-2">
+          <div className="w-8 h-8 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center">
+            <FaEdit className="w-4 h-4 text-purple-600" />
           </div>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Phone Number</label>
-            <input
-              type="text"
-              name="phoneNumber"
-              value={formData.phoneNumber}
-              onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Role</label>
-            <select
-              name="role"
-              value={formData.role}
-              onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-              required
-            >
-              <option value="student">Student</option>
-              <option value="teacher">Teacher</option>
-              <option value="admin">Admin</option>
-            </select>
-          </div>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700">Password</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-              required
-            />
-          </div>
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={handleClose}
-              className="bg-gray-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-gray-600 mr-2"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="bg-indigo-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-yellow-500"
-            >
-              Update
-            </button>
-          </div>
-        </form>
+          <h3 className="text-lg font-semibold text-gray-900">Edit User</h3>
+        </div>
+        <p className="text-sm text-gray-600">Update the user information below</p>
       </div>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        {/* Name Field */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+            <FaUser className="w-4 h-4 text-purple-600" />
+            <span>Full Name</span>
+          </label>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Enter user's full name"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200 placeholder-gray-400"
+            required
+          />
+        </div>
+
+        {/* Email Field */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+            <FaEnvelope className="w-4 h-4 text-purple-600" />
+            <span>Email Address</span>
+          </label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Enter user's email address"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200 placeholder-gray-400"
+            required
+          />
+        </div>
+
+        {/* Phone Number Field */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+            <FaPhone className="w-4 h-4 text-purple-600" />
+            <span>Phone Number</span>
+          </label>
+          <input
+            type="text"
+            name="phoneNumber"
+            value={formData.phoneNumber}
+            onChange={handleChange}
+            placeholder="Enter user's phone number"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200 placeholder-gray-400"
+            required
+          />
+        </div>
+
+        {/* Role Field */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+            <FaUserShield className="w-4 h-4 text-purple-600" />
+            <span>Role</span>
+          </label>
+          <select
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200 bg-white"
+            required
+          >
+            <option value="">Select a role</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        {/* Password Field */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+            <FaLock className="w-4 h-4 text-purple-600" />
+            <span>Password</span>
+          </label>
+          <input
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Enter new password (leave blank to keep current)"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200 placeholder-gray-400"
+          />
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex space-x-3 pt-4">
+          <button
+            type="button"
+            onClick={handleClose}
+            className="flex-1 py-3 px-6 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 focus:ring-2 focus:ring-gray-200 transition-all duration-200"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="flex-1 py-3 px-6 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg font-medium hover:from-purple-700 hover:to-purple-800 focus:ring-4 focus:ring-purple-200 transform hover:scale-[1.02] transition-all duration-200"
+          >
+            <div className="flex items-center justify-center space-x-2">
+              <FaEdit className="w-4 h-4" />
+              <span>Update User</span>
+            </div>
+          </button>
+        </div>
+      </form>
     </div>
   );
 };

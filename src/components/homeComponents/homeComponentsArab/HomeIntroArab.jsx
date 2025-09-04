@@ -1,48 +1,108 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import Link from "next/link";
+import { FaGraduationCap, FaPlay, FaUsers, FaBookOpen, FaRocket } from "react-icons/fa";
 
-const HomeIntroArab = ({ sliderRef }) => {
+export default function HomeIntroArab() {
   return (
-    <header 
-      ref={sliderRef} 
-      className="relative flex items-center justify-center min-h-screen bg-white"
-      dir="rtl" // Set text direction to RTL for Arabic layout
-    >
-      <div className="container mx-auto flex flex-col lg:flex-row items-center">
-        {/* Left Content */}
-        <div className="lg:w-1/2 flex flex-col items-start text-right"> {/* Use items-start for proper RTL alignment */}
-          <div className="bg-[#002147] text-white text-sm px-4 py-1 rounded-full uppercase tracking-wide mb-4">
-            مرحبًا بكم في فرصة
+    <div className="relative overflow-hidden bg-gradient-to-br from-purple-900 via-purple-800 to-indigo-900" dir="rtl">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Right Column - Content (RTL) */}
+          <div className="text-center lg:text-right">
+            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-white/20">
+              <FaRocket className="w-4 h-4 text-purple-300" />
+              <span className="text-purple-200 text-sm font-medium">حول رحلة تعلمك</span>
+            </div>
+            
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+              أتقن مهاراتك مع
+              <span className="block bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+                التعلم التفاعلي
+              </span>
+            </h1>
+            
+            <p className="text-xl text-purple-100 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              انضم إلى آلاف الطلاب الذين يتعلمون بالفعل مع دوراتنا الشاملة عبر الإنترنت. 
+              احصل على محتوى بقيادة خبراء وفيديوهات تفاعلية ومسارات تعلم مخصصة.
+            </p>
+            
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-end">
+              <Link 
+                href="/student/register"
+                className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+              >
+                <FaGraduationCap className="w-5 h-5 ml-2" />
+                ابدأ مجاناً
+              </Link>
+              
+              <button className="inline-flex items-center justify-center px-8 py-4 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 transition-all duration-300 transform hover:scale-105">
+                <FaPlay className="w-5 h-5 ml-2" />
+                شاهد العرض التوضيحي
+              </button>
+            </div>
+            
+            {/* Stats */}
+            <div className="mt-12 grid grid-cols-3 gap-6">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-white mb-1">+10,000</div>
+                <div className="text-purple-200 text-sm">طالب نشط</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-white mb-1">+500</div>
+                <div className="text-purple-200 text-sm">دورة متاحة</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-white mb-1">%95</div>
+                <div className="text-purple-200 text-sm">معدل النجاح</div>
+              </div>
+            </div>
           </div>
-          <h1 className="text-4xl font-bold text-gray-900">
-            اكتشف <span className="text-yellow-500">إمكانياتك</span>، فرصة تلو الأخرى.
-          </h1>
-          <p className="text-gray-700 text-lg mt-4">
-            في فرصة، نقدم تجارب تعليمية تحويلية، نمكن الطلاب والمعلمين والإداريين بالأدوات 
-            اللازمة للتفوق وتحقيق أهدافهم.
-          </p>
-          <Link 
-            href="/" 
-            className="inline-block mt-6 px-6 py-3 border-2 border-yellow-500 text-yellow-500 font-semibold rounded-md hover:bg-[#C89B3C] hover:text-white transition-all"
-          >
-            اكتشف المزيد
-          </Link>
-        </div>
-
-        {/* Right Image */}
-        <div className="lg:w-1/2 flex justify-center relative mt-8 lg:mt-0">
-          <div className="absolute top-4 left-4 w-full h-full bg-yellow-500 rounded-lg transform rotate-2"></div> {/* Adjusted for RTL */}
-          <div className="absolute top-2 left-2 w-full h-full bg-yellow-600 rounded-lg transform -rotate-2"></div> {/* Adjusted for RTL */}
-          <img 
-            src="/images/forsa-hero.jpg" 
-            alt="نظام إدارة التعلم فرصة" 
-            className="relative rounded-lg shadow-2xl"
-          />
+          
+          {/* Left Column - Visual (RTL) */}
+          <div className="relative">
+            <div className="relative z-10">
+              {/* Main Card */}
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 shadow-2xl">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                    <FaBookOpen className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-white">دورة مميزة</h3>
+                    <p className="text-purple-200">تطوير الويب المتقدم</p>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-purple-200">التقدم</span>
+                    <span className="text-white font-medium">%75</span>
+                  </div>
+                  <div className="w-full bg-white/20 rounded-full h-2">
+                    <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full" style={{ width: '75%' }}></div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-purple-200">الطلاب</span>
+                    <span className="text-white font-medium">2,847 مسجل</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -right-4 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full p-3 shadow-lg">
+                <FaUsers className="w-6 h-6 text-white" />
+              </div>
+              
+              <div className="absolute -bottom-4 -left-4 bg-gradient-to-r from-green-400 to-blue-500 rounded-full p-3 shadow-lg">
+                <FaGraduationCap className="w-6 h-6 text-white" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </header>
+    </div>
   );
-};
-
-export default HomeIntroArab;
+}
