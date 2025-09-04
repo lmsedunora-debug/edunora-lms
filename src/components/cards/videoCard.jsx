@@ -20,22 +20,48 @@ export default function VideoCard({
 ) {
 
   const extractDriveFileId = (url) => {
-    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)\//);
-    return match ? match[1] : null;
+    if (!url || typeof url !== 'string') return null;
+    try {
+      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)\//);
+      return match ? match[1] : null;
+    } catch (error) {
+      console.error('Error extracting drive file ID:', error);
+      return null;
+    }
   };
 
   // Extract Google Drive file ID
   const driveFileId = extractDriveFileId(imageUrl);
-  const driveEmbedUrl = driveFileId
+  const driveEmbedUrl = driveFileId && imageUrl && imageUrl.includes('drive.google.com')
     ? `https://drive.google.com/file/d/${driveFileId}/preview`
     : null;
+
+  // Safe image URL handling
+  const safeImageUrl = (() => {
+    try {
+      if (!imageUrl || typeof imageUrl !== 'string') {
+        return "/images/oracle-logo2.jpeg";
+      }
+      // Basic URL validation
+      if (imageUrl.startsWith('http') || imageUrl.startsWith('/')) {
+        return imageUrl;
+      }
+      return "/images/oracle-logo2.jpeg";
+    } catch (error) {
+      console.error('Error processing image URL:', error);
+      return "/images/oracle-logo2.jpeg";
+    }
+  })();
 
 
 const [isModalOpen, setIsModalOpen] = useState(false);
 const [isExpanded, setIsExpanded] = useState(false);
 
-// Limit description to 100 characters
-const truncatedDescription = description.length > 100 ? description.slice(0, 100) + "..." : description;
+// Limit description to 100 characters with safe handling
+const truncatedDescription = (() => {
+  if (!description || typeof description !== 'string') return "";
+  return description.length > 100 ? description.slice(0, 100) + "..." : description;
+})();
 
 
 
@@ -70,7 +96,10 @@ const truncatedDescription = description.length > 100 ? description.slice(0, 100
              fill
              className="object-cover group-hover:scale-110 transition-transform duration-500"
              alt={title}
-             src={imageUrl}
+             src={safeImageUrl}
+             onError={(e) => {
+               e.target.src = "/images/oracle-logo2.jpeg";
+             }}
            />
          </div>
        )}
@@ -115,7 +144,7 @@ const truncatedDescription = description.length > 100 ? description.slice(0, 100
        <div className="mb-4">
          <p className="text-sm text-gray-600 leading-relaxed">
            {isExpanded ? description : truncatedDescription}
-           {description.length > 100 && (
+           {description && description.length > 100 && (
              <button
                onClick={(e) => {
                  e.preventDefault();

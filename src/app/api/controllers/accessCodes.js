@@ -56,7 +56,7 @@ router.get('/students', async (req, res) => {
 // };
 
 
-router.post('/accessCode/validate' , async (req, res) => {
+router.post('/accessCodes/validate' , async (req, res) => {
     console.log('=== ACCESS CODE VALIDATION ENDPOINT HIT ===');
     console.log('Request body:', req.body);
     console.log('Request URL:', req.url);
@@ -68,6 +68,7 @@ router.post('/accessCode/validate' , async (req, res) => {
     console.log('Missing required fields:', { videoId, code, studentId });
     return res.status(400).json({
       message: "videoId, code, and studentId are required.",
+      received: { videoId, code, studentId }
     });
   }
 
@@ -97,6 +98,7 @@ router.post('/accessCode/validate' , async (req, res) => {
     console.error("Error in AccessCodeController:", error);
     return res.status(500).json({
       message: "Internal server error.",
+      error: error.message
     });
   }
   });  

@@ -6,6 +6,8 @@ const TeacherModel = require("../../lib/teacher");
 const AdminModel = require("../../lib/admin");
 const connectToDataBase = require("../../lib/mongodb");
 const EnrollmentModel = require("../../lib/enrollment"); // Added EnrollmentModel
+const CourseModel = require("../../lib/course"); // Added CourseModel
+const VideoModel = require("../../lib/video"); // Added VideoModel
 
 require('dotenv').config();
 
@@ -52,6 +54,65 @@ router.post("/register", async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Error registering user" });
+  }
+});
+
+// Student Registration Route
+router.post("/register-student", async (req, res) => {
+  const { name, email, password, phoneNumber, parentContact } = req.body;
+
+  try {
+    await connectToDataBase();
+
+    // Validate required fields
+    if (!name || !email || !password || !phoneNumber) {
+      return res.status(400).json({ message: "Name, email, password, and phone number are required" });
+    }
+
+    // Check if email already exists
+    const existingStudent = await StudentModel.findOne({ email }).exec();
+    if (existingStudent) {
+      return res.status(400).json({ message: "A student with this email already exists" });
+    }
+
+    // Check if phone number already exists
+    const existingPhone = await StudentModel.findOne({ phoneNumber }).exec();
+    if (existingPhone) {
+      return res.status(400).json({ message: "A student with this phone number already exists" });
+    }
+
+    // Validate password length
+    if (password.length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters long" });
+    }
+
+    // Hash the password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Create new student
+    const newStudent = new StudentModel({
+      name: name.trim(),
+      email: email.toLowerCase().trim(),
+      password: hashedPassword,
+      phoneNumber: phoneNumber.trim(),
+      parentContact: parentContact ? parentContact.trim() : "",
+      role: "student"
+    });
+
+    await newStudent.save();
+
+    res.status(201).json({ 
+      message: "Student registered successfully",
+      student: {
+        id: newStudent._id,
+        name: newStudent.name,
+        email: newStudent.email,
+        phoneNumber: newStudent.phoneNumber
+      }
+    });
+  } catch (error) {
+    console.error("Student registration error:", error);
+    res.status(500).json({ message: "Error registering student. Please try again." });
   }
 });
 
@@ -217,6 +278,150 @@ router.get("/student-profile/:studentId", async (req, res) => {
   } catch (error) {
     console.error("Error fetching student profile:", error);
     res.status(500).json({ message: "Error fetching student profile" });
+  }
+});
+
+// Get Teacher Profile Data
+router.get("/teacher-profile/:teacherId", async (req, res) => {
+  const { teacherId } = req.params;
+
+  try {
+    await connectToDataBase();
+
+    // Find the teacher
+    const teacher = await TeacherModel.findById(teacherId);
+    if (!teacher) {
+      return res.status(404).json({ message: "Teacher not found" });
+    }
+
+    // Get teacher's courses
+    const courses = await CourseModel.find({ teacherId }).exec();
+    const courseIds = courses.map(course => course._id);
+    
+    // Debug: Check teacher and courses
+    console.log('Teacher Profile - Teacher found:', {
+      teacherId,
+      teacherIdType: typeof teacherId,
+      teacherName: teacher.name,
+      coursesFound: courses.length,
+      courseIds: courseIds,
+      courseIdsTypes: courseIds.map(id => typeof id)
+    });
+
+    // Get videos created by teacher
+    const videos = await VideoModel.find({ courseId: { $in: courseIds } }).exec();
+
+    // Get total students enrolled in teacher's courses
+    const enrollments = await EnrollmentModel.find({
+      "coursesEnrolled.courseId": { $in: courseIds }
+    }).populate("studentId", "name email");
+
+    // Calculate unique students enrolled in teacher's courses
+    let totalStudentsEnrolled = 0;
+    
+    if (courseIds.length > 0) {
+      // Use MongoDB aggregation for more accurate counting
+      const studentCountResult = await EnrollmentModel.aggregate([
+        {
+          $match: {
+            "coursesEnrolled.courseId": { $in: courseIds }
+          }
+        },
+        {
+          $group: {
+            _id: "$studentId"
+          }
+        },
+        {
+          $count: "totalStudents"
+        }
+      ]);
+      
+      totalStudentsEnrolled = studentCountResult.length > 0 ? studentCountResult[0].totalStudents : 0;
+      
+      // Debug logging
+      console.log('Teacher Profile Debug:', {
+        teacherId,
+        courseIds: courseIds.length,
+        courseIdsArray: courseIds,
+        enrollmentsFound: enrollments.length,
+        totalStudentsEnrolled,
+        studentCountResult
+      });
+      
+      // Additional debugging: Check what enrollments actually contain
+      if (enrollments.length > 0) {
+        console.log('Sample enrollment data:', {
+          firstEnrollment: {
+            studentId: enrollments[0].studentId,
+            coursesEnrolled: enrollments[0].coursesEnrolled,
+            coursesEnrolledLength: enrollments[0].coursesEnrolled.length
+          }
+        });
+      }
+      
+      // Check if there are any enrollments at all in the system
+      const totalEnrollments = await EnrollmentModel.countDocuments();
+      console.log('Total enrollments in system:', totalEnrollments);
+      
+      // Check if there are any enrollments with coursesEnrolled
+      const enrollmentsWithCourses = await EnrollmentModel.countDocuments({
+        "coursesEnrolled.0": { $exists: true }
+      });
+      console.log('Enrollments with courses:', enrollmentsWithCourses);
+    }
+
+    // Keep the old logic as fallback for debugging
+    const uniqueStudents = new Set();
+    enrollments.forEach(enrollment => {
+      enrollment.coursesEnrolled.forEach(courseEnrollment => {
+        if (courseIds.includes(courseEnrollment.courseId.toString())) {
+          uniqueStudents.add(enrollment.studentId._id.toString());
+        }
+      });
+    });
+    
+    console.log('Fallback count:', uniqueStudents.size);
+
+    // Calculate statistics
+    const totalCourses = courses.length;
+    const totalVideos = videos.length;
+    const accountAge = Math.floor((Date.now() - new Date(teacher.createdAt).getTime()) / (1000 * 60 * 60 * 24)); // days
+
+    // Get recent courses (last 5)
+    const recentCourses = courses
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      .slice(0, 5);
+
+    // Get recent videos (last 5)
+    const recentVideos = videos
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      .slice(0, 5);
+
+    const profileData = {
+      teacher: {
+        id: teacher._id,
+        name: teacher.name,
+        email: teacher.email,
+        phoneNumber: teacher.phoneNumber,
+        subjects: teacher.subjects,
+        createdAt: teacher.createdAt,
+        accountAge: accountAge
+      },
+      statistics: {
+        totalCourses,
+        totalVideos,
+        totalStudentsEnrolled,
+        accountAge
+      },
+      recentCourses,
+      recentVideos
+    };
+
+    res.status(200).json(profileData);
+  } catch (error) {
+    console.error("Error fetching teacher profile:", error);
+    res.status(500).json({ message: "Error fetching teacher profile" });
   }
 });
 

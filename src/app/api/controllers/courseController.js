@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const courseModel = require("../lib/course");
 const teacherModel = require("../lib/teacher"); // Import teacher model
 const connectToDataBase = require("../lib/mongodb");  
@@ -206,6 +207,10 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
   
   const { title, description, teacherId ,grade,imageUrl} = req.body;
 
+  console.log("Course creation request body:", req.body);
+  console.log("TeacherId received:", teacherId);
+  console.log("TeacherId type:", typeof teacherId);
+
   // Validate incoming data
   if (!title || !teacherId || !imageUrl || !grade ) {
     return res.status(400).json({ message: "Missing required fields" });
@@ -215,6 +220,12 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
     // Ensure the database connection
     await connectToDataBase();
 
+    // Validate that teacherId is a valid ObjectId
+    if (!mongoose.Types.ObjectId.isValid(teacherId)) {
+      console.error("Invalid teacherId format:", teacherId);
+      return res.status(400).json({ message: "Invalid teacher ID format" });
+    }
+
     // Create a new course with the uploaded image data
     const newCourse = await courseModel.create({
       title,
@@ -222,6 +233,13 @@ router.post("/newCourse", upload.single("image"), async (req, res) => {
       teacherId,
       grade,
       imageUrl,
+    });
+
+    console.log("Course created successfully:", {
+      _id: newCourse._id,
+      title: newCourse.title,
+      teacherId: newCourse.teacherId,
+      teacherIdType: typeof newCourse.teacherId
     });
 
     // Respond with the created course
@@ -279,16 +297,30 @@ router.get("/courses/getCourses/:teacherId", async (req, res) => {
   try {
     await connectToDataBase(); // Ensure DB connection
 
-   
+    console.log("Fetching courses for teacherId:", teacherId);
+    console.log("TeacherId type:", typeof teacherId);
    
     const courses = await courseModel.find({ teacherId }).exec();
+    console.log("Found courses:", courses.length);
+    console.log("Sample course data:", courses[0] ? {
+      _id: courses[0]._id,
+      title: courses[0].title,
+      teacherId: courses[0].teacherId,
+      teacherIdType: typeof courses[0].teacherId
+    } : "No courses found");
     
 
     // For each course, fetch teacher details separately
     const coursesWithTeachers = await Promise.all(
       courses.map(async (course) => {
         // Fetch teacher by teacherId
+        console.log("Looking up teacher with ID:", course.teacherId);
         const teacher = await teacherModel.findById(course.teacherId).exec();
+        console.log("Teacher lookup result:", teacher ? {
+          _id: teacher._id,
+          name: teacher.name,
+          email: teacher.email
+        } : "Teacher not found");
 
         // Attach teacher name to course data, or set as "Unknown Teacher"
         const teacherName = teacher ? teacher.name : "Unknown Teacher";

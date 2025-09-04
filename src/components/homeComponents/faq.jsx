@@ -1,79 +1,119 @@
 import React, { useState } from "react";
+import { FaChevronDown, FaChevronUp, FaQuestionCircle } from "react-icons/fa";
 
-const faqData = [
-  {
-    question: "How can you purchase a course?",
-    answer:
-      "You can purchase a course by contacting us through the provided phone numbers on our Contact Us page and requesting the course you want to buy.",
-  },
-  {
-    question: "How can you redeem a code in your account?",
-    answer:
-      "You can redeem a code in your account by entering the code in the designated section in your profile settings.",
-  },
-  {
-    question: "How can you view all purchased courses in your account?",
-    answer:
-      "You can see all purchased courses in your account under the 'My Courses' section after logging in.",
-  },
-];
-
-function Faq() {
+export default function Faq() {
   const [openIndex, setOpenIndex] = useState(null);
 
-  const toggleAccordion = (index) => {
+  const faqs = [
+    {
+      question: "How do I get started with learning?",
+      answer: "Getting started is easy! Simply register for a free account, browse our course catalog, and enroll in courses that interest you. You can start learning immediately after registration."
+    },
+    {
+      question: "Are the courses free?",
+      answer: "We offer both free and premium courses. Many of our basic courses are completely free, while advanced and specialized courses may require enrollment through access codes or paid subscriptions."
+    },
+    {
+      question: "Can I learn at my own pace?",
+      answer: "Absolutely! All our courses are self-paced, allowing you to learn whenever and wherever it's convenient for you. You can pause, rewind, and review content as many times as needed."
+    },
+    {
+      question: "What if I need help with a course?",
+      answer: "We provide 24/7 support through our help center, discussion forums, and direct contact with instructors. You're never alone in your learning journey!"
+    },
+    {
+      question: "Do I get a certificate after completing a course?",
+      answer: "Yes! Upon successful completion of any course, you'll receive a digital certificate that you can share on your resume, LinkedIn profile, or portfolio to showcase your new skills."
+    },
+    {
+      question: "Can I access courses on mobile devices?",
+      answer: "Yes! Our platform is fully responsive and works seamlessly on all devices including smartphones, tablets, and desktop computers. You can learn on the go!"
+    }
+  ];
+
+  const toggleFaq = (index) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section className="bg-white py-20 px-8">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16">
-        {/* FAQ Section */}
-        <div className="flex-1 bg-white p-10 rounded-lg shadow-2xl">
-          <h2 className="text-4xl font-bold text-center mb-10 text-gray-800">
+    <section className="py-20 bg-white">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center space-x-2 bg-purple-100 text-purple-600 rounded-full px-4 py-2 mb-4">
+            <FaQuestionCircle className="w-4 h-4" />
+            <span className="text-sm font-medium">FAQ</span>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-8">
-            {faqData.map((item, index) => (
-              <div key={index} className="border rounded-lg">
-                <button
-                  onClick={() => toggleAccordion(index)}
-                  className="w-full text-left px-8 py-6 bg-yellow-500 text-white font-semibold flex justify-between items-center rounded-t-lg hover:bg-yellow-600 transition-colors"
-                >
-                  {item.question}
-                  <span>{openIndex === index ? "▲" : "▼"}</span>
-                </button>
-                {openIndex === index && (
-                  <div className="p-8 bg-gray-50 text-gray-700 rounded-b-lg">
-                    {item.answer}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <button className="bg-yellow-500 text-white px-10 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-600 transition-colors">
-              Contact Support
-            </button>
-          </div>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Find answers to common questions about our learning platform and how to get started.
+          </p>
         </div>
 
-        {/* YouTube Video Section */}
-        <div className="flex-1">
-          <div className="relative h-0 pb-[75%] rounded-lg shadow-2xl overflow-hidden">
-            <iframe
-              className="absolute top-0 left-0 w-full h-full"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ" // Replace with your YouTube video ID
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
+        {/* FAQ Items */}
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <div
+              key={index}
+              className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-300"
+            >
+              <button
+                onClick={() => toggleFaq(index)}
+                className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200 rounded-xl"
+              >
+                <h3 className="text-lg font-semibold text-gray-900 pr-4">
+                  {faq.question}
+                </h3>
+                <div className="flex-shrink-0">
+                  {openIndex === index ? (
+                    <FaChevronUp className="w-5 h-5 text-purple-500" />
+                  ) : (
+                    <FaChevronDown className="w-5 h-5 text-gray-400" />
+                  )}
+                </div>
+              </button>
+              
+              {openIndex === index && (
+                <div className="px-6 pb-4">
+                  <div className="border-t border-gray-100 pt-4">
+                    <p className="text-gray-600 leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* CTA Section */}
+        <div className="mt-16 text-center">
+          <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8 border border-purple-100">
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              Still have questions?
+            </h3>
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+              Can't find the answer you're looking for? Our support team is here to help you get started.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="mailto:support@edunora.com"
+                className="inline-flex items-center justify-center px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl transition-colors duration-300"
+              >
+                Contact Support
+              </a>
+              <a
+                href="/student/register"
+                className="inline-flex items-center justify-center px-6 py-3 bg-white hover:bg-gray-50 text-purple-600 font-semibold rounded-xl border border-purple-200 transition-colors duration-300"
+              >
+                Get Started Free
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-export default Faq;
