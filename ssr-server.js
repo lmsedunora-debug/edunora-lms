@@ -33,7 +33,7 @@ const handle = app.getRequestHandler()
 
 const mongoose = require("mongoose");
 
-const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/edunora-lms';
+const mongoURI = process.env.MONGODB_URI ;
 
 
 // Connect to MongoDB
