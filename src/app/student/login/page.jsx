@@ -78,7 +78,7 @@ const loginStudent = async (event) => {
                   />
                 </div>
               </div>
-              <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome to FORSA</h1>
+              <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome to Edunora</h1>
               <p className="text-lg text-gray-600">Student Portal - Sign in to access your courses</p>
             </div>
 
