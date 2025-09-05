@@ -51,7 +51,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             <div className="flex items-center justify-start">
               <Link href="/admin" className="flex ml-2 md:mr-24">
-                <img src="/images/edunora-logo.png" className="h-32 ml-[-20px] sm:mr-3 sm:h-16" alt="Forsa" />
+                <img src="/images/edunora-logo.png" className="h-32 ml-[-20px] sm:mr-3 sm:h-16" alt="Edunora" />
                 <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap "></span>
               </Link>
               <button 
@@ -75,7 +75,7 @@ export default function Navbar() {
       <aside id="default-sidebar" className={`fixed top-0 left-0 z-50 w-64 h-[100%] sm:h-screen transition-transform ${toggle ? "-translate-x-full" : ""} sm:translate-x-0`} aria-label="Sidebar">
         <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 ">
           <Link href="/admin" className="flex items-center sm:pl-2.5 sm:mt-0 mt-3.5 mb-3">
-            <img src="/images/edunora-logo.png" className="h-40 pl-4 ml-[-20px] sm:mr-3 sm:h-20" alt="Forsa Logo" />
+            <img src="/images/edunora-logo.png" className="h-40 pl-4 ml-[-20px] sm:mr-3 sm:h-20" alt="Edunora Logo" />
             <span className="self-center text-2xl font-semibold whitespace-nowrap "></span>
           </Link>
   

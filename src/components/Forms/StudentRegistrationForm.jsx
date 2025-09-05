@@ -95,12 +95,12 @@ export default function StudentRegistrationForm() {
             <div className="w-32 h-32 flex items-center justify-center">
               <img
                 src="/images/edunora-logo.png"
-                alt="FORSA Logo"
+                alt="Edunora Logo"
                 className="w-28 h-28"
               />
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome to FORSA</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome to Edunora</h1>
           <p className="text-lg text-gray-600">Student Portal - Create your account to start learning</p>
         </div>
 
@@ -142,7 +142,7 @@ export default function StudentRegistrationForm() {
                 <div className="p-4 bg-white/10 rounded-xl">
                   <p className="text-white/90 text-sm mb-3">Need help? Contact our support team</p>
                   <a
-                    href="https://wa.me/201092041291"
+                    href="https://wa.me/201221587243"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center space-x-2 bg-white text-purple-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200"

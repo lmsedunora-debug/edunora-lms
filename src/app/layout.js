@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Forsa LMS",
-  description: "Forsa is an online platform that helps student view online courses and lessons . also teachers to manage their lessons easily",
+  title: "Edunora LMS",
+  description: "Edunora is an online platform that helps student view online courses and lessons . also teachers to manage their lessons easily",
 };
 
 export default function RootLayout({ children }) {

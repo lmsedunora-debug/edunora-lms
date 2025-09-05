@@ -48,12 +48,12 @@ export default function Login() {
             <div className="w-20 h-20 bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl flex items-center justify-center shadow-lg">
                              <img
                  src="/images/edunora-logo.png"
-                 alt="FORSA Logo"
+                 alt="Edunora Logo"
                  className="w-16 h-16"
                />
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome to FORSA</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome to Edunora</h1>
           <p className="text-lg text-gray-600">Teacher Portal - Manage your courses and content</p>
         </div>
 
@@ -103,7 +103,7 @@ export default function Login() {
                 <div className="p-4 bg-white/10 rounded-xl">
                   <p className="text-white/90 text-sm mb-3">Need help? Contact our support team</p>
                   <a
-                    href="https://wa.me/201092041291"
+                    href="https://wa.me/201221587243"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center space-x-2 bg-white text-purple-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200"
@@ -204,7 +204,7 @@ export default function Login() {
                 <div className="mt-8 text-center">
                   <p className="text-sm text-gray-500">
                     Don't have an account?{' '}
-                    <a href="https://wa.me/201092041291" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:text-purple-700 font-medium">
+                    <a href="https://wa.me/201221587243" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:text-purple-700 font-medium">
                       Contact support for registration
                     </a>
                   </p>

@@ -122,7 +122,7 @@ export default function Navbar() {
          </li>
          <li>
               <Link
-                href="https://wa.me/201092041291"
+                href="https://wa.me/201221587243"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center p-2 text-gray-900 rounded-lg  hover:bg-gray-100  group"

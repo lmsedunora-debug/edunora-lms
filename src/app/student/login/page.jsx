@@ -73,7 +73,7 @@ const loginStudent = async (event) => {
                 <div className="w-32 h-32 flex items-center justify-center">
                   <img
                     src="/images/edunora-logo.png"
-                    alt="FORSA Logo"
+                    alt="Edunora Logo"
                     className="w-28 h-28"
                   />
                 </div>
@@ -225,7 +225,7 @@ const loginStudent = async (event) => {
                     <div className="mt-8 text-center">
                       <p className="text-sm text-gray-500">
                         Don't have an account?{' '}
-                        <a href="https://wa.me/201092041291" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:text-purple-700 font-medium">
+                        <a href="https://wa.me/201221587243" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:text-purple-700 font-medium">
                           Contact support for registration
                         </a>
                       </p>
